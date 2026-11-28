@@ -1457,19 +1457,16 @@ a.projectAction:hover svg {
   .clientFeedbackCopy {
     padding-top: 0;
   }
+  /* Two per row on phones and small tablets, so every review is visible
+     without sideways scrolling. */
   .clientFeedbackTestimonials {
-    grid-auto-columns: min(78vw, 300px);
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    justify-content: start;
-    gap: 18px;
-    margin-right: calc((100vw - 100%) / -2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px 12px;
     margin-top: 54px;
-    padding-right: calc((100vw - 100%) / 2);
-    padding-bottom: 12px;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: inline mandatory;
+  }
+  .clientFeedbackFrame {
+    padding: 4px;
   }
 }
 
