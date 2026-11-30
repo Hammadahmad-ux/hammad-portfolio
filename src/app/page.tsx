@@ -115,10 +115,10 @@ export default function Home() {
           data-menu-content
         >
           <SelectedWork />
+          <ClientFeedback />
           <Services />
           <About />
           <Experience />
-          <ClientFeedback />
           <VerifyWork />
           <TechStack />
           <ContactCta />

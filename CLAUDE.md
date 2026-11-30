@@ -116,3 +116,4 @@ The homepage extension and category-first gallery are implemented. No deployment
 - 2026-11-24 Written-reviews marquee kept (removal reverted at Hammad's request); the 2 remaining Trustpilot cards are now repeated 4x per marquee group (only first pass exposed to screen readers) so the track never shows empty space.
 - 2026-11-25 Added Transparent Living (web project, transparentliving.co.uk, ChatGPT thumbnail in site slate palette) and its client video review (3rd in order, caption = project name; client person's name and transcript not supplied yet). llms.txt + Verify section updated (7 video reviews).
 - 2026-11-28 Mobile/tablet (<=900px) video reviews are now a 2-column grid instead of a sideways scroller, so all reviews are visible while scrolling down.
+- 2026-11-30 Homepage order changed on Hammad's request: Client Feedback (video + written reviews) now sits directly below Projects; other sections keep their order underneath (local commit, not pushed).
