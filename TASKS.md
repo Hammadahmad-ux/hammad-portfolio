@@ -4,6 +4,9 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
 
+- [ ] Freelancer.com: verify phone (blue "Verify via SMS" banner) and KYC/ID, so Claude can publish the 10 portfolio items (images ready in scratchpad, copy in src/lib/portfolio.ts); decide Plus free trial (then $9.99/100 bids) vs Basic $4.99/50
+- [ ] Week 1 sign-ups (docs/platforms-plan.md section 4): Upwork (CNIC name, ID video check, Direct to Local Bank PKR), n8n community forum, then Fiverr seller + Payoneer. Tell Claude when each exists so it writes the profile copy
+- [ ] Report platform numbers here each week (proposals sent, replies, wins) for docs/platforms-log.md
 - [ ] Clutch: send the review link https://review.clutch.co/review?provider_id=2786564 to Tyler, Beth, Renan, Margaret (message in docs/listings-kit.md); add more portfolio items later (needs timeline, cost range, client size per project). Profile under Clutch review; Lahore location verifies in 7-10 business days
 - [ ] Screenshots for WhatsApp agent, AI dispatcher, speed-to-lead, Instant Auto Shopper (n8n workflows, dashboards) so their galleries can go live
 - [ ] Same title/blurb on LinkedIn, GitHub, Contra; remove street address and "5+ years" from GitHub
@@ -14,6 +17,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Next for Claude (Phase 2)
 
+- [ ] Platforms: Freelancer 10 portfolio items after phone verify; Upwork profile + 6 case studies; Fiverr 3 gigs (title, 5 tags, 3 packages, 1,200-char description, FAQs, 1280x769 images); LinkedIn Service Page copy + 12 post drafts; Retell partner application answers. Daily task drafts proposals into ../proposals/
 - [ ] Next Google indexing (quota is a rolling ~14/24h; hit again 6 Dec ~15:45): /industries/training-providers, /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides/missed-call-text-back-for-trades, /guides/estate-agency-lead-follow-up-automation, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already in Bing)
 - [ ] ~13 Dec: check Search Console Pages report + Review snippets validation; check Bing index (site:hammadahmad.dev) and Bing sitemap status
 - [ ] Next guides (plan section 6): WhatsApp AI agent build vs buy; children's home website checklist; Next.js vs WordPress vs Wix Studio for UK small businesses
@@ -21,6 +25,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Done
 
+- [x] 6 Dec 2026 (part 12): freelance platforms deep research (5 researchers + report, docs/research/freelance-platforms-report.md) and plan docs/platforms-plan.md; Freelancer.com profile updated (headline, $25/hr, 20 skills, new summary); daily task now scans public job pages and drafts proposals (never submits)
 - [x] 6 Dec 2026 (part 11): Clutch free profile submitted (Hammad Ahmad, Freelancer, 2022, $25-49/hr, $1,000+, Lahore + UK phone; services Web Dev 30 / Mobile 25 / Web Design 15 / AI Dev 15 / AI Agents 15). Alter Academy App portfolio item published (Oct-Nov 2026, client 1-10, <$10k: Claude's estimates on Hammad's say-so)
 - [x] 6 Dec 2026 (part 10): reviewed the "52 free backlinks" reel; kept only the 5 service-provider directories, wrote docs/listings-kit.md (copy, portfolio items, review request)
 - [x] 6 Dec 2026 (part 9): Access Denied Car Keys project added (gallery, cover, links); submitted to Bing and Google indexing requested
