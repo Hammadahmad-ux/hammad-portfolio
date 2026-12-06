@@ -49,6 +49,10 @@ export const metadata: Metadata = {
     },
   },
   icons: { icon: "/assets/favicon.svg" },
+  // Bing Webmaster Tools ownership (feeds ChatGPT search and Copilot). Keep it.
+  verification: {
+    other: { "msvalidate.01": "8F000A5ED6A3F830E331858BA268D3F0" },
+  },
   ...(siteUrl
     ? {
         alternates: {
