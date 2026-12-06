@@ -100,15 +100,9 @@ export default async function ProjectPage({ params }: PageProps) {
       ...(siteUrl ? { "@id": `${siteUrl}/#person` } : {}),
       name: "Hammad Ahmad",
     },
-    ...(project.clientReview
-      ? {
-          review: {
-            "@type": "Review",
-            reviewBody: project.clientReview.quote,
-            author: { "@type": "Person", name: project.clientReview.name },
-          },
-        }
-      : {}),
+    // No Review markup: Google needs a star rating for review snippets and these
+    // filmed reviews have none, so it flagged "invalid item" (6 Dec 2026). The
+    // quote stays visible on the page.
   };
 
   const breadcrumbs = {
