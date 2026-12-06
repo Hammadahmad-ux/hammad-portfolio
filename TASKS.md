@@ -4,7 +4,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
 
-- [ ] Clutch profile only (Hammad dropped DesignRush, GoodFirms, TechBehemoths, Sortlist on 6 Dec). Onboarding started as "Hammad Ahmad", Freelancer; needs founding year, hourly rate, min project size, then portfolio + review requests (Tyler, Beth, Renan, Margaret)
+- [ ] Clutch: send the review link https://review.clutch.co/review?provider_id=2786564 to Tyler, Beth, Renan, Margaret (message in docs/listings-kit.md); add more portfolio items later (needs timeline, cost range, client size per project). Profile under Clutch review; Lahore location verifies in 7-10 business days
 - [ ] Screenshots for WhatsApp agent, AI dispatcher, speed-to-lead, Instant Auto Shopper (n8n workflows, dashboards) so their galleries can go live
 - [ ] Same title/blurb on LinkedIn, GitHub, Contra; remove street address and "5+ years" from GitHub
 - [ ] Price bands (optional) for service pages and /pricing.md
@@ -21,6 +21,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Done
 
+- [x] 6 Dec 2026 (part 11): Clutch free profile submitted (Hammad Ahmad, Freelancer, 2022, $25-49/hr, $1,000+, Lahore + UK phone; services Web Dev 30 / Mobile 25 / Web Design 15 / AI Dev 15 / AI Agents 15). Alter Academy App portfolio item published (Oct-Nov 2026, client 1-10, <$10k: Claude's estimates on Hammad's say-so)
 - [x] 6 Dec 2026 (part 10): reviewed the "52 free backlinks" reel; kept only the 5 service-provider directories, wrote docs/listings-kit.md (copy, portfolio items, review request)
 - [x] 6 Dec 2026 (part 9): Access Denied Car Keys project added (gallery, cover, links); submitted to Bing and Google indexing requested
 - [x] 6 Dec 2026 (part 8): workflow diagrams for WhatsApp agent, AI dispatcher, speed-to-lead and Instant Auto Shopper (project pages + automation service pages)

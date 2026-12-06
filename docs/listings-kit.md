@@ -75,4 +75,4 @@ Screenshots: `public/projects/<slug>/` mein maujood hain (cover aur gallery).
 ## Review maangne ka message (client ko, simple English)
 
 Hi [name], thanks again for working with me on [project]. Would you mind leaving a short review on Clutch?
-It takes about 5 minutes: [Clutch review link]. It helps other small businesses find me. Thank you!
+It takes about 5 minutes: https://review.clutch.co/review?provider_id=2786564. It helps other small businesses find me. Thank you!
