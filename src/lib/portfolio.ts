@@ -1193,19 +1193,21 @@ export const projects: Project[] = [
     title: "SSP Statify",
     category: "apps",
     shortDescription:
-      "A tournament operations platform for competitive PUBG Mobile.",
+      "The live scoring and broadcast engine behind SSP Esports' PUBG Mobile streams, plus the sspstatify.com tournament platform.",
     summary:
-      "An esports data platform that turns competitive match activity into live statistics, player analytics and tournament insight.",
+      "I built the engine that runs the live scoreboard, match standings and MVP overlays on SSP Esports' YouTube streams (12K subscribers, 500+ videos), and the sspstatify.com platform that holds the stats.",
     platform: ["Web"],
     capabilities: [
+      "Broadcast Overlay Engine",
       "Live Match Data",
       "Player Analytics",
       "Tournament Records",
       "Data API",
     ],
     overview:
-      "SSP Statify turns competitive match activity into statistics an esports audience can actually use. The platform pulls live match data into one dashboard alongside player performance analytics and tournament insights, with browsable team, player and tournament records behind it. A public API exposes the same data for use outside the dashboard.",
+      "The same engine drives the graphics viewers see on SSP Esports' YouTube streams: the live in-game scoreboard, match standings after every game and the overall MVP card, updated from the match data rather than typed in by hand. SSP Statify turns competitive match activity into statistics an esports audience can actually use. The platform pulls live match data into one dashboard alongside player performance analytics and tournament insights, with browsable team, player and tournament records behind it. A public API exposes the same data for use outside the dashboard.",
     features: [
+      "Live Broadcast Overlays: Scoreboard, Standings & MVP",
       "Live Match Data",
       "Player Performance Analytics",
       "Team & Roster Records",
@@ -1213,9 +1215,51 @@ export const projects: Project[] = [
       "Analytics Dashboard",
       "Public Data API",
     ],
+    gallery: [
+      {
+        device: "desktop",
+        src: "/projects/ssp-statify/gallery/stream-7200.webp",
+        alt: "Match standings overlay on an SSP Esports Juggernaut III grand finals stream, listing teams with place, eliminations and points.",
+        caption: "Match standings overlay on a live SSP Esports stream",
+        width: 1440,
+        height: 810,
+      },
+      {
+        device: "desktop",
+        src: "/projects/ssp-statify/gallery/stream-5400.webp",
+        alt: "Overall MVP overlay showing a player's eliminations, knocks, damage and assists.",
+        caption: "Overall MVP card, filled from match data",
+        width: 1440,
+        height: 810,
+      },
+      {
+        device: "desktop",
+        src: "/projects/ssp-statify/gallery/stream-3600.webp",
+        alt: "Live gameplay with the team scoreboard overlay down the right side of the stream.",
+        caption: "Live in-game scoreboard during a match",
+        width: 1440,
+        height: 810,
+      },
+      {
+        device: "desktop",
+        src: "/projects/ssp-statify/gallery/stream-1800.webp",
+        alt: "Map overlay showing team positions and the flight path before a match.",
+        caption: "Map view with team positions",
+        width: 1440,
+        height: 810,
+      },
+      {
+        device: "desktop",
+        src: "/projects/ssp-statify/gallery/desktop-01.webp",
+        alt: "sspstatify.com homepage reading This is esports ops, with the latest news panel.",
+        caption: "sspstatify.com homepage",
+        width: 1440,
+        height: 900,
+      },
+    ],
     thumbnail: {
       src: "/projects/ssp-statify/thumbnail.webp",
-      alt: "SSP Statify project cover showing the esports statistics dashboard on desktop and mobile.",
+      alt: "SSP Statify cover: the match standings overlay from an SSP Esports stream on a laptop.",
       width: 1440,
       height: 810,
     },
@@ -1245,11 +1289,10 @@ export const projects: Project[] = [
       "Demo & Enquiry Flow",
     ],
     thumbnail: {
-      src: "/projects/cricket-analytics/desktop.webp",
-      alt: "The Cricket Analytics platform homepage with its tactical analysis panel.",
-      width: 1037,
-      height: 526,
-      fit: "contain",
+      src: "/projects/cricket-analytics/thumbnail.webp",
+      alt: "Cricket Analytics cover: the platform homepage on a laptop.",
+      width: 1440,
+      height: 810,
     },
   },
   {
@@ -1402,7 +1445,7 @@ export const projects: Project[] = [
     ],
     thumbnail: {
       src: "/projects/instant-auto-shopper/thumbnail.webp",
-      alt: "Instant Auto Shopper project cover showing the pricing-intelligence dashboard on laptop and mobile.",
+      alt: "Instant Auto Shopper cover: diagram of the daily pricing workflow, from reading competitor sites to the dashboard.",
       width: 1440,
       height: 810,
     },
@@ -1465,8 +1508,8 @@ export const projects: Project[] = [
       "Team Notifications",
     ],
     thumbnail: {
-      src: "/projects/whatsapp-ai-agent/desktop.webp",
-      alt: "WhatsApp AI Agent overview showing an assistant conversation and its automation workflow.",
+      src: "/projects/whatsapp-ai-agent/thumbnail.webp",
+      alt: "WhatsApp AI Agent cover: diagram of the enquiry workflow, from the first message to the CRM.",
       width: 1440,
       height: 810,
     },
@@ -1535,7 +1578,7 @@ export const projects: Project[] = [
     ],
     thumbnail: {
       src: "/projects/home-services-ai-dispatcher/thumbnail.webp",
-      alt: "Home Services AI Dispatcher project cover showing the dispatch dashboard on desktop and mobile.",
+      alt: "Home Services AI Dispatcher cover: diagram of the voice dispatch workflow with Twilio, Calendly, Airtable and Zapier.",
       width: 1440,
       height: 810,
     },
@@ -1598,11 +1641,10 @@ export const projects: Project[] = [
       "Conversion & Team Reporting",
     ],
     thumbnail: {
-      src: "/projects/real-estate-speed-to-lead/desktop.webp",
-      alt: "Real estate CRM overview showing the lead dashboard, speed-to-lead trend and mobile view.",
+      src: "/projects/real-estate-speed-to-lead/thumbnail.webp",
+      alt: "Real Estate Speed-to-Lead cover: diagram of the lead response workflow.",
       width: 1440,
-      height: 960,
-      fit: "contain",
+      height: 810,
     },
     workflow: [
       {
