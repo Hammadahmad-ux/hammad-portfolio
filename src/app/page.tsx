@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { contactHref, contactMethods } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
+import { servicePages } from "@/lib/services";
 import { SelectedWork } from "@/components/selected-work";
 import { Services } from "@/components/services";
 import { About } from "@/components/about";
@@ -35,12 +36,24 @@ const structuredData = {
       ...(github ? { sameAs: [github] } : {}),
       ...(siteUrl ? { url: siteUrl } : {}),
       worksFor: { "@id": "https://sadaworks.com/#organization" },
+      // Each service page, offered by this Person.
+      makesOffer: servicePages.map((page) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: page.title,
+          ...(siteUrl ? { url: `${siteUrl}/services/${page.slug}` } : {}),
+        },
+      })),
+      image: (siteUrl ?? "") + "/assets/profile-pic.jpeg",
       knowsAbout: [
         "Web design and development",
         "Full stack development",
         "Mobile app development",
         "AI automation",
         "AI voice agents",
+        "WhatsApp AI agents",
+        "Speed-to-lead automation",
         "Next.js",
         "React",
         "Flutter",

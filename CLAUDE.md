@@ -4,6 +4,14 @@
 
 Updated 2026-12-06. Read this before continuing work. The user asked to save the context here so Claude can continue without rebuilding or redesigning the finished hero.
 
+**Current state first (6 Dec 2026):** SEO/AEO/GEO plan is `docs/seo-plan.md`; open tasks are `TASKS.md`. Older sections below describe the first build (e.g. "nine temporary entries", "not a git repo"); the data in `src/lib/` is authoritative. Skills used here: ponytail (+ ponytail-review), graphify, claude-seo + ai-seo for SEO work, task-management for TASKS.md.
+
+**Added 6 Dec 2026:**
+
+- `src/lib/services.ts` + `src/app/services/[slug]/page.tsx` + `src/components/service-detail.tsx`: 6 service pages (Service + BreadcrumbList schema). Copy uses only facts the case studies/reviews support: no prices, timelines or stats Hammad has not confirmed. Footer lists every service; project pages link their related services.
+- `Project.gallery` (`GalleryImage`: device desktop|mobile, caption, alt): "Project Visuals" section on project pages. Web screens are real captures of the live sites (1440x900 desktop, 600w mobile webp under `public/projects/<slug>/gallery/`). Re-capture with a headless-Chrome script (hide cookie/newsletter popups), one site at a time.
+- `alter-academy-app` (first in `projects`) is the flagship; `src/components/featured-project.tsx` shows it above the project grid. Screens come from the app repo's `docs/store/screenshots/iphone-6.9` (demo data, already public on the App Store). Never publish client-internal data from that repo (members, payments, internal numbers).
+
 ## Working agreement
 
 - The user communicates in Roman Urdu. Keep progress updates and final replies concise and practical.
@@ -120,3 +128,4 @@ The homepage extension and category-first gallery are implemented. No deployment
 - 2026-11-30 Homepage order changed on Hammad's request: Client Feedback (video + written reviews) now sits directly below Projects; other sections keep their order underneath (pushed d4a6324, live verified).
 - 2026-12-06 Added Fractional Leaders Group (web, 2nd in Web list, fractionalleadersgroup.com, homepage design + animation; cover built from real site screenshots) and Beth's video review (2nd in video order; transcript made locally with whisper, names corrected to Hammad/SadaWorks; client surname not supplied). Verify section + llms.txt updated (8 video reviews, 14 projects). Pushed ddf28a7, live verified (video 2nd, project 2nd, project page + llms.txt). New project URL not yet in Search Console: request indexing for /projects/fractional-leaders-group.
 - 2026-12-06 Live images broke: Vercel free image-optimization quota exhausted (every /_next/image returned 402, incl. hero portrait). Set images.unoptimized in next.config.ts so /public files are served as-is (all are small webp/jpeg). Keep new images pre-sized (≤ ~200 KB webp); don't re-enable the optimizer unless the Vercel plan changes.
+- 2026-12-06 SEO batch (local, not pushed): Alter Academy App flagship project + homepage featured card; 6 service pages; galleries for 6 live web projects; project titles "<Project>: <Category> Case Study"; BreadcrumbList/images/Service schema, Person makesOffer + image; sitemap adds services, drops build-time lastmod; homepage title/description; llms.txt + Verify section updated; docs/seo-plan.md + TASKS.md.

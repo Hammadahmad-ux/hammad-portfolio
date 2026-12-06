@@ -1,3 +1,4 @@
+import { FeaturedProject } from "./featured-project";
 import { ProjectGallery } from "./project-gallery";
 import styles from "./homepage-sections.module.css";
 
@@ -18,6 +19,7 @@ export function SelectedWork() {
           discipline.
         </p>
       </div>
+      <FeaturedProject />
       <ProjectGallery />
     </section>
   );

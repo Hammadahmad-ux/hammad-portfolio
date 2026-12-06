@@ -20,6 +20,7 @@
 
 ## Independently checkable proof
 - Lockabea's live website footer reads "Web design by SadaWorks" (https://www.lockabea.com/)
+- The Alter Academy app is live on the App Store (https://apps.apple.com/us/app/alter-academy/id6760417940)
 - Tourch — Reliable Rides is live on the App Store and Google Play
 - Live client websites: alteracademy.co, lockabea.com, oasis-house.net, boviaccess.co.uk, transparentliving.co.uk, fractionalleadersgroup.com
 
@@ -33,6 +34,14 @@
 - Everfit — app integration
 - Instant Auto Shopper — AI pricing-intelligence automation
 
+## Service pages
+- [Websites for Small Businesses](https://hammadahmad.dev/services/small-business-websites): website design, redesigns, quote and booking flows, emergency fixes
+- [n8n & AI Automation](https://hammadahmad.dev/services/n8n-ai-automation): workflow automation in n8n, Zapier or Make, with AI models such as Claude and Gemini
+- [AI Voice Agents & AI Receptionists](https://hammadahmad.dev/services/ai-voice-agents): call answering, qualification and booking for trades and home services
+- [WhatsApp AI Agents](https://hammadahmad.dev/services/whatsapp-ai-agents): instant replies, qualification, booking and CRM hand-off on WhatsApp
+- [Speed-to-Lead & CRM Automation](https://hammadahmad.dev/services/lead-follow-up-automation): one lead pipeline, instant first reply, automated follow-ups, response-time reporting
+- [Mobile App & SaaS Development](https://hammadahmad.dev/services/app-development): Flutter apps for iOS and Android, backends, admin panels and dashboards
+
 ## Projects: Web Design & Development
 - [Alter Academy](https://hammadahmad.dev/projects/alter-academy): A course and booking website for an auto locksmith training academy. Live site: https://alteracademy.co/ Status: Live.
 - [Fractional Leaders Group](https://hammadahmad.dev/projects/fractional-leaders-group): An animated homepage redesign for a UK fractional leadership firm. Live site: https://www.fractionalleadersgroup.com/ Status: Live.
@@ -42,6 +51,7 @@
 - [Oasis House](https://hammadahmad.dev/projects/oasis-house): A care-focused website for children's residential services. Live site: https://oasis-house.net/ Status: Client project.
 
 ## Projects: Apps
+- [Alter Academy App](https://hammadahmad.dev/projects/alter-academy-app): An iPhone and iPad app for auto locksmiths with video training, lock pick search, a job CRM, community chat and a tools shop. Built with Flutter, Firebase and a React admin panel. Status: Live on the App Store.
 - [Tourch — Reliable Rides](https://hammadahmad.dev/projects/tourch-reliable-rides): A ride-hailing app with booking, live tracking and trip-sharing features. Status: Released on App Store & Google Play.
 - [SSP Statify](https://hammadahmad.dev/projects/ssp-statify): A tournament operations platform for competitive PUBG Mobile.
 - [Cricket Analytics SaaS Platform](https://hammadahmad.dev/projects/cricket-analytics): A SaaS project for cricket data, performance analysis and insights.

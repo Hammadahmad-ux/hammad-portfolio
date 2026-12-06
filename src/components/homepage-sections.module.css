@@ -1349,7 +1349,8 @@ a.projectAction:hover svg {
   gap: 0 clamp(20px, 2.4vw, 34px);
 }
 .footerNav a,
-.footerContact a {
+.footerContact a,
+.footerServices a {
   position: relative;
   padding: 7px 0;
   color: #b7b7b0;
@@ -1361,7 +1362,8 @@ a.projectAction:hover svg {
 }
 /* Reveals from the left, retracts toward the right, like the header links. */
 .footerNav a::after,
-.footerContact a::after {
+.footerContact a::after,
+.footerServices a::after {
   content: "";
   position: absolute;
   right: 0;
@@ -1374,13 +1376,25 @@ a.projectAction:hover svg {
   transition: transform 320ms ease;
 }
 .footerNav a:is(:hover, :focus-visible),
-.footerContact a:is(:hover, :focus-visible) {
+.footerContact a:is(:hover, :focus-visible),
+.footerServices a:is(:hover, :focus-visible) {
   color: #f5f5f1;
 }
 .footerNav a:is(:hover, :focus-visible)::after,
-.footerContact a:is(:hover, :focus-visible)::after {
+.footerContact a:is(:hover, :focus-visible)::after,
+.footerServices a:is(:hover, :focus-visible)::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+/* Service pages, one row under the footer: sitewide links into each service. */
+.footerServices {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  gap: 0 clamp(20px, 2.4vw, 34px);
+  padding-top: 18px;
+  border-top: 1px solid #33332f;
 }
 .footerTop {
   display: inline-flex;
@@ -1800,7 +1814,8 @@ a.projectAction:hover svg {
     margin-top: 10px;
   }
   .footerNav a,
-  .footerContact a {
+  .footerContact a,
+  .footerServices a {
     padding: 16px 0;
     font-size: 11px;
   }

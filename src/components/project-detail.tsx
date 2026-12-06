@@ -10,6 +10,7 @@ import {
   getProjectLinks,
   type Project,
 } from "@/lib/portfolio";
+import { getServicesForProject } from "@/lib/services";
 import styles from "./project-detail.module.css";
 
 const externalProps = { target: "_blank", rel: "noopener noreferrer" };
@@ -130,8 +131,106 @@ function Showcase({ project }: { project: Project }) {
   );
 }
 
+/**
+ * Real screens of the delivered work: desktop screens in a browser frame,
+ * mobile screens in a phone frame. Each opens full size in a new tab.
+ */
+function Visuals({ project, index }: { project: Project; index: string }) {
+  const desktop = project.gallery?.filter((s) => s.device === "desktop") ?? [];
+  const mobile = project.gallery?.filter((s) => s.device === "mobile") ?? [];
+  const host = project.liveUrl
+    ? new URL(project.liveUrl).host.replace(/^www\./, "")
+    : undefined;
+
+  return (
+    <section className={styles.section}>
+      <div className={styles.shell}>
+        <div className={styles.visualsHead}>
+          <SectionHeading
+            index={index}
+            label="Visuals"
+            lead="Project"
+            accent="Visuals"
+          />
+          <p className={styles.body}>
+            Real screens from the {project.title} build
+            {host ? `, captured from ${host}` : ""}.
+          </p>
+        </div>
+
+        {desktop.length > 0 ? (
+          <ul className={styles.desktopGrid} data-reveal="stagger">
+            {desktop.map((screen) => (
+              <li key={screen.src}>
+                <figure className={styles.screen}>
+                  <a
+                    className={styles.browser}
+                    href={screen.src}
+                    {...externalProps}
+                    aria-label={`Open full size: ${screen.alt}`}
+                  >
+                    <span className={styles.browserBar} aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      {host ? <b>{host}</b> : null}
+                    </span>
+                    <Image
+                      className={styles.screenImage}
+                      src={screen.src}
+                      alt={screen.alt}
+                      width={screen.width}
+                      height={screen.height}
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption className={styles.screenCaption}>
+                    {screen.caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {mobile.length > 0 ? (
+          <ul
+            className={`${styles.mobileRow}${mobile.length > 4 ? ` ${styles.mobileRowWide}` : ""}`}
+            data-reveal="stagger"
+          >
+            {mobile.map((screen) => (
+              <li key={screen.src}>
+                <figure className={styles.screen}>
+                  <a
+                    className={styles.phone}
+                    href={screen.src}
+                    {...externalProps}
+                    aria-label={`Open full size: ${screen.alt}`}
+                  >
+                    <Image
+                      className={styles.phoneImage}
+                      src={screen.src}
+                      alt={screen.alt}
+                      width={screen.width}
+                      height={screen.height}
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption className={styles.screenCaption}>
+                    {screen.caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
 /** Numbered eyebrow plus the oversized solid/outlined section heading. */
-function SectionHeading({
+export function SectionHeading({
   index,
   label,
   lead,
@@ -153,6 +252,31 @@ function SectionHeading({
         <span className={styles.outline}>{accent}</span>
       </h2>
     </div>
+  );
+}
+
+/** Links each case study to the service pages that cite it. */
+function RelatedServices({ slug }: { slug: string }) {
+  const related = getServicesForProject(slug);
+  if (related.length === 0) return null;
+
+  return (
+    <nav className={styles.cta} aria-label="Related services">
+      <div className={styles.shell} data-reveal="stagger">
+        <p className={styles.eyebrow}>Need something similar?</p>
+        {related.map((service) => (
+          <Link
+            className={styles.ctaLink}
+            key={service.slug}
+            href={`/services/${service.slug}`}
+          >
+            <span className={styles.ctaLabel}>{service.title}</span>
+            <span className={styles.ctaHost}>Service</span>
+            <SectionArrow />
+          </Link>
+        ))}
+      </div>
+    </nav>
   );
 }
 
@@ -228,6 +352,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   // Numbering follows the sections that actually render, so there are no gaps.
   const order: string[] = [];
   if (project.overview) order.push("overview");
+  if (project.gallery?.length) order.push("visuals");
   if (project.challenge) order.push("challenge");
   if (project.solution) order.push("solution");
   if (project.features?.length) order.push("features");
@@ -296,6 +421,10 @@ export function ProjectDetail({ project }: { project: Project }) {
                 </div>
               </div>
             </section>
+          ) : null}
+
+          {project.gallery?.length ? (
+            <Visuals project={project} index={number("visuals")} />
           ) : null}
 
           {hasStory ? (
@@ -379,6 +508,8 @@ export function ProjectDetail({ project }: { project: Project }) {
               </div>
             </section>
           ) : null}
+
+          <RelatedServices slug={project.slug} />
 
           <MoreProjects slug={project.slug} />
         </article>

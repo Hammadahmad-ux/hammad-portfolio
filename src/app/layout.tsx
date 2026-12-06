@@ -13,9 +13,9 @@ const anton = localFont({
   weight: "400",
 });
 
-const title = "Hammad Ahmad — Full Stack Developer & Automation Expert";
+const title = "Hammad Ahmad — Freelance Full Stack & AI Automation Developer";
 const description =
-  "Hammad Ahmad is a freelance Full Stack Developer and Automation Expert building modern websites, web applications, mobile products and AI-powered automation systems.";
+  "Freelance full stack developer and AI automation expert. Websites for UK small businesses, Flutter apps, n8n automations, WhatsApp and AI voice agents. 8 client video reviews.";
 
 export const metadata: Metadata = {
   // Absolute URLs are only emitted once a production origin is configured.
