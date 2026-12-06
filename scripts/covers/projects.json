@@ -132,33 +132,10 @@
     "bg1": "#0b1a3a",
     "bg2": "#1f4fbf",
     "accent": "#7dd3fc",
-    "eyebrow": "AI automation \u00b7 pricing intelligence",
+    "eyebrow": "Pricing automation \u00b7 Colonial Subaru, USA",
     "headline": "Know where your<br><em>discounts fall behind</em>",
-    "word": "AUTO SHOPPER",
-    "flowname": "Daily pricing workflow",
-    "sb": 0.17,
-    "flow": [
-      {
-        "kind": "trigger",
-        "title": "Every morning"
-      },
-      {
-        "kind": "step",
-        "title": "Read competitor websites"
-      },
-      {
-        "kind": "step",
-        "title": "Compare discounts"
-      },
-      {
-        "kind": "step",
-        "title": "Flag the gaps"
-      },
-      {
-        "kind": "result",
-        "title": "Dashboard and daily report"
-      }
-    ]
+    "word": "COLONIAL",
+    "desktop": "instant-auto-shopper/gallery/dashboard-cover.webp"
   },
   "whatsapp-ai-agent": {
     "bg1": "#063d2a",

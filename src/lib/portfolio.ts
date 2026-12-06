@@ -1423,18 +1423,21 @@ export const projects: Project[] = [
     title: "Instant Auto Shopper",
     category: "automation",
     shortDescription:
-      "A daily pricing-intelligence dashboard that tracks competitor car discounts.",
+      "A daily pricing-intelligence system for Colonial Subaru in the USA that tracks competitor car discounts and emails the sales team a report every morning.",
     summary:
-      "An automation that reads nearby dealer websites every day and shows a car dealership where its discounts fall behind the competition.",
+      "A full system for Colonial Subaru (USA): every morning it reads the stock and advertised discounts of nearby Subaru dealers, compares them with Colonial's own 25 models, flags where Colonial is losing deals and emails the report to the team.",
+    client: "Colonial Subaru (USA)",
+    year: "2026",
     platform: ["Web dashboard"],
     capabilities: [
       "Daily Competitor Scans",
       "Discount Gap Alerts",
       "Vehicle Lookup",
       "Daily Reports",
+      "Customer Card",
     ],
     overview:
-      "A pricing-intelligence dashboard for a car dealership. Every morning it reads the websites of competing dealers, compares their advertised discounts against the dealership's own across its vehicle range, and flags the cars where the gap is large enough to lose a sale. The team sees which vehicles need action first, which competitor is pushing hardest, and a trust panel showing when each dealer was last read and how many cars were captured.",
+      "Built for Colonial Subaru, a family-owned Subaru dealer in the USA, and in daily use. Each morning around 10 AM Eastern it reads Colonial's own new inventory (about 165 cars) and the websites of four or five nearby Subaru dealers, then compares advertised discounts model by model after doc fees. Any car where Colonial is $300 or more behind the deepest competitor is flagged, and by about 10:30 AM the report is emailed to the team; 49 daily reports had gone out by early December 2026. Staff can also look up any car by stock number or VIN and print a customer card for the showroom. A pricing-intelligence dashboard for a car dealership. Every morning it reads the websites of competing dealers, compares their advertised discounts against the dealership's own across its vehicle range, and flags the cars where the gap is large enough to lose a sale. The team sees which vehicles need action first, which competitor is pushing hardest, and a trust panel showing when each dealer was last read and how many cars were captured.",
     features: [
       "Daily Dealer Website Scans",
       "Discount Gap Alerts",
@@ -1442,10 +1445,46 @@ export const projects: Project[] = [
       "Vehicle Lookup",
       "Daily Reports",
       "Scan Trust Summary",
+      "Printable Customer Card",
+    ],
+    gallery: [
+      {
+        device: "desktop",
+        src: "/projects/instant-auto-shopper/gallery/dashboard.webp",
+        alt: "Colonial Subaru pricing dashboard showing today's scan time, losing deals, over-discounted cars, the biggest gap and dealers checked.",
+        caption: "Daily dashboard: where Colonial's discounts stand today",
+        width: 1512,
+        height: 771,
+      },
+      {
+        device: "desktop",
+        src: "/projects/instant-auto-shopper/gallery/chart.webp",
+        alt: "Bar chart of each vehicle's discount gap against the deepest competitor, with a $300 alert line.",
+        caption:
+          "Every model against the deepest competitor, with the $300 alert line",
+        width: 1512,
+        height: 771,
+      },
+      {
+        device: "desktop",
+        src: "/projects/instant-auto-shopper/gallery/dealers.webp",
+        alt: "Ranking of competing dealers by how often they offer the deepest discount, with names replaced by Dealer A, B and C.",
+        caption: "Which competitor pushes hardest (dealer names hidden)",
+        width: 1512,
+        height: 771,
+      },
+      {
+        device: "desktop",
+        src: "/projects/instant-auto-shopper/gallery/reports.webp",
+        alt: "List of daily reports with alert counts, dealers checked and email sent status.",
+        caption: "A report emailed to the team every morning",
+        width: 1512,
+        height: 771,
+      },
     ],
     thumbnail: {
       src: "/projects/instant-auto-shopper/thumbnail.webp",
-      alt: "Instant Auto Shopper cover: diagram of the daily pricing workflow, from reading competitor sites to the dashboard.",
+      alt: "Instant Auto Shopper cover: the Colonial Subaru pricing dashboard on a laptop.",
       width: 1440,
       height: 810,
     },
