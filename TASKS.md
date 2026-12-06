@@ -4,6 +4,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
 
+- [ ] Directory profiles (docs/listings-kit.md): choose listing name (Hammad Ahmad vs SadaWorks), create accounts on Clutch, DesignRush, GoodFirms, TechBehemoths, Sortlist; give rate band + min project size. Then Claude fills the profiles in Chrome
 - [ ] Screenshots for WhatsApp agent, AI dispatcher, speed-to-lead, Instant Auto Shopper (n8n workflows, dashboards) so their galleries can go live
 - [ ] Same title/blurb on LinkedIn, GitHub, Contra; remove street address and "5+ years" from GitHub
 - [ ] Price bands (optional) for service pages and /pricing.md
@@ -20,6 +21,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Done
 
+- [x] 6 Dec 2026 (part 10): reviewed the "52 free backlinks" reel; kept only the 5 service-provider directories, wrote docs/listings-kit.md (copy, portfolio items, review request)
 - [x] 6 Dec 2026 (part 9): Access Denied Car Keys project added (gallery, cover, links); submitted to Bing and Google indexing requested
 - [x] 6 Dec 2026 (part 8): workflow diagrams for WhatsApp agent, AI dispatcher, speed-to-lead and Instant Auto Shopper (project pages + automation service pages)
 - [x] 6 Dec 2026 (part 7): service/industry/guide pages redesigned for scanning and conversion with real screenshots, proof figures, quotes, CTA band, step cards and FAQ accordions
