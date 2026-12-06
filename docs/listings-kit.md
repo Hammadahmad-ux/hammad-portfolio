@@ -26,7 +26,7 @@ Ek baat saaf: Google ke mutabiq directory links ranking mein aam taur par madad 
 
 ## Copy (simple English, paste as is)
 
-**Name:** Hammad Ahmad (SadaWorks) ← tumhare jawab ke baad final
+**Name:** Hammad Ahmad (freelancer listing; Hammad chose this 6 Dec 2026. SadaWorks stays in the description because the reviews mention it)
 
 **Tagline (60 chars):** Websites, apps and AI automation for UK small businesses
 
