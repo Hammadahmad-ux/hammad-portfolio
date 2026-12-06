@@ -74,6 +74,15 @@
   transform: rotate(-45deg);
 }
 
+/* Industry pages list problems, so a dash replaces the tick. */
+.problemList li::before {
+  top: 29px;
+  width: 12px;
+  height: 0;
+  border-left: 0;
+  transform: none;
+}
+
 .buildTitle {
   margin: 0;
   color: #131311;

@@ -5,18 +5,73 @@ import { ContactCta } from "./contact-cta";
 import { SectionArrow } from "./section-arrow";
 import { SectionHeading } from "./project-detail";
 import { getCategory, getProject } from "@/lib/portfolio";
-import { serviceProcess, servicePages, type ServicePage } from "@/lib/services";
+import {
+  getServicePage,
+  serviceProcess,
+  servicePages,
+  type ServicePage,
+} from "@/lib/services";
+import { industryPages, type IndustryPage } from "@/lib/industries";
 import { whatsappHref } from "@/lib/site";
 import base from "./project-detail.module.css";
 import styles from "./service-detail.module.css";
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 
-export function ServiceDetail({ page }: { page: ServicePage }) {
+type LinkGroup = { label: string; links: { href: string; title: string }[] };
+
+/**
+ * Service and industry pages share this layout. An industry page lists the
+ * problems that industry runs into where a service page lists who it is for.
+ */
+export function ServiceDetail(
+  props:
+    | { kind: "service"; page: ServicePage }
+    | { kind: "industry"; page: IndustryPage },
+) {
+  const { kind, page } = props;
   const work = page.projects
     .map((slug) => getProject(slug))
     .filter((project) => project !== undefined);
-  const others = servicePages.filter((other) => other.slug !== page.slug);
+  const toService = (service: ServicePage) => ({
+    href: `/services/${service.slug}`,
+    title: service.title,
+  });
+  const toIndustry = (industry: IndustryPage) => ({
+    href: `/industries/${industry.slug}`,
+    title: industry.title,
+  });
+  const groups: LinkGroup[] =
+    props.kind === "industry"
+      ? [
+          {
+            label: "Services for this industry",
+            links: props.page.services
+              .map((slug) => getServicePage(slug))
+              .filter((service) => service !== undefined)
+              .map(toService),
+          },
+          {
+            label: "Other industries",
+            links: industryPages
+              .filter((other) => other.slug !== page.slug)
+              .map(toIndustry),
+          },
+        ]
+      : [
+          {
+            label: "Industries that use this",
+            links: industryPages
+              .filter((industry) => industry.services.includes(page.slug))
+              .map(toIndustry),
+          },
+          {
+            label: "Other services",
+            links: servicePages
+              .filter((other) => other.slug !== page.slug)
+              .map(toService),
+          },
+        ];
 
   return (
     <main className="canvas relative bg-white">
@@ -25,7 +80,9 @@ export function ServiceDetail({ page }: { page: ServicePage }) {
         <article className={base.detail}>
           <header className={base.hero}>
             <div className={base.shell} data-reveal="stagger">
-              <p className={base.eyebrow}>Service</p>
+              <p className={base.eyebrow}>
+                {kind === "industry" ? "Industry" : "Service"}
+              </p>
               <h1 className={base.title}>{page.title}</h1>
               <p className={styles.answer}>{page.lead}</p>
               <div className={styles.actions}>
@@ -49,13 +106,24 @@ export function ServiceDetail({ page }: { page: ServicePage }) {
           <section className={base.section}>
             <div className={base.shell}>
               <div className={base.splitGrid} data-reveal="stagger">
-                <SectionHeading
-                  index="01"
-                  label="Who it's for"
-                  lead="Who it's"
-                  accent="For"
-                />
-                <ul className={styles.checkList}>
+                {kind === "industry" ? (
+                  <SectionHeading
+                    index="01"
+                    label="Common problems"
+                    lead="Common"
+                    accent="Problems"
+                  />
+                ) : (
+                  <SectionHeading
+                    index="01"
+                    label="Who it's for"
+                    lead="Who it's"
+                    accent="For"
+                  />
+                )}
+                <ul
+                  className={`${styles.checkList}${kind === "industry" ? ` ${styles.problemList}` : ""}`}
+                >
                   {page.forWho.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -175,21 +243,29 @@ export function ServiceDetail({ page }: { page: ServicePage }) {
             </div>
           </section>
 
-          <nav className={base.section} aria-label="Other services">
-            <div className={base.shell}>
-              <p className={base.eyebrow}>Other services</p>
-              <ul className={styles.otherList}>
-                {others.map((other) => (
-                  <li key={other.slug}>
-                    <Link href={`/services/${other.slug}`}>
-                      {other.title}
-                      <SectionArrow />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
+          {groups
+            .filter((group) => group.links.length > 0)
+            .map((group) => (
+              <nav
+                className={base.section}
+                aria-label={group.label}
+                key={group.label}
+              >
+                <div className={base.shell}>
+                  <p className={base.eyebrow}>{group.label}</p>
+                  <ul className={styles.otherList}>
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href}>
+                          {link.title}
+                          <SectionArrow />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </nav>
+            ))}
         </article>
         <ContactCta />
       </div>

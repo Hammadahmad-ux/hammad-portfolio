@@ -11,6 +11,7 @@ import {
   type Project,
 } from "@/lib/portfolio";
 import { getServicesForProject } from "@/lib/services";
+import { getIndustriesForProject } from "@/lib/industries";
 import styles from "./project-detail.module.css";
 
 const externalProps = { target: "_blank", rel: "noopener noreferrer" };
@@ -255,23 +256,30 @@ export function SectionHeading({
   );
 }
 
-/** Links each case study to the service pages that cite it. */
+/** Links each case study to the service and industry pages that cite it. */
 function RelatedServices({ slug }: { slug: string }) {
-  const related = getServicesForProject(slug);
+  const related = [
+    ...getServicesForProject(slug).map((page) => ({
+      href: `/services/${page.slug}`,
+      title: page.title,
+      kind: "Service",
+    })),
+    ...getIndustriesForProject(slug).map((page) => ({
+      href: `/industries/${page.slug}`,
+      title: page.title,
+      kind: "Industry",
+    })),
+  ];
   if (related.length === 0) return null;
 
   return (
     <nav className={styles.cta} aria-label="Related services">
       <div className={styles.shell} data-reveal="stagger">
         <p className={styles.eyebrow}>Need something similar?</p>
-        {related.map((service) => (
-          <Link
-            className={styles.ctaLink}
-            key={service.slug}
-            href={`/services/${service.slug}`}
-          >
-            <span className={styles.ctaLabel}>{service.title}</span>
-            <span className={styles.ctaHost}>Service</span>
+        {related.map((link) => (
+          <Link className={styles.ctaLink} key={link.href} href={link.href}>
+            <span className={styles.ctaLabel}>{link.title}</span>
+            <span className={styles.ctaHost}>{link.kind}</span>
             <SectionArrow />
           </Link>
         ))}

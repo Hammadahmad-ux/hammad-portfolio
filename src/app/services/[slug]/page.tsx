@@ -94,7 +94,7 @@ export default async function ServicePageRoute({ params }: PageProps) {
 
   return (
     <>
-      <ServiceDetail page={page} />
+      <ServiceDetail kind="service" page={page} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

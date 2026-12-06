@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/portfolio";
 import { servicePages } from "@/lib/services";
+import { industryPages } from "@/lib/industries";
 import { absoluteUrl, siteUrl } from "@/lib/site-url";
 
-// Homepage, the service pages and one detail route per project, from the data.
+// Homepage, service and industry pages, and one route per project, from the data.
 // No lastmod: a build-time date on every URL is noise search engines learn to ignore.
 export default function sitemap(): MetadataRoute.Sitemap {
   // Without a production origin there is no honest absolute URL to publish.
@@ -19,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const url = absoluteUrl(`/services/${page.slug}`);
       return url
         ? [{ url, changeFrequency: "monthly" as const, priority: 0.9 }]
+        : [];
+    }),
+    ...industryPages.flatMap((page) => {
+      const url = absoluteUrl(`/industries/${page.slug}`);
+      return url
+        ? [{ url, changeFrequency: "monthly" as const, priority: 0.8 }]
         : [];
     }),
     ...projects.flatMap((project) => {

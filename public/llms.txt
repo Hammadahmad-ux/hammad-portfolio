@@ -43,6 +43,12 @@
 - [Speed-to-Lead & CRM Automation](https://hammadahmad.dev/services/lead-follow-up-automation): one lead pipeline, instant first reply, automated follow-ups, response-time reporting
 - [Mobile App & SaaS Development](https://hammadahmad.dev/services/app-development): Flutter apps for iOS and Android, backends, admin panels and dashboards
 
+## Industry pages
+- [Trades & Home Services](https://hammadahmad.dev/industries/trades-and-home-services): quote-led websites, AI receptionist, WhatsApp booking, job management
+- [Care Providers](https://hammadahmad.dev/industries/care-providers): websites for care homes and children's homes that serve families and placing professionals
+- [Estate Agents](https://hammadahmad.dev/industries/estate-agents): lead capture, instant replies, automated follow-ups and speed-to-lead reporting
+- [Training Providers](https://hammadahmad.dev/industries/training-providers): course booking websites and member apps (Alter Academy website and app)
+
 ## Projects: Web Design & Development
 - [Alter Academy](https://hammadahmad.dev/projects/alter-academy): A course and booking website for an auto locksmith training academy. Live site: https://alteracademy.co/ Status: Live.
 - [Fractional Leaders Group](https://hammadahmad.dev/projects/fractional-leaders-group): An animated homepage redesign for a UK fractional leadership firm. Live site: https://www.fractionalleadersgroup.com/ Status: Live.

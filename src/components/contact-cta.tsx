@@ -1,5 +1,6 @@
 import { contactHref, contactMethods, whatsappHref } from "@/lib/site";
 import { servicePages } from "@/lib/services";
+import { industryPages } from "@/lib/industries";
 import { SectionArrow } from "./section-arrow";
 import styles from "./homepage-sections.module.css";
 
@@ -100,6 +101,16 @@ export function ContactCta() {
           <nav className={styles.footerServices} aria-label="Services">
             {servicePages.map((page) => (
               <a href={`/services/${page.slug}`} key={page.slug}>
+                {page.navLabel}
+              </a>
+            ))}
+          </nav>
+          <nav
+            className={`${styles.footerServices} ${styles.footerIndustries}`}
+            aria-label="Industries"
+          >
+            {industryPages.map((page) => (
+              <a href={`/industries/${page.slug}`} key={page.slug}>
                 {page.navLabel}
               </a>
             ))}
