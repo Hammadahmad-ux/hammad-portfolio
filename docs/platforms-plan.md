@@ -1,5 +1,7 @@
 # Freelance platforms ka plan (orders lane ke liye)
 
+> 7 Dec 2026: Hammad ne Upwork chhod diya (bohat competition). Neeche Upwork wali lines ab lagu nahi; focus Freelancer.com, Fiverr, LinkedIn, n8n forum, Clutch.
+
 Banaya: 6 Dec 2026. Poori research (English, sources ke saath): `docs/research/freelance-platforms-report.md`.
 Goal (Hammad ke alfaaz): har platform se orders aayen. Ye plan `docs/seo-plan.md` ke saath chalta hai, rozana task dono karta hai.
 
@@ -44,8 +46,8 @@ Direct channels par ye prices kabhi nahi dikhane.
 
 **Hafta 1 (7-13 Dec)**
 
-- Hammad: Freelancer phone verify + KYC; Upwork sign-up (CNIC wala naam, Direct to Local Bank); n8n forum account; Clutch review link 4 clients ko.
-- Claude: Freelancer 10 portfolio items; Upwork profile copy + 6 case studies; Fiverr 3 gigs ka poora text + 1280x769 images; n8n forum ke 3-5 fresh posts ke DM drafts.
+- Hammad: Freelancer phone verify + KYC; n8n forum account; Clutch review link 4 clients ko.
+- Claude: Freelancer 10 portfolio items; Fiverr 3 gigs ka poora text + 1280x769 images; n8n forum ke 3-5 fresh posts ke DM drafts.
 
 **Hafte 2-4 (14 Dec - 3 Jan, Christmas mein buyers kam)**
 
@@ -64,7 +66,7 @@ Direct channels par ye prices kabhi nahi dikhane.
 
 ## 5. Kharcha
 
-Mahina 1 takreeban $50 se kam: Upwork Connects $30-45, Freelancer Plus $9.99 (free trial nahi hai, 7 Dec ko check kiya), baaki sab free. Bark, LinkedIn Premium ($59.99) ya Contra Pro ($29) sirf tab jab free se inquiries aayen.
+Mahina 1 takreeban $50 se kam: Freelancer Plus $9.99 (free trial nahi hai, 7 Dec ko check kiya), baaki sab free. Bark, LinkedIn Premium ($59.99) ya Contra Pro ($29) sirf tab jab free se inquiries aayen.
 
 ## 6. Kaun kya karega (rules)
 
@@ -73,7 +75,6 @@ Mahina 1 takreeban $50 se kam: Upwork Connects $30-45, Freelancer Plus $9.99 (fr
 - **Sirf Hammad**: sign-up, password, ID/phone/video verification, payout setup, card ka OTP. Ye platforms kisi aur ko karne nahi dete.
 - **Hammad ki ek line ki OK**: (1) koi bhi kharcha (plan, Connects): Claude amount batata hai, Hammad "haan" kehta hai. (2) Proposals: rozana Claude list dikhata hai (job, bid, text), Hammad "bhej do 1, 3" kehta hai, phir Claude submit karta hai. (3) Client ko har reply aur LinkedIn ki har post: Claude draft dikhata hai, OK ke baad bhejta hai.
 - **Claude khud**: profiles, portfolio, gig pages aur images, jobs dhundna, proposal likhna, OK ke baad submit, follow-ups ka draft, scorecard.
-- **Upwork**: official Upwork connector (Claude ke Connectors mein) ke zariye: jobs dhundna, proposal draft, profile. Browser se bid nahi.
 - **Fiverr**: Fiverr ka official connector sirf buyers ke liye hai (gig nahi bana sakta). Gigs Claude Chrome mein aahista banayega (3-5 sec har click), security page aaya to ruk jayega.
 - **Freelancer.com**: Chrome mein aahista, din mein 5 bids tak, security page par ruk jana (6 Dec ko tez upload par warning aayi thi).
 - **LinkedIn**: profile ek baar Chrome mein aahista bharna; posts OK ke baad. Connection requests ya DMs bulk mein kabhi nahi (LinkedIn bots par account band karta hai).

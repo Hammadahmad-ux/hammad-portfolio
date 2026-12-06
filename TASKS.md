@@ -4,7 +4,6 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
 
-- [ ] Connect the official Upwork connector (Connectors > Upwork) after the Upwork account exists; Claude then searches jobs, drafts and submits proposals after Hammad's "bhej do"
 - [ ] Fiverr seller account + Payoneer; then Claude creates the 3 gigs slowly in Chrome (images ready in ../platform-kits/fiverr-images/)
 
 - [ ] Freelancer.com portfolio: 3 live; items 04-12 (incl. Instant Auto Shopper + SSP Statify) and new covers for 01-03 in ../freelancer-portfolio/. One-time task `freelancer-portfolio-slow-upload` runs 7 Dec 15:00 PKT and uploads slowly (max 5, stops at any security page). Plus has no free trial (checked 7 Dec): $9.99/mo, first charge $8.82 on card 4192 after balance; waiting for Hammad's yes
@@ -20,13 +19,17 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Next for Claude (Phase 2)
 
-- [ ] Platforms: Freelancer 10 portfolio items after phone verify; Upwork profile + 6 case studies; Fiverr 3 gigs (title, 5 tags, 3 packages, 1,200-char description, FAQs, 1280x769 images); LinkedIn Service Page copy + 12 post drafts; Retell partner application answers. Daily task drafts proposals into ../proposals/
+- [ ] LinkedIn: add the Alter Academy app (App Store + Google Play) to Featured; then one post a week from ../platform-kits/linkedin-n8n-retell.md after Hammad OKs each
+
+- [ ] Platforms: Freelancer 10 portfolio items after phone verify; Fiverr 3 gigs (title, 5 tags, 3 packages, 1,200-char description, FAQs, 1280x769 images); LinkedIn Service Page copy + 12 post drafts; Retell partner application answers. Daily task drafts proposals into ../proposals/
 - [ ] Next Google indexing (quota is a rolling ~14/24h; hit again 6 Dec ~15:45): /projects/alter-academy-app (Google Play added 7 Dec), /projects/instant-auto-shopper (real screens 7 Dec), /projects/ssp-statify (rewritten 7 Dec), /industries/training-providers, /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides/missed-call-text-back-for-trades, /guides/estate-agency-lead-follow-up-automation, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already in Bing)
 - [ ] ~13 Dec: check Search Console Pages report + Review snippets validation; check Bing index (site:hammadahmad.dev) and Bing sitemap status
 - [ ] Next guides (plan section 6): WhatsApp AI agent build vs buy; children's home website checklist; Next.js vs WordPress vs Wix Studio for UK small businesses
 - [ ] Re-check guide prices every ~3 months (Twilio, Vapi, Retell, n8n, Hetzner); bump `updated`
 
 ## Done
+
+- [x] 7 Dec 2026 (night): Upwork dropped (Hammad: too much competition) from plan, daily task and TASKS; LinkedIn headline, About and Services (+Application, iOS, Android Development) updated in Chrome (old text in ../platform-kits/linkedin-old-profile.md); 6 Freelancer proposal drafts in ../proposals/2026-12-07.md waiting for Hammad's "bhej do"
 
 - [x] 7 Dec 2026: Fiverr gig images (9, 1280x769) in ../platform-kits/fiverr-images/; platform rules rewritten (docs/platforms-plan.md §6: Claude does all, Hammad accounts + one-line OKs); daily task numbers drafts and may use the Upwork connector read-only
 
