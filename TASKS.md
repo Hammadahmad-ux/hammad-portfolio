@@ -3,8 +3,10 @@
 Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
+- [ ] Connect the official Upwork connector (Connectors > Upwork) after the Upwork account exists; Claude then searches jobs, drafts and submits proposals after Hammad's "bhej do"
+- [ ] Fiverr seller account + Payoneer; then Claude creates the 3 gigs slowly in Chrome (images ready in ../platform-kits/fiverr-images/)
 
-- [ ] Freelancer.com portfolio: 3 live; items 04-12 (incl. Instant Auto Shopper + SSP Statify) and new covers for 01-03 in ../freelancer-portfolio/. One-time task `freelancer-portfolio-slow-upload` runs 7 Dec 15:00 PKT and uploads slowly (max 5, stops at any security page). Hammad: decide Plus free trial vs Basic $4.99/50 bids
+- [ ] Freelancer.com portfolio: 3 live; items 04-12 (incl. Instant Auto Shopper + SSP Statify) and new covers for 01-03 in ../freelancer-portfolio/. One-time task `freelancer-portfolio-slow-upload` runs 7 Dec 15:00 PKT and uploads slowly (max 5, stops at any security page). Plus has no free trial (checked 7 Dec): $9.99/mo, first charge $8.82 on card 4192 after balance; waiting for Hammad's yes
 - [ ] Copy is ready in ../platform-kits/ (upwork.md, fiverr.md with suggested prices to confirm, linkedin-n8n-retell.md with 6 posts + n8n DM template + Retell answers). Week 1 sign-ups (docs/platforms-plan.md section 4): Upwork (CNIC name, ID video check, Direct to Local Bank PKR), n8n community forum, then Fiverr seller + Payoneer. Tell Claude when each exists so it writes the profile copy
 - [ ] Report platform numbers here each week (proposals sent, replies, wins) for docs/platforms-log.md
 - [ ] Clutch: send the review link https://review.clutch.co/review?provider_id=2786564 to Tyler, Beth, Renan, Margaret (message in docs/listings-kit.md); add more portfolio items later (needs timeline, cost range, client size per project). Profile under Clutch review; Lahore location verifies in 7-10 business days
@@ -24,6 +26,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 - [ ] Re-check guide prices every ~3 months (Twilio, Vapi, Retell, n8n, Hetzner); bump `updated`
 
 ## Done
+- [x] 7 Dec 2026: Fiverr gig images (9, 1280x769) in ../platform-kits/fiverr-images/; platform rules rewritten (docs/platforms-plan.md §6: Claude does all, Hammad accounts + one-line OKs); daily task numbers drafts and may use the Upwork connector read-only
 
 - [x] 7 Dec 2026: Alter Academy App Google Play link everywhere (c2ac1d1); platform copy kits for Upwork, Fiverr, LinkedIn, n8n forum, Retell in ../platform-kits/; changed project pages queued for Google indexing
 - [x] 6 Dec 2026 (part 13): Freelancer portfolio items live: Alter Academy App, Alter Academy website, Access Denied. New covers for 10 projects (scripts/covers) pushed to the site (06f1d62)

@@ -64,16 +64,20 @@ Direct channels par ye prices kabhi nahi dikhane.
 
 ## 5. Kharcha
 
-Mahina 1 takreeban $50 se kam: Upwork Connects $30-45, Freelancer trial free, baaki sab free. Bark, LinkedIn Premium ($59.99) ya Contra Pro ($29) sirf tab jab free se inquiries aayen.
+Mahina 1 takreeban $50 se kam: Upwork Connects $30-45, Freelancer Plus $9.99 (free trial nahi hai, 7 Dec ko check kiya), baaki sab free. Bark, LinkedIn Premium ($59.99) ya Contra Pro ($29) sirf tab jab free se inquiries aayen.
 
 ## 6. Kaun kya karega (rules)
 
-- **Sirf Hammad**: sign-up, password, ID/phone/video verification, payout setup, kuch bhi khareedna, har proposal/bid/DM ka submit, offer accept, calls.
-- **Claude**: profile copy, portfolio images, gig pages, har job ke liye proposal draft, Loom scripts, templates, scorecard.
-- Freelancer.com: Hammad ne 6 Dec ko kaha profile/portfolio Claude khud bhare (risk qubool). Bids phir bhi Hammad submit karega.
-- LinkedIn par Claude browser nahi chalayega (LinkedIn browser automation extensions ko mana karta hai). Sirf drafts.
-- Upwork par agent kaam sirf official Upwork MCP connection se (AI label ke saath), browser se nahi.
-- Rozana task kabhi login nahi karta, kabhi submit/message nahi karta. Sirf public job pages padhta hai aur drafts banata hai.
+7 Dec: Hammad ne kaha saara kaam Claude kare, Hammad sirf accounts banayega.
+
+- **Sirf Hammad**: sign-up, password, ID/phone/video verification, payout setup, card ka OTP. Ye platforms kisi aur ko karne nahi dete.
+- **Hammad ki ek line ki OK**: (1) koi bhi kharcha (plan, Connects): Claude amount batata hai, Hammad "haan" kehta hai. (2) Proposals: rozana Claude list dikhata hai (job, bid, text), Hammad "bhej do 1, 3" kehta hai, phir Claude submit karta hai. (3) Client ko har reply aur LinkedIn ki har post: Claude draft dikhata hai, OK ke baad bhejta hai.
+- **Claude khud**: profiles, portfolio, gig pages aur images, jobs dhundna, proposal likhna, OK ke baad submit, follow-ups ka draft, scorecard.
+- **Upwork**: official Upwork connector (Claude ke Connectors mein) ke zariye: jobs dhundna, proposal draft, profile. Browser se bid nahi.
+- **Fiverr**: Fiverr ka official connector sirf buyers ke liye hai (gig nahi bana sakta). Gigs Claude Chrome mein aahista banayega (3-5 sec har click), security page aaya to ruk jayega.
+- **Freelancer.com**: Chrome mein aahista, din mein 5 bids tak, security page par ruk jana (6 Dec ko tez upload par warning aayi thi).
+- **LinkedIn**: profile ek baar Chrome mein aahista bharna; posts OK ke baad. Connection requests ya DMs bulk mein kabhi nahi (LinkedIn bots par account band karta hai).
+- Rozana 11 baje wala task akela chalta hai, isliye kabhi login, submit ya message nahi karta. Sirf jobs dhundta aur drafts banata hai; submit Hammad ki OK ke baad chat mein hota hai.
 
 ## 7. Paisa aur tax (Pakistan)
 
