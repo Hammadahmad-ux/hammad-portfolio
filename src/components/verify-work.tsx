@@ -17,6 +17,10 @@ const proofs: Proof[] = [
         href: "https://transparentliving.co.uk/",
       },
       {
+        label: "accessdeniedlocksmith.co.uk",
+        href: "https://www.accessdeniedlocksmith.co.uk/",
+      },
+      {
         label: "fractionalleadersgroup.com",
         href: "https://www.fractionalleadersgroup.com/",
       },

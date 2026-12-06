@@ -23,7 +23,7 @@
 - Lockabea's live website footer reads "Web design by SadaWorks" (https://www.lockabea.com/)
 - The Alter Academy app is live on the App Store (https://apps.apple.com/us/app/alter-academy/id6760417940)
 - Tourch — Reliable Rides is live on the App Store and Google Play
-- Live client websites: alteracademy.co, lockabea.com, oasis-house.net, boviaccess.co.uk, transparentliving.co.uk, fractionalleadersgroup.com
+- Live client websites: alteracademy.co, lockabea.com, oasis-house.net, boviaccess.co.uk, transparentliving.co.uk, accessdeniedlocksmith.co.uk, fractionalleadersgroup.com
 
 ## Named client video reviews
 - Tyler Steadman, Alter Academy / Access Denied — website design and development (alteracademy.co)
@@ -57,6 +57,7 @@
 
 ## Projects: Web Design & Development
 - [Alter Academy](https://hammadahmad.dev/projects/alter-academy): A course and booking website for an auto locksmith training academy. Live site: https://alteracademy.co/ Status: Live.
+- [Access Denied Car Keys](https://hammadahmad.dev/projects/access-denied): A 77-page website for a mobile auto locksmith in Hertfordshire and Essex, built on WordPress with a custom plugin. Live site: https://www.accessdeniedlocksmith.co.uk/ Status: Live.
 - [Fractional Leaders Group](https://hammadahmad.dev/projects/fractional-leaders-group): An animated homepage redesign for a UK fractional leadership firm. Live site: https://www.fractionalleadersgroup.com/ Status: Live.
 - [Transparent Living](https://hammadahmad.dev/projects/transparent-living): A quote-led website for an Essex glass balcony and balustrade installer. Live site: https://transparentliving.co.uk/ Status: Live.
 - [BOVI Access](https://hammadahmad.dev/projects/bovi-access): A business website for rope access and external property maintenance. Live site: https://boviaccess.co.uk/ Status: Client project.

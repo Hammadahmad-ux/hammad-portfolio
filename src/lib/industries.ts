@@ -46,6 +46,7 @@ export const industryPages: IndustryPage[] = [
     ],
     projects: [
       "transparent-living",
+      "access-denied",
       "bovi-access",
       "home-services-ai-dispatcher",
       "whatsapp-ai-agent",

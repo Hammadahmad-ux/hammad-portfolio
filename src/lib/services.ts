@@ -93,6 +93,7 @@ export const servicePages: ServicePage[] = [
     ],
     projects: [
       "alter-academy",
+      "access-denied",
       "fractional-leaders-group",
       "transparent-living",
       "bovi-access",
