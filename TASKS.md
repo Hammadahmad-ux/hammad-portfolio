@@ -13,14 +13,14 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Next for Claude (Phase 2)
 
-- [ ] Next Google indexing (first: /projects/access-denied; quota is a rolling ~14/24h; hit again 6 Dec ~15:45): /industries/training-providers, /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides/missed-call-text-back-for-trades, /guides/estate-agency-lead-follow-up-automation, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already in Bing)
+- [ ] Next Google indexing (quota is a rolling ~14/24h; hit again 6 Dec ~15:45): /industries/training-providers, /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides/missed-call-text-back-for-trades, /guides/estate-agency-lead-follow-up-automation, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already in Bing)
 - [ ] ~13 Dec: check Search Console Pages report + Review snippets validation; check Bing index (site:hammadahmad.dev) and Bing sitemap status
 - [ ] Next guides (plan section 6): WhatsApp AI agent build vs buy; children's home website checklist; Next.js vs WordPress vs Wix Studio for UK small businesses
 - [ ] Re-check guide prices every ~3 months (Twilio, Vapi, Retell, n8n, Hetzner); bump `updated`
 
 ## Done
 
-- [x] 6 Dec 2026 (part 9): Access Denied Car Keys project added (gallery, cover, links)
+- [x] 6 Dec 2026 (part 9): Access Denied Car Keys project added (gallery, cover, links); submitted to Bing and Google indexing requested
 - [x] 6 Dec 2026 (part 8): workflow diagrams for WhatsApp agent, AI dispatcher, speed-to-lead and Instant Auto Shopper (project pages + automation service pages)
 - [x] 6 Dec 2026 (part 7): service/industry/guide pages redesigned for scanning and conversion with real screenshots, proof figures, quotes, CTA band, step cards and FAQ accordions
 - [x] 6 Dec 2026 (part 6): featured app screens load eagerly (were lazy, showed black phones); daily scheduled task `portfolio-daily-seo` (11:00 every day, Auto mode): Google/Bing indexing queue, a new guide Mon + Thu, weekly report Mon in docs/seo-log.md
