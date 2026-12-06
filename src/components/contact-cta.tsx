@@ -4,11 +4,12 @@ import { industryPages } from "@/lib/industries";
 import { SectionArrow } from "./section-arrow";
 import styles from "./homepage-sections.module.css";
 
-// Same destinations as the header navigation; nothing new is introduced.
+// Header destinations plus the guides index.
 const footerLinks = [
   { label: "Projects", href: "/#projects" },
   { label: "Services", href: "/#services" },
   { label: "About", href: "/#about" },
+  { label: "Guides", href: "/guides" },
   { label: "Contact", href: contactHref },
 ];
 

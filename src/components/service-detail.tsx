@@ -12,6 +12,7 @@ import {
   type ServicePage,
 } from "@/lib/services";
 import { industryPages, type IndustryPage } from "@/lib/industries";
+import { getGuidesForService } from "@/lib/guides";
 import { whatsappHref } from "@/lib/site";
 import base from "./project-detail.module.css";
 import styles from "./service-detail.module.css";
@@ -59,6 +60,13 @@ export function ServiceDetail(
           },
         ]
       : [
+          {
+            label: "Related guides",
+            links: getGuidesForService(page.slug).map((guide) => ({
+              href: `/guides/${guide.slug}`,
+              title: guide.title,
+            })),
+          },
           {
             label: "Industries that use this",
             links: industryPages

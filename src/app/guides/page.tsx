@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
+import { ContactCta } from "@/components/contact-cta";
+import { formatGuideDate, guides, readingMinutes } from "@/lib/guides";
+import { siteUrl } from "@/lib/site-url";
+import base from "@/components/project-detail.module.css";
+import styles from "@/components/guide.module.css";
+
+const title = "Guides on Websites, Apps and AI Automation";
+const description =
+  "Practical guides from real client builds: AI receptionists, n8n automation, WhatsApp agents, websites and apps. Written by Hammad Ahmad.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  ...(siteUrl ? { alternates: { canonical: "/guides" } } : {}),
+  openGraph: {
+    type: "website",
+    siteName: "Hammad Ahmad",
+    title,
+    description,
+    ...(siteUrl ? { url: "/guides" } : {}),
+  },
+};
+
+// Newest first.
+const ordered = [...guides].sort((a, b) => b.updated.localeCompare(a.updated));
+
+export default function GuidesPage() {
+  return (
+    <main className="canvas relative bg-white">
+      <SiteHeader />
+      <div id="main-content" tabIndex={-1} data-menu-content>
+        <article className={base.detail}>
+          <header className={base.hero}>
+            <div className={base.shell} data-reveal="stagger">
+              <p className={base.eyebrow}>Guides</p>
+              <h1 className={base.title}>Guides</h1>
+              <p className={base.lead}>{description}</p>
+            </div>
+          </header>
+          <div className={base.shell}>
+            <ul className={styles.list}>
+              {ordered.map((guide) => (
+                <li key={guide.slug}>
+                  <Link href={`/guides/${guide.slug}`}>
+                    <span className={styles.listTitle}>{guide.title}</span>
+                    <span className={styles.listMeta}>
+                      {formatGuideDate(guide.updated)} · {readingMinutes(guide)}{" "}
+                      min
+                    </span>
+                    <span className={styles.listText}>{guide.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+        <ContactCta />
+      </div>
+    </main>
+  );
+}
