@@ -49,6 +49,13 @@ Sach: nayi domain par asar dikhne mein 2 se 6 mahine lagte hain. Pehle impressio
 - Bing Webmaster Tools: site add aur verify, sitemap submit, saare 22 URLs submit.
 - Asli LinkedIn (linkedin.com/in/hammad-ahmad-5124b6399) Person schema `sameAs` aur llms.txt mein.
 
+### 6 Dec 2026, teesra hissa (sab live)
+
+- GitHub: website hammadahmad.dev, location se ghar ka pata hata kar "Remote · Worldwide", README mein asli LinkedIn, purane Vercel portfolio ki jagah hammadahmad.dev, aur "4+ years".
+- LinkedIn contact info mein website hammadahmad.dev.
+- **4 industry pages** live: trades & home services, care providers, estate agents, training providers. Har ek par asli case studies, aam masle, kya banata hoon, aur FAQ. Service pages se jure hue hain, footer mein bhi hain.
+- Bing mein submit; Google mein 1 request (baaki kal, rozana limit).
+
 ## 4. Keyword nakhsha (kaun sa page kis search ke liye)
 
 | Page                                | Main search                       | Saath ke searches                                                                                            |
