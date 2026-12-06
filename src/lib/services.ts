@@ -307,7 +307,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Freelance Flutter App & SaaS Developer",
     metaDescription:
       "iOS and Android apps and web platforms, from first version to store release. Built by Hammad Ahmad: the Alter Academy app and Tourch are live on the App Store.",
-    lead: "I build mobile apps for iOS and Android and web platforms with dashboards and data behind them. The Alter Academy app, built from scratch in Flutter with a Firebase backend and an admin panel, is live on the App Store. Tourch, a ride-hailing app, is live on the App Store and Google Play. I also built NutriPak, a Flutter nutrition app with AI meal planning, and analytics platforms for esports and cricket.",
+    lead: "I build mobile apps for iOS and Android and web platforms with dashboards and data behind them. The Alter Academy app, built from scratch in about a month in Flutter with a Firebase backend and an admin panel, is live on the App Store. Tourch, a ride-hailing app, is live on the App Store and Google Play. I also built NutriPak, a Flutter nutrition app with AI meal planning, and analytics platforms for esports and cricket.",
     forWho: [
       "Founders who need a first version of an app to launch and test",
       "Businesses that want a customer app alongside their website",
