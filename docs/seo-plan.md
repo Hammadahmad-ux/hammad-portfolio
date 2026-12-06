@@ -41,6 +41,14 @@ Sach: nayi domain par asar dikhne mein 2 se 6 mahine lagte hain. Pehle impressio
 | Sitemap mein service pages, aur galat `lastmod` hata diya                                                                                                                         | Har build par har URL ki date badal jati thi                                      |
 | `llms.txt` aur "Verify my work" section mein app aur service pages                                                                                                                | AI tools ke liye seedha, jaanchne layak proof                                     |
 
+### 6 Dec 2026, doosra hissa (sab live)
+
+- Tourch (App Store aur Play Store) aur NutriPak (GitHub) ki galleries.
+- Alter Academy App par "built in about a month".
+- Search Console: sitemap dobara submit, 13 URLs ki "Request indexing", aur Review snippets ki galti theek karke "Validate fix" shuru.
+- Bing Webmaster Tools: site add aur verify, sitemap submit, saare 22 URLs submit.
+- Asli LinkedIn (linkedin.com/in/hammad-ahmad-5124b6399) Person schema `sameAs` aur llms.txt mein.
+
 ## 4. Keyword nakhsha (kaun sa page kis search ke liye)
 
 | Page                                | Main search                       | Saath ke searches                                                                                            |
