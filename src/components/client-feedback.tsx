@@ -22,6 +22,15 @@ const videoTestimonials: VideoTestimonial[] = [
       "This is a quick video to let you know if you are looking for a web developer, someone to take on your projects, build an app, website, shop, etc. Look no further, Hammad from SadaWorks is your man. I'm Tyler from Alter Academy and Access Denied. I currently had a full-time web developer that was working for us on this project. The item that we are selling is a high-ticket item and does need to be quite formal. As you'll see that our old website is very informal, information is scattered. I let him go, I actually stumbled across Hammad from SadaWorks and we actually built this new website here. This has lots of information on it, easy to navigate, it has a very very good call to action and it's just easy to digest information from. With this being a high-ticket item, we need it to be formal, we need customers to know exactly what they're purchasing and we can just show them the outcome afterwards. Hammad has done an exceptional job laying out this website, so honestly guys, I've generally worked with a lot of website developers in the past, Hammad is now taking on various projects that we are giving to him and he's doing exceptionally well. So if you're looking for a website developer, look no further, check out our website. Check out our website, this is it. You'll see the work, the response rate and he's real genuine and good at what he does. Peace from Tyler at Access Denied.",
   },
   {
+    project: "Fractional Leaders Group",
+    engagement: "Homepage Design",
+    video: "/testimonials/fractional-leaders-group-client-review.mp4",
+    poster: "/testimonials/fractional-leaders-group-client-review.jpg",
+    client: "Beth",
+    transcript:
+      "I just wanted to say a big thank you to Hammad at SadaWorks. You've been really great from start to finish. We were looking for someone who could help explain what our company, Fractional Leaders Group, did to business owners a bit more clearly than what we already had on our homepage. We also really wanted someone with some real technical expertise around animation and just making the page a little bit more dynamic. Hammad has been an absolute joy to work with. From the get-go his whole proposal was brilliant and he has been really patient with us going back and forth, going through various different designs. Our page is now slick, professional looking and really easy to work with. He also has gone above and beyond in terms of showing how the page works, producing a video and also having multiple calls back and forth with myself to ensure everything is going smoothly. He's also helped with some technical elements like some cookie issues that we were having, or added extras, which we're really grateful for. We would love to work with Hammad again for each of our pages on the website, and hopefully this is going to be a lasting relationship that we can continue. Thank you.",
+  },
+  {
     project: "Everfit",
     engagement: "App Integration",
     video: "/testimonials/everfit-client-review.mp4",

@@ -16,6 +16,10 @@ const proofs: Proof[] = [
         label: "transparentliving.co.uk",
         href: "https://transparentliving.co.uk/",
       },
+      {
+        label: "fractionalleadersgroup.com",
+        href: "https://www.fractionalleadersgroup.com/",
+      },
     ],
   },
   {
@@ -36,7 +40,7 @@ const proofs: Proof[] = [
     ],
   },
   {
-    text: "Seven client video reviews on this page. Four carry the client's full name and a written transcript: Tyler Steadman (Alter Academy), Renan Borges Vieira (BOVI Access), Margaret Firth (Oasis House) and Stephanie Cameron (Wiggles Pizza).",
+    text: "Eight client video reviews on this page. Five carry a written transcript: Tyler Steadman (Alter Academy), Beth (Fractional Leaders Group), Renan Borges Vieira (BOVI Access), Margaret Firth (Oasis House) and Stephanie Cameron (Wiggles Pizza).",
     links: [{ label: "Watch the reviews", href: "#client-feedback" }],
   },
   {

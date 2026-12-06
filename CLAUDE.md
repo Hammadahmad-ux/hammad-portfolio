@@ -2,7 +2,7 @@
 
 # Hammad portfolio — project handover
 
-Updated 2026-09-05. Read this before continuing work. The user asked to save the context here so Claude can continue without rebuilding or redesigning the finished hero.
+Updated 2026-12-06. Read this before continuing work. The user asked to save the context here so Claude can continue without rebuilding or redesigning the finished hero.
 
 ## Working agreement
 
@@ -19,11 +19,12 @@ The user explicitly requires **Next.js 16, React 19, TypeScript, App Router, and
 
 - Installed: Next.js 16.3.4, React/React DOM 19.2.8, Tailwind CSS 4.3.3, TypeScript 5.9.3. `package-lock.json` is authoritative.
 - Do not introduce Vite, a standalone HTML app, Bootstrap, Material UI, shadcn/ui, Framer Motion, or unnecessary UI libraries.
-- Workspace: `C:\Users\HP\projects\Portfolio new` (Windows, PowerShell).
+- Workspace: `~/Projects/Hammad portfolio/repo` (macOS). Git repo, remote `origin/main`; commit locally, push only with Hammad's OK.
 - `npm run dev` serves `http://127.0.0.1:3000`. A dev server may already be running; check before starting another.
 - `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run build` are the available checks.
 - `npm start` runs the production build. There is no automated unit/E2E test suite installed.
-- No deployment or Git commit has been performed.
+- Check before calling it done: `npm run format:check && npm run lint && npm run typecheck && npm run build`, then look at `/` and the changed project page on desktop and mobile.
+- `graphify-out/` (code graph) is git- and prettier-ignored; refresh with `graphify update .`.
 
 ## Current scope and design
 
@@ -117,3 +118,4 @@ The homepage extension and category-first gallery are implemented. No deployment
 - 2026-11-25 Added Transparent Living (web project, transparentliving.co.uk, ChatGPT thumbnail in site slate palette) and its client video review (3rd in order, caption = project name; client person's name and transcript not supplied yet). llms.txt + Verify section updated (7 video reviews).
 - 2026-11-28 Mobile/tablet (<=900px) video reviews are now a 2-column grid instead of a sideways scroller, so all reviews are visible while scrolling down.
 - 2026-11-30 Homepage order changed on Hammad's request: Client Feedback (video + written reviews) now sits directly below Projects; other sections keep their order underneath (pushed d4a6324, live verified).
+- 2026-12-06 Added Fractional Leaders Group (web, 2nd in Web list, fractionalleadersgroup.com, homepage design + animation; cover built from real site screenshots) and Beth's video review (2nd in video order; transcript made locally with whisper, names corrected to Hammad/SadaWorks; client surname not supplied). Verify section + llms.txt updated (8 video reviews, 14 projects).

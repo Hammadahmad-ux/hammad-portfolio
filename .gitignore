@@ -10,3 +10,6 @@ next-env.d.ts
 # Raw phone videos are too large for GitHub; publish compressed MP4s instead.
 *.mov
 *.MOV
+
+# graphify knowledge graph
+graphify-out/

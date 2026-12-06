@@ -111,6 +111,46 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "fractional-leaders-group",
+    title: "Fractional Leaders Group",
+    category: "web",
+    shortDescription:
+      "An animated homepage redesign for a UK fractional leadership firm.",
+    summary:
+      "A new homepage for a UK firm that places part-time finance, marketing, people and technology directors, built to explain the offer to business owners more clearly.",
+    services: ["Homepage Design", "Web Development", "Animation"],
+    capabilities: [
+      "Clear Service Overview",
+      "Animated Sections",
+      "Client Results",
+      "Enquiry CTAs",
+    ],
+    status: "Live",
+    overview:
+      "Fractional Leaders Group connects growing UK businesses with experienced finance, marketing, people and technology directors who work part-time inside the business. The team wanted a homepage that explained what they do to business owners more clearly than the old one, with more motion and polish. The new page leads with a direct promise and a single “Talk to us about your business” action, then walks through the four expertise areas, the goals and problems owners bring, how the Regional Director model works, client results with before-and-after figures, what to expect from a first call, and an FAQ. Alongside the design, Hammad recorded a walkthrough video of the page and helped fix a cookie issue on the site.",
+    features: [
+      "Four Expertise Cards (CFO, CMO, CTO, HR Director)",
+      "Goals & Challenges Section",
+      "How We Work & Regional Director Model",
+      "Client Results with Before & After Figures",
+      "First-Call Walkthrough & FAQ",
+      "Scroll Animations Across the Page",
+    ],
+    liveUrl: "https://www.fractionalleadersgroup.com/",
+    clientReview: {
+      name: "Beth",
+      company: "Fractional Leaders Group",
+      quote:
+        "Hammad has been an absolute joy to work with. From the get-go his whole proposal was brilliant and he has been really patient with us going back and forth, going through various different designs. Our page is now slick, professional looking and really easy to work with.",
+    },
+    thumbnail: {
+      src: "/projects/fractional-leaders-group/thumbnail.webp",
+      alt: "Fractional Leaders Group homepage shown on laptop and mobile.",
+      width: 1440,
+      height: 810,
+    },
+  },
+  {
     slug: "transparent-living",
     title: "Transparent Living",
     category: "web",
