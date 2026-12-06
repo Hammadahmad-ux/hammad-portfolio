@@ -304,6 +304,11 @@
   text-wrap: balance;
 }
 
+/* -------------------------------------------------------------- workflow -- */
+.workflowWrap {
+  margin-top: clamp(34px, 4vw, 52px);
+}
+
 /* --------------------------------------------------------------- visuals -- */
 .visualsHead {
   display: grid;

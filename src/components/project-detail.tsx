@@ -4,6 +4,7 @@ import { SiteHeader } from "./site-header";
 import { ContactCta } from "./contact-cta";
 import { SectionArrow } from "./section-arrow";
 import { ToolIcon } from "./tool-icon";
+import { WorkflowDiagram } from "./workflow-diagram";
 import {
   getCategory,
   getOtherProjects,
@@ -360,6 +361,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   // Numbering follows the sections that actually render, so there are no gaps.
   const order: string[] = [];
   if (project.overview) order.push("overview");
+  if (project.workflow?.length) order.push("workflow");
   if (project.gallery?.length) order.push("visuals");
   if (project.challenge) order.push("challenge");
   if (project.solution) order.push("solution");
@@ -426,6 +428,25 @@ export function ProjectDetail({ project }: { project: Project }) {
                   <div className={styles.splitBody}>
                     <p className={styles.bodyLead}>{project.overview}</p>
                   </div>
+                </div>
+              </div>
+            </section>
+          ) : null}
+
+          {project.workflow?.length ? (
+            <section className={styles.section}>
+              <div className={styles.shell}>
+                <SectionHeading
+                  index={number("workflow")}
+                  label="How it works"
+                  lead="How it"
+                  accent="Works"
+                />
+                <div className={styles.workflowWrap} data-reveal>
+                  <WorkflowDiagram
+                    steps={project.workflow}
+                    title={project.title}
+                  />
                 </div>
               </div>
             </section>

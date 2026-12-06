@@ -5,6 +5,7 @@ import { ContactCta } from "./contact-cta";
 import { SectionArrow } from "./section-arrow";
 import { SectionHeading } from "./project-detail";
 import { videoReviewCount } from "./client-feedback";
+import { WorkflowDiagram } from "./workflow-diagram";
 import {
   findScreen,
   getCategory,
@@ -175,6 +176,8 @@ export function ServiceDetail(
     .map((slug) => getProject(slug))
     .filter((project) => project !== undefined);
   const quoted = work.find((project) => project.clientReview);
+  // Automation pages show one cited project's steps as a diagram.
+  const flow = work.find((project) => project.workflow?.length);
   const hero = pickHero(work);
   // A screen already in the hero is not repeated beside a build.
   const showImage = (image?: string) => Boolean(image && !hero.srcs.has(image));
@@ -315,6 +318,24 @@ export function ServiceDetail(
               </ul>
             </div>
           </section>
+
+          {flow?.workflow ? (
+            <section className={base.section}>
+              <div className={base.shell}>
+                <h2 className={styles.flowTitle}>How the {flow.title} works</h2>
+                <div className={styles.flowWrap} data-reveal>
+                  <WorkflowDiagram steps={flow.workflow} title={flow.title} />
+                </div>
+                <Link
+                  className={styles.flowLink}
+                  href={`/projects/${flow.slug}`}
+                >
+                  Read the {flow.title} case study
+                  <SectionArrow />
+                </Link>
+              </div>
+            </section>
+          ) : null}
 
           <section className={base.section}>
             <div className={base.shell}>

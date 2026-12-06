@@ -74,6 +74,16 @@ export type Project = {
 
   // Real screenshots of the shipped product, under /projects/<slug>/gallery/.
   gallery?: GalleryImage[];
+
+  // The automation's steps, drawn as a diagram. Only steps and tools the case study states.
+  workflow?: WorkflowStep[];
+};
+
+export type WorkflowStep = {
+  kind: "trigger" | "step" | "branch" | "result";
+  title: string;
+  detail: string;
+  tools?: string[];
 };
 
 // Array order drives the homepage gallery. Do not invent metadata.
@@ -1260,6 +1270,37 @@ export const projects: Project[] = [
       width: 1440,
       height: 810,
     },
+    workflow: [
+      {
+        kind: "trigger",
+        title: "Every morning",
+        detail: "The automation starts on a daily schedule.",
+      },
+      {
+        kind: "step",
+        title: "Read competitor websites",
+        detail:
+          "Opens each nearby dealer's site and reads the advertised offers.",
+      },
+      {
+        kind: "step",
+        title: "Compare discounts",
+        detail:
+          "Lines up each competitor's discount against the dealership's own, car by car.",
+      },
+      {
+        kind: "step",
+        title: "Flag the gaps",
+        detail:
+          "Marks the vehicles where the gap is big enough to lose a sale.",
+      },
+      {
+        kind: "result",
+        title: "Dashboard and daily report",
+        detail:
+          "The team sees which cars need action first and when each dealer was last read.",
+      },
+    ],
   },
   {
     slug: "whatsapp-ai-agent",
@@ -1293,6 +1334,41 @@ export const projects: Project[] = [
       width: 1440,
       height: 810,
     },
+    workflow: [
+      {
+        kind: "trigger",
+        title: "A WhatsApp message arrives",
+        detail: "Any time of day, including after the office closes.",
+        tools: ["WhatsApp"],
+      },
+      {
+        kind: "step",
+        title: "Instant reply",
+        detail: "The agent answers straight away.",
+      },
+      {
+        kind: "step",
+        title: "Qualify the job",
+        detail: "Asks the questions needed to understand the enquiry.",
+      },
+      {
+        kind: "step",
+        title: "Book a slot",
+        detail: "Offers real appointment slots, confirms and sends a reminder.",
+      },
+      {
+        kind: "branch",
+        title: "Customer asks for a person",
+        detail:
+          "The chat is handed to a staff member instead of staying with the bot.",
+      },
+      {
+        kind: "result",
+        title: "Lead in the CRM, team notified",
+        detail:
+          "The lead is written into the CRM and the team gets a notification.",
+      },
+    ],
   },
   {
     slug: "home-services-ai-dispatcher",
@@ -1327,6 +1403,37 @@ export const projects: Project[] = [
       width: 1440,
       height: 810,
     },
+    workflow: [
+      {
+        kind: "trigger",
+        title: "A customer calls",
+        detail: "Inbound calls reach the AI dispatcher.",
+        tools: ["Twilio"],
+      },
+      {
+        kind: "step",
+        title: "AI answers and qualifies",
+        detail: "Takes the job type, details and contact information.",
+      },
+      {
+        kind: "step",
+        title: "Book the job",
+        detail: "Puts the work into the schedule.",
+        tools: ["Calendly"],
+      },
+      {
+        kind: "step",
+        title: "Track the job",
+        detail: "Calls, leads, jobs and customers sit in one dashboard.",
+        tools: ["Airtable", "Google Sheets"],
+      },
+      {
+        kind: "result",
+        title: "Team notified in real time",
+        detail: "New work is pushed to the team as it lands.",
+        tools: ["Zapier"],
+      },
+    ],
   },
   {
     slug: "real-estate-speed-to-lead",
@@ -1361,6 +1468,35 @@ export const projects: Project[] = [
       height: 960,
       fit: "contain",
     },
+    workflow: [
+      {
+        kind: "trigger",
+        title: "A lead comes in",
+        detail: "From the website, Facebook, Instagram or Zillow.",
+      },
+      {
+        kind: "step",
+        title: "Timestamp and assign",
+        detail: "Every enquiry is timed and given an owner.",
+      },
+      {
+        kind: "step",
+        title: "Respond",
+        detail: "The first reply goes out and the response time is recorded.",
+      },
+      {
+        kind: "step",
+        title: "Nurture",
+        detail:
+          "Automated follow-ups, tasks and calendar keep the lead moving.",
+      },
+      {
+        kind: "result",
+        title: "Speed-to-lead reporting",
+        detail:
+          "Response time, conversion and team performance as live figures.",
+      },
+    ],
   },
 ];
 

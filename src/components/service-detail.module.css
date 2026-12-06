@@ -227,6 +227,33 @@
   line-height: 1.6;
 }
 
+/* ------------------------------------------------------- workflow -- */
+.flowTitle {
+  margin: 0;
+  color: #131311;
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.flowWrap {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.flowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: #1b1b19;
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.flowLink svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* ------------------------------------------------- who it's for / problems */
 .tiles {
   display: grid;
