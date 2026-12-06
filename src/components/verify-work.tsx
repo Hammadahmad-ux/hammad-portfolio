@@ -31,11 +31,15 @@ const proofs: Proof[] = [
     links: [{ label: "lockabea.com", href: "https://www.lockabea.com/" }],
   },
   {
-    text: "The Alter Academy app, built from scratch for auto locksmiths, is live on the App Store.",
+    text: "The Alter Academy app, built from scratch for auto locksmiths, is live on the App Store and Google Play.",
     links: [
       {
         label: "App Store",
         href: "https://apps.apple.com/us/app/alter-academy/id6760417940",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.alteracademy.app",
       },
     ],
   },

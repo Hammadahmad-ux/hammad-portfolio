@@ -215,7 +215,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         title: "Member apps",
-        text: "An iPhone and iPad app with step-by-step video courses that pick up where the student stopped, live on the App Store.",
+        text: "An iPhone and iPad app with step-by-step video courses that pick up where the student stopped, live on the App Store and Google Play.",
         image: "/projects/alter-academy-app/gallery/02-course-modules.webp",
       },
       {

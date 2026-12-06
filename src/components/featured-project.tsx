@@ -16,7 +16,9 @@ export function FeaturedProject() {
   const screens = PHONE_SCREENS.map((name) =>
     project.gallery?.find((screen) => screen.src.includes(name)),
   ).filter((screen) => screen !== undefined);
-  const store = project.links?.find((link) => link.type === "app-store");
+  const stores = project.links?.filter(
+    (link) => link.type === "app-store" || link.type === "google-play",
+  );
 
   return (
     <article
@@ -45,17 +47,18 @@ export function FeaturedProject() {
             View case study
             <SectionArrow />
           </Link>
-          {store ? (
+          {stores?.map((store) => (
             <a
               className={styles.secondary}
               href={store.href}
+              key={store.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${project.title} on the App Store`}
+              aria-label={`Open ${project.title} on ${store.label}`}
             >
-              App Store
+              {store.label}
             </a>
-          ) : null}
+          ))}
         </div>
       </div>
       <div className={styles.phones} aria-hidden="true">

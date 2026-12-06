@@ -94,16 +94,16 @@ export const projects: Project[] = [
     title: "Alter Academy App",
     category: "apps",
     shortDescription:
-      "An iPhone and iPad app for auto locksmiths: video training, lock pick search, a job CRM, community and a tools shop.",
+      "An iPhone, iPad and Android app for auto locksmiths: video training, lock pick search, a job CRM, community and a tools shop.",
     summary:
-      "A new app for Alter Academy's auto locksmith members, built from scratch in about a month and live on the App Store. Training, lock pick search, a full job CRM, community chat and the shop sit in one app.",
-    platform: ["iOS", "iPadOS", "Web admin"],
+      "A new app for Alter Academy's auto locksmith members, built from scratch in about a month and live on the App Store and Google Play. Training, lock pick search, a full job CRM, community chat and the shop sit in one app.",
+    platform: ["iOS", "iPadOS", "Android", "Web admin"],
     role: "Design implementation, app, backend and admin panel",
     services: [
       "Mobile App Development",
       "Backend & Cloud Setup",
       "Admin Panel",
-      "App Store Release",
+      "App Store & Google Play Release",
     ],
     techStack: ["Flutter", "Dart", "Firebase", "React"],
     capabilities: [
@@ -115,13 +115,13 @@ export const projects: Project[] = [
     ],
     client: "Alter Academy",
     year: "2026",
-    status: "Live on the App Store",
+    status: "Live on the App Store & Google Play",
     overview:
       "Alter Academy trains auto locksmiths in the UK and has members worldwide. The app replaces an older one. It was built from scratch around how a working locksmith spends the day, and went from the first screen to a live App Store release in about a month. Members learn from step-by-step video courses that pick up where they stopped, find the right lock pick by choosing a car's make, model and year, and run their business from a job CRM with a calendar, job cards, signed waivers on the phone, invoices they can email or save as a PDF, a finance view and van stock counts. A community chat with photos, clips and voice notes and an open Feed connect members, and the shop sits one tap away. Existing members sign in with the email they already used. Behind the app, an admin panel lets the academy team manage courses, content, members and moderation.",
     challenge:
       "One app had to serve two very different jobs: teaching the trade through video, and running a locksmith's day-to-day work, from booking a job to invoicing it. It also had to work on a van with a weak signal, keep each member's job data private, move existing members across without losing their accounts, and meet App Store review rules.",
     solution:
-      "A Flutter app on a Firebase backend, with offline-first saving so work made on a weak signal syncs once the phone is back online, Face ID unlock, in-app account deletion and private per-member job data. A React admin panel gives the academy team control of courses, the lock pick data, the Feed and member moderation. The release went through App Store review and is live for iPhone and iPad.",
+      "A Flutter app on a Firebase backend, with offline-first saving so work made on a weak signal syncs once the phone is back online, Face ID unlock, in-app account deletion and private per-member job data. A React admin panel gives the academy team control of courses, the lock pick data, the Feed and member moderation. The release went through App Store review and is live for iPhone and iPad, and the same Flutter codebase is now live on Google Play for Android.",
     features: [
       "Video Courses with Resume & Progress",
       "Lock Pick Search by Make, Model & Year",
@@ -135,6 +135,11 @@ export const projects: Project[] = [
         label: "App Store",
         href: "https://apps.apple.com/us/app/alter-academy/id6760417940",
         type: "app-store",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.alteracademy.app",
+        type: "google-play",
       },
     ],
     thumbnail: {

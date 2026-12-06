@@ -21,7 +21,7 @@
 
 ## Independently checkable proof
 - Lockabea's live website footer reads "Web design by SadaWorks" (https://www.lockabea.com/)
-- The Alter Academy app is live on the App Store (https://apps.apple.com/us/app/alter-academy/id6760417940)
+- The Alter Academy app is live on the App Store (https://apps.apple.com/us/app/alter-academy/id6760417940) and Google Play (https://play.google.com/store/apps/details?id=com.alteracademy.app)
 - Tourch — Reliable Rides is live on the App Store and Google Play
 - Live client websites: alteracademy.co, lockabea.com, oasis-house.net, boviaccess.co.uk, transparentliving.co.uk, accessdeniedlocksmith.co.uk, fractionalleadersgroup.com
 
@@ -65,7 +65,7 @@
 - [Oasis House](https://hammadahmad.dev/projects/oasis-house): A care-focused website for children's residential services. Live site: https://oasis-house.net/ Status: Client project.
 
 ## Projects: Apps
-- [Alter Academy App](https://hammadahmad.dev/projects/alter-academy-app): An iPhone and iPad app for auto locksmiths with video training, lock pick search, a job CRM, community chat and a tools shop. Built with Flutter, Firebase and a React admin panel. Status: Live on the App Store.
+- [Alter Academy App](https://hammadahmad.dev/projects/alter-academy-app): An iPhone, iPad and Android app for auto locksmiths with video training, lock pick search, a job CRM, community chat and a tools shop. Built with Flutter, Firebase and a React admin panel. Status: Live on the App Store & Google Play.
 - [Tourch — Reliable Rides](https://hammadahmad.dev/projects/tourch-reliable-rides): A ride-hailing app with booking, live tracking and trip-sharing features. Status: Released on App Store & Google Play.
 - [SSP Statify](https://hammadahmad.dev/projects/ssp-statify): A tournament operations platform for competitive PUBG Mobile.
 - [Cricket Analytics SaaS Platform](https://hammadahmad.dev/projects/cricket-analytics): A SaaS project for cricket data, performance analysis and insights.
