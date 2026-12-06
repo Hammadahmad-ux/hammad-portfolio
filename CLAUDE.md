@@ -6,6 +6,8 @@ Updated 2026-12-06. Read this before continuing work. The user asked to save the
 
 **Current state first (6 Dec 2026):** SEO/AEO/GEO plan is `docs/seo-plan.md`; open tasks are `TASKS.md`. Older sections below describe the first build (e.g. "nine temporary entries", "not a git repo"); the data in `src/lib/` is authoritative. Skills used here: ponytail (+ ponytail-review), graphify, claude-seo + ai-seo for SEO work, task-management for TASKS.md.
 
+**Daily automation:** scheduled task `portfolio-daily-seo` (~/.claude/scheduled-tasks/portfolio-daily-seo/SKILL.md, 11:00 daily, runs only while the Claude app is open) works the TASKS.md queue: Google indexing until quota, Bing submits, a new guide Mon/Thu, weekly numbers in docs/seo-log.md. Keep TASKS.md queues accurate, the task reads them.
+
 **Added 6 Dec 2026:**
 
 - `src/lib/services.ts` + `src/app/services/[slug]/page.tsx` + `src/components/service-detail.tsx`: 6 service pages (Service + BreadcrumbList schema). Copy uses only facts the case studies/reviews support: no prices, timelines or stats Hammad has not confirmed. Footer lists every service; project pages link their related services.
@@ -135,3 +137,4 @@ The homepage extension and category-first gallery are implemented. No deployment
 - 2026-12-06 (part 3) 4 industry pages (trades & home services, care providers, estate agents, training providers) live, linked from footer, service pages and project pages; GitHub profile + README and LinkedIn contact info updated (Hammad's OK) so every profile points to hammadahmad.dev and the real LinkedIn. Google indexing quota (~14/day) hit; rest queued in TASKS.md.
 - 2026-12-06 (part 4) Guides section live: /guides + AI receptionist for UK trades + n8n automation cost UK (official prices checked 6 Dec 2026); footer Guides link, related guides on service pages, sitemap lastmod from `updated`; submitted to Bing.
 - 2026-12-06 (part 5) Guides 3-4 live: missed-call text-back for trades, estate agency lead follow-up (4 guides total); submitted to Bing; Google requests for 2 industry pages before quota hit again.
+- 2026-12-06 (part 6) Featured app screens switched to eager loading; Showcase uses `preload` (Next 16 deprecates `priority`); daily scheduled SEO task created.
