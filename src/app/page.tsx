@@ -20,6 +20,9 @@ const telephone = contactMethods
   .filter((method) => method.id === "whatsapp" || method.id === "uk")
   .map((method) => method.value.replace(/\s+/g, ""));
 
+// Checked 6 Dec 2026 from Hammad's signed-in LinkedIn (linkedin.com/in/me).
+const LINKEDIN = "https://www.linkedin.com/in/hammad-ahmad-5124b6399/";
+
 const personId = (siteUrl ?? "") + "/#person";
 
 const structuredData = {
@@ -33,7 +36,8 @@ const structuredData = {
       jobTitle: "Full Stack Developer & Automation Expert",
       ...(email ? { email } : {}),
       ...(telephone.length > 0 ? { telephone } : {}),
-      ...(github ? { sameAs: [github] } : {}),
+      // Profiles that are verifiably Hammad's; ties the name to this site.
+      sameAs: [...(github ? [github] : []), LINKEDIN],
       ...(siteUrl ? { url: siteUrl } : {}),
       worksFor: { "@id": "https://sadaworks.com/#organization" },
       // Each service page, offered by this Person.
