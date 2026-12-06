@@ -13,13 +13,14 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Next for Claude (Phase 2)
 
-- [ ] 7 Dec: Search Console request indexing (quota ~14/day, hit on 6 Dec): /industries/care-providers, /industries/estate-agents, /industries/training-providers, then /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already submitted to Bing)
+- [ ] Next Google indexing (quota is a rolling ~14/24h; hit again 6 Dec ~15:45): /industries/training-providers, /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides/missed-call-text-back-for-trades, /guides/estate-agency-lead-follow-up-automation, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already in Bing)
 - [ ] ~13 Dec: check Search Console Pages report + Review snippets validation; check Bing index (site:hammadahmad.dev) and Bing sitemap status
-- [ ] Next guides (plan section 6): missed-call text-back for trades; estate agency lead follow-up; WhatsApp AI agent build vs buy; children's home website checklist
+- [ ] Next guides (plan section 6): WhatsApp AI agent build vs buy; children's home website checklist; Next.js vs WordPress vs Wix Studio for UK small businesses
 - [ ] Re-check guide prices every ~3 months (Twilio, Vapi, Retell, n8n, Hetzner); bump `updated`
 
 ## Done
 
+- [x] 6 Dec 2026 (part 5): guides "Missed-Call Text-Back for Trades (n8n)" and "Estate Agency Lead Follow-Up Automation" live + in Bing; Google indexing requested for /industries/care-providers and /industries/estate-agents
 - [x] 6 Dec 2026 (part 4): /guides index + 2 guides (AI receptionist for UK trades; n8n automation cost UK) with official prices checked 6 Dec 2026; submitted to Bing. Bing welcome email = verification confirmation only, no action needed
 - [x] 6 Dec 2026 (part 3): GitHub profile (website = hammadahmad.dev, location "Remote · Worldwide", README: real LinkedIn, hammadahmad.dev instead of the old Vercel portfolio, "4+ years"); LinkedIn contact info website = hammadahmad.dev (Portfolio); 4 industry pages live (trades & home services, care providers, estate agents, training providers) + submitted to Bing; Google indexing requested for /industries/trades-and-home-services
 - [x] 6 Dec 2026 (part 2): Tourch + NutriPak galleries; "built in about a month" on Alter Academy App; pushed live; Search Console sitemap resubmitted + 13 indexing requests (alter-academy-app, 6 services, homepage, FLG, transparent-living, home-services-ai-dispatcher, instant-auto-shopper, alter-academy); invalid Review markup removed + "Validate fix" started; Bing Webmaster Tools: site added and verified (meta tag), sitemap submitted, 22 URLs submitted; LinkedIn (linkedin.com/in/hammad-ahmad-5124b6399) added to Person sameAs + llms.txt
