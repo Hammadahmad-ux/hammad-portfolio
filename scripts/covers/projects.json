@@ -1,0 +1,113 @@
+{
+ "alter-academy-app": {
+  "bg1": "#0f0d0a",
+  "bg2": "#3a2408",
+  "accent": "#f6a21a",
+  "eyebrow": "iOS app \u00b7 live on the App Store",
+  "headline": "Training, jobs &amp; shop<br>in <em>one app</em>",
+  "word": "ALTER",
+  "phones": [
+   "alter-academy-app/gallery/05-job-cards.webp",
+   "alter-academy-app/gallery/01-home.webp",
+   "alter-academy-app/gallery/04-lock-pick-result.webp"
+  ]
+ },
+ "alter-academy": {
+  "bg1": "#c2410c",
+  "bg2": "#f97316",
+  "accent": "#1c1917",
+  "eyebrow": "Website design & development",
+  "headline": "Auto locksmith<br><em>training platform</em>",
+  "word": "ALTER ACADEMY",
+  "wordc": "rgba(0,0,0,.10)",
+  "desktop": "alter-academy/gallery/desktop-01.webp",
+  "phone": "alter-academy/gallery/mobile-01.webp"
+ },
+ "access-denied": {
+  "bg1": "#0b0b0c",
+  "bg2": "#3b1a06",
+  "accent": "#f97316",
+  "eyebrow": "77-page WordPress website",
+  "headline": "Mobile locksmith site<br><em>built for calls</em>",
+  "word": "ACCESS DENIED",
+  "desktop": "access-denied/gallery/desktop-01.webp",
+  "phone": "access-denied/gallery/mobile-01.webp"
+ },
+ "fractional-leaders-group": {
+  "bg1": "#1e1b9e",
+  "bg2": "#4f46e5",
+  "accent": "#c7d2fe",
+  "eyebrow": "Homepage design & animation",
+  "headline": "A clearer homepage<br><em>for fractional leaders</em>",
+  "word": "FRACTIONAL",
+  "desktop": "fractional-leaders-group/gallery/desktop-01.webp",
+  "phone": "fractional-leaders-group/gallery/mobile-01.webp"
+ },
+ "transparent-living": {
+  "bg1": "#1f2a33",
+  "bg2": "#4b6476",
+  "accent": "#bfe3f2",
+  "eyebrow": "Website design & development",
+  "headline": "Glass balcony website<br><em>built for site visits</em>",
+  "word": "TRANSPARENT",
+  "desktop": "transparent-living/gallery/desktop-01.webp",
+  "phone": "transparent-living/gallery/mobile-01.webp"
+ },
+ "bovi-access": {
+  "bg1": "#06140e",
+  "bg2": "#0f4a2c",
+  "accent": "#4ade80",
+  "eyebrow": "Website redesign \u00b7 Wix Studio",
+  "headline": "Rope access contractor,<br><em>easy to hire</em>",
+  "word": "BOVI ACCESS",
+  "desktop": "bovi-access/gallery/desktop-02.webp",
+  "phone": "bovi-access/gallery/mobile-01.webp"
+ },
+ "lockabea": {
+  "bg1": "#0a0a0a",
+  "bg2": "#3a3206",
+  "accent": "#facc15",
+  "eyebrow": "Next.js product storefront",
+  "headline": "Smartwatch storefront<br><em>built for pre-orders</em>",
+  "word": "LOCKABEA",
+  "desktop": "lockabea/gallery/desktop-01.webp",
+  "phone": "lockabea/gallery/mobile-01.webp"
+ },
+ "oasis-house": {
+  "bg1": "#0f2418",
+  "bg2": "#2f5a3c",
+  "accent": "#bbf7d0",
+  "eyebrow": "Website design",
+  "headline": "Children's home website<br><em>for families &amp; councils</em>",
+  "word": "OASIS HOUSE",
+  "desktop": "oasis-house/gallery/desktop-01.webp",
+  "phone": "oasis-house/gallery/mobile-01.webp"
+ },
+ "tourch-reliable-rides": {
+  "bg1": "#0b3b34",
+  "bg2": "#178a73",
+  "accent": "#a7f3d0",
+  "eyebrow": "Ride-hailing app \u00b7 iOS & Android",
+  "headline": "Ride now.<br><em>Ride safer.</em>",
+  "word": "TOURCH",
+  "phones": [
+   "tourch-reliable-rides/gallery/mobile-04.webp",
+   "tourch-reliable-rides/gallery/mobile-01.webp",
+   "tourch-reliable-rides/gallery/mobile-05.webp"
+  ]
+ },
+ "nutripak": {
+  "bg1": "#0e5c33",
+  "bg2": "#22a35a",
+  "accent": "#d9f99d",
+  "eyebrow": "Flutter app \u00b7 AI diet plans",
+  "headline": "Nutrition tracking<br><em>for Pakistani food</em>",
+  "word": "NUTRIPAK",
+  "pa": "600/888",
+  "phones": [
+   "nutripak/gallery/mobile-02.webp",
+   "nutripak/gallery/mobile-01.webp",
+   "nutripak/gallery/mobile-03.webp"
+  ]
+ }
+}

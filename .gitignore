@@ -13,3 +13,4 @@ next-env.d.ts
 
 # graphify knowledge graph
 graphify-out/
+scripts/covers/out/
