@@ -414,6 +414,334 @@ export const guides: Guide[] = [
       "instant-auto-shopper",
     ],
   },
+  {
+    slug: "missed-call-text-back-for-trades",
+    title: "Missed-Call Text-Back for Trades: How to Set It Up with n8n",
+    metaTitle: "Missed-Call Text-Back for Trades (UK): Set It Up with n8n",
+    description:
+      "How a missed-call text-back works for a UK trade business, what you need to set one up with n8n and Twilio, what to write in the text, and the rules to follow.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    summary:
+      "A missed-call text-back sends an automatic text to anyone whose call you miss, so the conversation carries on by text instead of the caller ringing a competitor. You need a phone number that can send SMS, a rule that spots unanswered calls, and a workflow tool such as n8n to send the text and log the lead. It is the simplest automation a trade business can add, and it pairs well with an AI receptionist later.",
+    sections: [
+      {
+        heading: "How a missed-call text-back works",
+        blocks: [
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "A customer rings your business number and you cannot answer.",
+              "The phone system marks the call as missed (no answer, busy or voicemail).",
+              "Within seconds the customer gets a text from your business: who you are, that you are on a job, and a question about what they need.",
+              "Their reply lands in your inbox, WhatsApp or CRM, and you get a notification.",
+              "The lead is logged with the time, number and their answer, so nothing is lost.",
+            ],
+          },
+          {
+            type: "p",
+            text: "The point is speed. A caller who gets a reply straight away usually waits for you; one who hears nothing usually tries the next number.",
+          },
+        ],
+      },
+      {
+        heading: "What you need",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "A phone number the system controls, such as a Twilio number, with your existing number forwarding to it or published on your website.",
+              "A number that can send SMS. In the UK that usually means a mobile number, because many landline-style numbers are voice-only. Check the number's capabilities before you buy it.",
+              "A workflow tool to run the logic. I use n8n; Zapier or Make can do the same job.",
+              "Somewhere to keep leads: a CRM, Airtable or a Google Sheet.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Building it in n8n, step by step",
+        blocks: [
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "Point your Twilio number's call status updates to an n8n webhook, so n8n hears how each call ended.",
+              "Add a check: only continue when the call status is no-answer, busy or failed, and ignore numbers you have already texted in the last few hours.",
+              "Send the text through Twilio's SMS node with a short, personal message.",
+              "Write a row to your CRM or sheet: caller number, time, status and that a text was sent.",
+              "Notify yourself by WhatsApp, text or email so you can call back between jobs.",
+              "Optional: when the customer replies, pass the reply to an AI step that asks the next question, or hand it straight to you.",
+            ],
+          },
+          {
+            type: "note",
+            text: "Test it with real calls from a few different phones, including a withheld number, before you rely on it.",
+          },
+        ],
+      },
+      {
+        heading: "What to write in the text",
+        blocks: [
+          {
+            type: "p",
+            text: "Keep it short, name the business, and ask one question. For example:",
+          },
+          {
+            type: "note",
+            text: "Hi, it's Dan from Smith Plumbing. Sorry I missed your call, I'm on a job. What do you need help with, and what's your postcode? I'll get back to you shortly.",
+          },
+          {
+            type: "list",
+            items: [
+              "Use your name or the business name so it does not look like spam.",
+              "Ask for the job type and postcode: the two things you need to decide whether to call back first.",
+              "Do not promise an exact callback time you cannot keep.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The rules to follow in the UK",
+        blocks: [
+          {
+            type: "p",
+            text: "A text that replies to someone's own call about their enquiry is a service message. Marketing texts, such as offers or newsletters, need the person's consent under the UK's electronic marketing rules (PECR). Keep the missed-call text about their enquiry, and store caller details as personal data under UK GDPR: keep only what you need and say so in your privacy notice.",
+          },
+        ],
+      },
+      {
+        heading: "What it costs to run",
+        blocks: [
+          {
+            type: "p",
+            text: "Running costs are the phone number rent, the call minutes and a small charge per text, all billed by the phone provider, plus your n8n plan. On Twilio's official UK prices checked on 6 December 2026, a UK mobile number was $2.50 a month and receiving a call was $0.01 a minute; SMS is priced per message on Twilio's UK SMS page. For n8n plan prices, see my guide on n8n automation costs.",
+          },
+        ],
+      },
+      {
+        heading: "Text-back, AI receptionist or both?",
+        blocks: [
+          {
+            type: "table",
+            head: ["", "Missed-call text-back", "AI receptionist"],
+            rows: [
+              [
+                "What the caller gets",
+                "A text after the missed call",
+                "A live conversation on the call",
+              ],
+              [
+                "Books the job itself",
+                "No, you follow up",
+                "Yes, into your calendar",
+              ],
+              [
+                "Setup effort",
+                "Small",
+                "Larger: script, testing, integrations",
+              ],
+              [
+                "Running cost",
+                "Number, minutes and texts",
+                "Number plus per-minute voice AI",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Many trades start with the text-back because it is quick to set up, then add an AI receptionist once they see how many calls they were missing.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I use my existing mobile number?",
+        a: "Not directly, because the system needs to see the call. Most people forward their existing number to a Twilio number when they do not answer, so the customer still dials the number they know.",
+      },
+      {
+        q: "Will it text people I already know?",
+        a: "Only if you let it. The workflow can skip numbers in your contacts list or anyone texted in the last few hours.",
+      },
+      {
+        q: "Can the text be sent from WhatsApp instead?",
+        a: "Yes, if the customer's number is on WhatsApp and you use the WhatsApp Business Platform, which has its own rules and fees for starting conversations.",
+      },
+      {
+        q: "Do I need n8n, or can I use Zapier?",
+        a: "Either works. n8n counts a whole run as one execution, which suits workflows with several steps; Zapier is fine if you already pay for it.",
+      },
+    ],
+    sources: [
+      {
+        label: "Twilio voice pricing, United Kingdom",
+        href: "https://www.twilio.com/en-us/voice/pricing/gb",
+      },
+      {
+        label: "Twilio SMS pricing, United Kingdom",
+        href: "https://www.twilio.com/en-us/sms/pricing/gb",
+      },
+      { label: "n8n pricing", href: "https://n8n.io/pricing/" },
+    ],
+    services: [
+      "lead-follow-up-automation",
+      "ai-voice-agents",
+      "n8n-ai-automation",
+    ],
+    projects: ["home-services-ai-dispatcher", "whatsapp-ai-agent"],
+  },
+  {
+    slug: "estate-agency-lead-follow-up-automation",
+    title: "How to Automate Lead Follow-Up for an Estate Agency",
+    metaTitle: "Estate Agency Lead Follow-Up Automation: A Practical Guide",
+    description:
+      "How an estate agency can capture every enquiry, reply in minutes, follow up automatically and track response times, based on a real speed-to-lead build.",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    summary:
+      "Automating lead follow-up means four things: collecting every enquiry from the website, portals and social ads into one list; sending a first reply within minutes; running a follow-up sequence that stops when the person replies; and measuring how fast the team responds. It works with the CRM you already use, and the agent who replies first usually keeps the lead.",
+    sections: [
+      {
+        heading: "Why follow-up decides who wins the lead",
+        blocks: [
+          {
+            type: "p",
+            text: "A buyer or landlord who enquires usually contacts several agents at once. The first useful reply sets the relationship. Enquiries that arrive at 9pm or during a busy viewing day are the ones most often answered late, and those are the ones automation catches.",
+          },
+        ],
+      },
+      {
+        heading: "Step 1: get every enquiry into one place",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Website forms: valuation requests, viewing requests and general enquiries.",
+              "Portal enquiries, which usually arrive by email or through your CRM's portal integration.",
+              "Facebook and Instagram lead ads.",
+              "WhatsApp messages and missed calls.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Each enquiry is timestamped, tagged with its source and given an owner. In the speed-to-lead dashboard I built, leads from the website, Facebook, Instagram and a property portal land in a single pipeline this way.",
+          },
+        ],
+      },
+      {
+        heading: "Step 2: reply within minutes, day or night",
+        blocks: [
+          {
+            type: "p",
+            text: "The first reply goes out automatically by text, email or WhatsApp, chosen by how the person got in touch. It should confirm the property, ask one useful question (are you buying, selling or letting; when do you want to view) and say when a person will follow up. A WhatsApp agent can go further and offer viewing or valuation slots.",
+          },
+        ],
+      },
+      {
+        heading: "Step 3: a follow-up sequence that knows when to stop",
+        blocks: [
+          {
+            type: "p",
+            text: "An example cadence for a valuation lead that has not replied:",
+          },
+          {
+            type: "table",
+            head: ["When", "Channel", "Message"],
+            rows: [
+              [
+                "Straight away",
+                "Text or WhatsApp",
+                "Thanks, here is what happens next",
+              ],
+              [
+                "Same day",
+                "Phone task for the agent",
+                "Call and book the valuation",
+              ],
+              [
+                "Day 2",
+                "Email",
+                "What affects your home's value, with a booking link",
+              ],
+              ["Day 5", "Text", "Short check-in with one question"],
+              [
+                "Day 10",
+                "Email",
+                "Last message, with a way to pick it up later",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "The sequence stops the moment the lead replies or the agent marks it as booked or lost, so nobody gets chased after they have answered.",
+          },
+        ],
+      },
+      {
+        heading: "Step 4: measure response time",
+        blocks: [
+          {
+            type: "p",
+            text: "Because every lead is timestamped, response time becomes a number instead of a feeling: the time from enquiry to first human reply, by agent and by source. Add conversion by source and you can see which portals and ads actually produce instructions.",
+          },
+        ],
+      },
+      {
+        heading: "Tools: use what you have",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Keep your CRM if it has an API or accepts webhooks; the automation feeds it rather than replacing it.",
+              "Use n8n, Zapier or Make to move leads between sources, messaging and the CRM.",
+              "Use Twilio for texts and calls, and the WhatsApp Business Platform for WhatsApp.",
+              "If you have no CRM yet, a simple pipeline in Airtable or a dashboard is enough to start.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Mistakes to avoid",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Replies that read like a robot. Write the messages in your agency's voice and sign them with a name.",
+              "Follow-ups that keep going after the person replied.",
+              "Marketing messages without consent. Replies about someone's own enquiry are fine; newsletters and offers need opt-in under UK rules.",
+              "Automating everything. Calls about valuations and offers still need a person; automation buys you the time to make them.",
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Will this work with our CRM?",
+        a: "Usually yes, if the CRM has an API or accepts webhooks. If it does not, leads can still be collected and followed up in a separate pipeline.",
+      },
+      {
+        q: "Can portal enquiries be included?",
+        a: "Yes. Portal enquiries normally arrive by email or through a CRM integration, and either route can feed the automation.",
+      },
+      {
+        q: "Should the first reply be by text, email or WhatsApp?",
+        a: "Reply on the channel the person used, and use text or WhatsApp for the first message where you have their mobile number, because it is read fastest.",
+      },
+      {
+        q: "How do we know it is working?",
+        a: "Track the response time and the conversion rate by source for a month before and after. The dashboard shows both as live figures.",
+      },
+    ],
+    sources: [{ label: "n8n pricing", href: "https://n8n.io/pricing/" }],
+    services: [
+      "lead-follow-up-automation",
+      "whatsapp-ai-agents",
+      "n8n-ai-automation",
+    ],
+    projects: ["real-estate-speed-to-lead", "whatsapp-ai-agent"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
