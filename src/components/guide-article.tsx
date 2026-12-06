@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "./site-header";
 import { ContactCta } from "./contact-cta";
 import { SectionArrow } from "./section-arrow";
+import { BuildShot } from "./service-detail";
 import { getProject } from "@/lib/portfolio";
 import { getServicePage } from "@/lib/services";
 import {
@@ -57,8 +58,22 @@ function Block({ block }: { block: GuideBlock }) {
       );
     case "note":
       return <p className={styles.note}>{block.text}</p>;
+    case "image":
+      return (
+        <figure className={styles.figure}>
+          <BuildShot src={block.src} />
+          <figcaption>{block.caption}</figcaption>
+        </figure>
+      );
   }
 }
+
+/** "What it costs" -> "what-it-costs", for the contents links. */
+const anchor = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 /** A long-form guide: short answer first, then sections, FAQ, sources and proof. */
 export function GuideArticle({ guide }: { guide: Guide }) {
@@ -88,6 +103,11 @@ export function GuideArticle({ guide }: { guide: Guide }) {
                 · {readingMinutes(guide)} min read
               </p>
             </div>
+            {guide.heroImage ? (
+              <div className={`${base.shell} ${styles.heroImage}`} data-reveal>
+                <BuildShot src={guide.heroImage} />
+              </div>
+            ) : null}
           </header>
 
           <div className={`${base.shell} ${styles.layout}`}>
@@ -97,8 +117,25 @@ export function GuideArticle({ guide }: { guide: Guide }) {
                 <p>{guide.summary}</p>
               </aside>
 
+              <nav className={styles.toc} aria-label="In this guide">
+                <p className={styles.answerLabel}>In this guide</p>
+                <ol>
+                  {guide.sections.map((section) => (
+                    <li key={section.heading}>
+                      <a href={`#${anchor(section.heading)}`}>
+                        {section.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+
               {guide.sections.map((section) => (
-                <section key={section.heading}>
+                <section
+                  key={section.heading}
+                  id={anchor(section.heading)}
+                  className={styles.section}
+                >
                   <h2>{section.heading}</h2>
                   {section.blocks.map((block, index) => (
                     <Block block={block} key={`${section.heading}-${index}`} />
@@ -109,14 +146,15 @@ export function GuideArticle({ guide }: { guide: Guide }) {
               {guide.faqs?.length ? (
                 <section>
                   <h2>Common questions</h2>
-                  <dl className={styles.faq}>
-                    {guide.faqs.map((faq) => (
-                      <div key={faq.q}>
-                        <dt>{faq.q}</dt>
-                        <dd>{faq.a}</dd>
-                      </div>
+                  {/* Answers stay in the HTML, so search engines still read them. */}
+                  <div className={styles.faq}>
+                    {guide.faqs.map((faq, index) => (
+                      <details key={faq.q} open={index === 0}>
+                        <summary>{faq.q}</summary>
+                        <p>{faq.a}</p>
+                      </details>
                     ))}
-                  </dl>
+                  </div>
                 </section>
               ) : null}
 

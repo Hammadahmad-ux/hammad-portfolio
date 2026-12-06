@@ -1443,3 +1443,18 @@ export const services: Service[] = [
     category: "web",
   },
 ];
+
+/** Any published screenshot by its src, with its size and device, for reuse on other pages. */
+export function findScreen(
+  src: string,
+): (ProjectImage & { device: "desktop" | "mobile" }) | undefined {
+  for (const project of projects) {
+    for (const screen of project.gallery ?? []) {
+      if (screen.src === src) return screen;
+    }
+    for (const image of [project.thumbnail, project.desktopImage]) {
+      if (image?.src === src) return { ...image, device: "desktop" };
+    }
+  }
+  return undefined;
+}

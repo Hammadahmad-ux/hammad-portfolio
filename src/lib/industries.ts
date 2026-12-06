@@ -26,18 +26,22 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Quote-led websites",
         text: "Clear product or service pages, photos of real jobs, areas covered and a free-quote route on every page, like the Transparent Living and BOVI Access sites.",
+        image: "/projects/transparent-living/gallery/desktop-04.webp",
       },
       {
         title: "AI receptionist for calls",
         text: "An AI voice agent that answers, asks your qualifying questions and books the job into your calendar, with urgent calls passed to you.",
+        image: "/projects/home-services-ai-dispatcher/thumbnail.webp",
       },
       {
         title: "WhatsApp replies and booking",
         text: "Every WhatsApp enquiry gets an instant reply, the job is qualified and booked, and the lead is written into your CRM.",
+        image: "/projects/whatsapp-ai-agent/desktop.webp",
       },
       {
         title: "Job management on your phone",
         text: "Calendars, job cards, signed waivers, invoices and van stock in one app, as built for locksmiths in the Alter Academy app.",
+        image: "/projects/alter-academy-app/gallery/05-job-cards.webp",
       },
     ],
     projects: [
@@ -90,18 +94,22 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Separate routes for families and professionals",
         text: "Care information for families, and a referral route for social workers and commissioners, kept in a clear top-level navigation.",
+        image: "/projects/oasis-house/gallery/desktop-06.webp",
       },
       {
         title: "Your approach to care, in plain words",
         text: "Sections that explain your model of care, education and safeguarding so a reader understands it before they call.",
+        image: "/projects/oasis-house/gallery/desktop-05.webp",
       },
       {
         title: "Status, team and vacancies",
         text: "Registration progress, the team and current vacancies shown where referrers look first.",
+        image: "/projects/oasis-house/gallery/desktop-01.webp",
       },
       {
         title: "Privacy-safe imagery",
         text: "Illustrative photos of the home and rooms rather than images of the children or adults in your care.",
+        image: "/projects/oasis-house/gallery/desktop-03.webp",
       },
     ],
     projects: ["oasis-house"],
@@ -143,10 +151,12 @@ export const industryPages: IndustryPage[] = [
       {
         title: "One pipeline for every lead source",
         text: "Website forms, Facebook and Instagram leads and portal enquiries arrive in one list, each timestamped and assigned.",
+        image: "/projects/real-estate-speed-to-lead/desktop.webp",
       },
       {
         title: "Instant first reply",
         text: "Every new enquiry gets a reply by text, email or WhatsApp within moments, day or night.",
+        image: "/projects/whatsapp-ai-agent/desktop.webp",
       },
       {
         title: "Automated follow-ups and tasks",
@@ -200,18 +210,22 @@ export const industryPages: IndustryPage[] = [
       {
         title: "Course websites built to sell",
         text: "Each course with clear pricing, a next-intake countdown and a direct booking route, plus testimonials, video reviews and a gallery.",
+        image: "/projects/alter-academy/gallery/desktop-02.webp",
       },
       {
         title: "Member apps",
         text: "An iPhone and iPad app with step-by-step video courses that pick up where the student stopped, live on the App Store.",
+        image: "/projects/alter-academy-app/gallery/02-course-modules.webp",
       },
       {
         title: "Tools and community for members",
         text: "Search tools, a community chat and a Feed that keep members coming back between courses.",
+        image: "/projects/alter-academy-app/gallery/08-group-chat.webp",
       },
       {
         title: "Shop and starter kits",
         text: "A tools shop and starter bundles sold next to the courses.",
+        image: "/projects/alter-academy/gallery/desktop-03.webp",
       },
     ],
     projects: ["alter-academy", "alter-academy-app"],

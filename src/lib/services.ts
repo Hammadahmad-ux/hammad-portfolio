@@ -13,7 +13,8 @@ export type ServicePage = {
   // The direct answer: what it is, who it is for, what proves it.
   lead: string;
   forWho: string[];
-  builds: { title: string; text: string }[];
+  // `image` is the src of a published screenshot (see findScreen).
+  builds: { title: string; text: string; image?: string }[];
   // Case-study slugs from portfolio.ts, in the order they should appear.
   projects: string[];
   faqs: { q: string; a: string }[];
@@ -68,18 +69,22 @@ export const servicePages: ServicePage[] = [
       {
         title: "New websites and redesigns",
         text: "Full sites or a single high-stakes page, such as the animated homepage for Fractional Leaders Group.",
+        image: "/projects/fractional-leaders-group/gallery/desktop-01.webp",
       },
       {
         title: "Quote and booking flows",
         text: "Clear routes to a quote, a call, WhatsApp or a booking, kept within reach on every page.",
+        image: "/projects/transparent-living/gallery/desktop-01.webp",
       },
       {
         title: "Sites you can edit yourself",
         text: "Built in Next.js when speed and flexibility matter, or in Wix Studio when your team wants to edit its own content after handover, as BOVI Access does.",
+        image: "/projects/bovi-access/gallery/desktop-03.webp",
       },
       {
         title: "Online shops",
         text: "Product-led storefronts on Shopify or custom builds, like the Lockabea smartwatch store.",
+        image: "/projects/lockabea/gallery/desktop-01.webp",
       },
       {
         title: "Emergency fixes",
@@ -125,18 +130,22 @@ export const servicePages: ServicePage[] = [
       {
         title: "Lead capture and follow-up",
         text: "Enquiries from forms, ads and messages land in one place, get an instant reply and a follow-up sequence.",
+        image: "/projects/real-estate-speed-to-lead/desktop.webp",
       },
       {
         title: "AI agents",
         text: "Assistants that answer questions, qualify a job and book it, on WhatsApp or by phone, with a hand-off to a person.",
+        image: "/projects/whatsapp-ai-agent/desktop.webp",
       },
       {
         title: "Monitoring and daily reports",
         text: "Jobs that check websites or systems every day and report what changed, like the competitor price tracker for a car dealership.",
+        image: "/projects/instant-auto-shopper/thumbnail.webp",
       },
       {
         title: "Tool integrations",
         text: "Connecting the tools you already pay for, such as CRMs, Airtable, Google Sheets, Calendly and Twilio, so data moves on its own.",
+        image: "/projects/home-services-ai-dispatcher/thumbnail.webp",
       },
     ],
     projects: [
@@ -175,6 +184,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Call answering and qualification",
         text: "The agent asks for the job type, location, urgency and contact details, the same way your best receptionist would.",
+        image: "/projects/home-services-ai-dispatcher/thumbnail.webp",
       },
       {
         title: "Booking into your calendar",
@@ -223,6 +233,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "Instant replies around the clock",
         text: "Every message gets an answer straight away, including evenings and weekends.",
+        image: "/projects/whatsapp-ai-agent/desktop.webp",
       },
       {
         title: "Qualification and booking",
@@ -268,10 +279,12 @@ export const servicePages: ServicePage[] = [
       {
         title: "One pipeline for every channel",
         text: "Website forms, Facebook and Instagram leads and portal enquiries arrive in a single list, each one timestamped.",
+        image: "/projects/real-estate-speed-to-lead/desktop.webp",
       },
       {
         title: "Instant first reply",
         text: "New leads get a reply by text, email or WhatsApp within moments, so they hear from you before a competitor.",
+        image: "/projects/whatsapp-ai-agent/desktop.webp",
       },
       {
         title: "Automated follow-ups and tasks",
@@ -317,6 +330,7 @@ export const servicePages: ServicePage[] = [
       {
         title: "iOS and Android apps",
         text: "One codebase for both platforms with Flutter, from onboarding and payments to live tracking.",
+        image: "/projects/alter-academy-app/gallery/01-home.webp",
       },
       {
         title: "Backend and admin",
@@ -325,10 +339,12 @@ export const servicePages: ServicePage[] = [
       {
         title: "AI features",
         text: "AI built into the product where it helps, such as NutriPak's AI-generated diet plans using the Gemini API.",
+        image: "/projects/nutripak/gallery/mobile-08.webp",
       },
       {
         title: "Dashboards and SaaS platforms",
         text: "Web platforms that turn data into something people can act on, like SSP Statify and the cricket analytics product.",
+        image: "/projects/cricket-analytics/desktop.webp",
       },
     ],
     projects: [

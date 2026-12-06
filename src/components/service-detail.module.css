@@ -1,44 +1,67 @@
-/* Service pages reuse the case-study layout; these are the extra pieces. */
+/* Service and industry pages: answer + real screen first, then proof. */
+
+/* ------------------------------------------------------------------ hero -- */
+.hero {
+  padding-top: clamp(100px, 7.5vw, 132px);
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 5vw, 88px);
+  align-items: center;
+}
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(44px, 5.6vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
 .answer {
-  max-width: 62ch;
-  margin: clamp(28px, 3vw, 40px) 0 0;
-  padding-top: clamp(26px, 3vw, 38px);
-  border-top: 1px solid #deded9;
+  max-width: 54ch;
+  margin: clamp(22px, 2.4vw, 32px) 0 0;
   color: #33332f;
-  font-size: clamp(16px, 1.5vw, 20px);
-  line-height: 1.66;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 34px;
+  margin-top: 30px;
 }
 .primary,
-.secondary {
+.secondary,
+.bandPrimary,
+.bandSecondary {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 50px;
+  padding: 0 24px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   transition:
     background-color 220ms ease,
-    border-color 220ms ease;
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+.primary svg,
+.bandPrimary svg {
+  width: 18px;
+  height: 18px;
 }
 .primary {
   background: #1b1b19;
   color: #fff;
 }
-.primary svg {
-  width: 18px;
-  height: 18px;
-}
 .primary:is(:hover, :focus-visible) {
   background: #3a3a36;
+  transform: translateY(-2px);
 }
 .secondary {
   border: 1px solid #1b1b19;
@@ -48,57 +71,110 @@
   background: #f3f3ef;
 }
 
-.checkList {
+/* Proof figures under the actions. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px clamp(24px, 3vw, 44px);
+  margin: clamp(30px, 3.4vw, 44px) 0 0;
+}
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.facts dd {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid #1b1b19;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-size: clamp(34px, 3.4vw, 50px);
+  line-height: 1;
 }
-.checkList li {
-  position: relative;
-  padding: 18px 0 18px 34px;
-  border-bottom: 1px solid #e3e3de;
-  color: #33332f;
-  font-size: clamp(16px, 1.4vw, 19px);
-  line-height: 1.5;
-}
-.checkList li::before {
-  content: "";
-  position: absolute;
-  top: 26px;
-  left: 4px;
-  width: 12px;
-  height: 7px;
-  border-bottom: 2px solid #1b1b19;
-  border-left: 2px solid #1b1b19;
-  transform: rotate(-45deg);
-}
-
-/* Industry pages list problems, so a dash replaces the tick. */
-.problemList li::before {
-  top: 29px;
-  width: 12px;
-  height: 0;
-  border-left: 0;
-  transform: none;
-}
-
-.buildTitle {
-  margin: 0;
-  color: #131311;
-  font-size: clamp(19px, 2vw, 28px);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-}
-.buildText {
-  max-width: 70ch;
-  margin: 10px 0 0;
+.facts dt {
+  max-width: 14ch;
+  margin-top: 6px;
   color: #62625e;
-  font-size: clamp(14px, 1.2vw, 16px);
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
+/* Real screens. */
+.heroMedia {
+  position: relative;
+  padding: 0 7% 10% 0;
+}
+.browser {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #deded9;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgb(27 27 25 / 35%);
+}
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding-inline: 12px;
+  border-bottom: 1px solid #ebebe6;
+  background: #f6f6f3;
+}
+.browserBar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4d4cd;
+}
+.browser img,
+.phoneFrame img,
+.heroPhone img,
+.heroCover img,
+.buildCover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.heroPhone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28%;
+  overflow: hidden;
+  border: 6px solid #1b1b19;
+  border-radius: 24px;
+  background: #1b1b19;
+  box-shadow: 0 24px 48px -16px rgb(27 27 25 / 45%);
+}
+.heroPhone img {
+  border-radius: 17px;
+}
+.heroPhones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.heroPhones .phoneFrame:nth-child(2) {
+  transform: translateY(-18px);
+}
+.phoneFrame {
+  display: block;
+  overflow: hidden;
+  border: 6px solid #1b1b19;
+  border-radius: 24px;
+  background: #1b1b19;
+  box-shadow: 0 24px 48px -20px rgb(27 27 25 / 40%);
+}
+.phoneFrame img {
+  border-radius: 17px;
+}
+.heroCover {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eeefeb;
+}
+
+/* ----------------------------------------------------------------- proof -- */
 .workGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -116,6 +192,7 @@
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: 8px;
   background: #eeefeb;
 }
 .workMedia img {
@@ -131,15 +208,12 @@
 .workMeta {
   display: block;
   margin-top: 16px;
-  color: #8b8b83;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: #77776f;
+  font-size: 13px;
 }
 .workTitle {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-anton), Impact, sans-serif;
   font-size: clamp(24px, 2.2vw, 34px);
   line-height: 1.08;
@@ -148,49 +222,261 @@
 .workText {
   display: block;
   margin-top: 8px;
-  color: #62625e;
-  font-size: 14px;
+  color: #55554f;
+  font-size: 15px;
   line-height: 1.6;
 }
 
+/* ------------------------------------------------- who it's for / problems */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tiles li {
+  position: relative;
+  padding: 22px 22px 22px 54px;
+  border-radius: 8px;
+  background: #f3f3ef;
+  color: #262622;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.5;
+}
+.tiles li::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 22px;
+  width: 13px;
+  height: 7px;
+  border-bottom: 2px solid #1b1b19;
+  border-left: 2px solid #1b1b19;
+  transform: rotate(-45deg);
+}
+/* Problems get a dash, not a tick. */
+.problemTiles li::before {
+  top: 32px;
+  height: 0;
+  border-left: 0;
+  transform: none;
+}
+
+/* -------------------------------------------------------- what I build -- */
+.builds {
+  display: grid;
+  gap: clamp(48px, 6vw, 96px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.buildRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+}
+/* Alternate sides so the eye zig-zags down the page. */
+.buildRow:nth-child(even) .buildMedia {
+  order: 2;
+}
+.buildMedia {
+  display: flex;
+  justify-content: center;
+}
+.buildMedia > * {
+  width: 100%;
+}
+.buildPhone {
+  width: min(46%, 240px) !important;
+}
+.buildCover {
+  border-radius: 10px;
+}
+.buildCopy {
+  max-width: 46ch;
+}
+.buildTitle {
+  margin: 0;
+  color: #131311;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.buildText {
+  margin: 12px 0 0;
+  color: #44443f;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.65;
+}
+.buildList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.buildList li {
+  padding: 24px;
+  border-radius: 8px;
+  background: #f3f3ef;
+}
+.buildList .buildTitle {
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+
+/* ----------------------------------------------------------------- quote -- */
+.quote {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+.quote blockquote {
+  margin: 0;
+  color: #1b1b19;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.quote figcaption {
+  margin-top: 22px;
+  color: #62625e;
+  font-size: 15px;
+}
+.quote figcaption strong {
+  color: #1b1b19;
+}
+.quote a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+/* ------------------------------------------------------------ CTA band -- */
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: clamp(32px, 4vw, 60px);
+  border-radius: 10px;
+  background: #141412;
+  color: #f4f2ec;
+}
+.bandTitle {
+  margin: 0;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.band p {
+  max-width: 44ch;
+  margin: 14px 0 0;
+  color: #c9c6bd;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.bandActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bandPrimary {
+  background: #f4f2ec;
+  color: #141412;
+}
+.bandPrimary:is(:hover, :focus-visible) {
+  background: #fff;
+  transform: translateY(-2px);
+}
+.bandSecondary {
+  border: 1px solid #4a4943;
+  color: #f4f2ec;
+}
+.bandSecondary:is(:hover, :focus-visible) {
+  border-color: #f4f2ec;
+}
+
+/* ----------------------------------------------------------------- steps -- */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 36px);
+  gap: clamp(16px, 2vw, 28px);
   margin: clamp(34px, 4vw, 52px) 0 0;
   padding: 0;
   list-style: none;
 }
 .steps li {
-  padding-top: 20px;
-  border-top: 1px solid #1b1b19;
+  padding: 26px 24px 28px;
+  border-radius: 8px;
+  background: #f3f3ef;
+}
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #1b1b19;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
 }
 .steps .buildTitle {
-  margin-top: 14px;
-  font-size: clamp(19px, 1.7vw, 24px);
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+.steps .buildText {
+  font-size: 15px;
 }
 
-.faq {
-  margin: 0;
-  border-top: 1px solid #1b1b19;
-}
-.faq > div {
-  padding: 22px 0;
+/* ------------------------------------------------------------------- FAQ -- */
+.faq details {
   border-bottom: 1px solid #e3e3de;
 }
-.faq dt {
+.faq details:first-child {
+  border-top: 1px solid #1b1b19;
+}
+.faq summary {
+  position: relative;
+  padding: 22px 44px 22px 0;
   color: #131311;
   font-size: clamp(17px, 1.5vw, 21px);
   font-weight: 500;
   line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
 }
-.faq dd {
-  margin: 10px 0 0;
-  color: #62625e;
-  font-size: clamp(14px, 1.2vw, 16px);
-  line-height: 1.72;
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  top: 18px;
+  right: 4px;
+  font-size: 26px;
+  font-weight: 300;
+  transition: transform 220ms ease;
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq details p {
+  max-width: 62ch;
+  margin: 0;
+  padding-bottom: 24px;
+  color: #44443f;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.7;
 }
 
+/* ----------------------------------------------------------- link groups -- */
 .otherList {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -221,38 +507,86 @@
   transform: translate(3px, -3px);
 }
 
-@media (max-width: 900px) {
-  .workGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* ------------------------------------------------------------ responsive -- */
+@media (max-width: 1100px) {
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .checkList,
+}
+
+@media (max-width: 900px) {
+  .heroGrid,
+  .buildRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .buildRow:nth-child(even) .buildMedia {
+    order: 0;
+  }
+  .workGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tiles {
+    margin-top: 24px;
+  }
   .faq {
     margin-top: 24px;
   }
 }
 
 @media (max-width: 767px) {
+  .hero {
+    padding-top: 96px;
+  }
+  .heroTitle {
+    font-size: clamp(38px, 11vw, 58px);
+  }
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .facts dd {
+    font-size: 30px;
+  }
+  .facts dt {
+    font-size: 12px;
+  }
+  .tiles,
   .workGrid,
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }
   .primary,
-  .secondary {
+  .secondary,
+  .bandPrimary,
+  .bandSecondary {
     flex: 1 1 auto;
     justify-content: center;
+  }
+  .heroPhone {
+    border-width: 4px;
+    border-radius: 16px;
+  }
+  .phoneFrame {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+  .buildPhone {
+    width: min(58%, 220px) !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary,
+  .bandPrimary,
+  .bandSecondary,
   .workMedia img,
   .otherList a svg,
-  .primary,
-  .secondary {
+  .faq summary::after {
     transition: none;
   }
+  .primary:is(:hover, :focus-visible),
+  .bandPrimary:is(:hover, :focus-visible),
   .workCard:is(:hover, :focus-visible) .workMedia img,
   .otherList a:is(:hover, :focus-visible) svg {
     transform: none;

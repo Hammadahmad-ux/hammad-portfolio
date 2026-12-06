@@ -7,7 +7,9 @@ export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "table"; head: string[]; rows: string[][]; caption?: string }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  // A published screenshot (see findScreen in portfolio.ts) with a caption.
+  | { type: "image"; src: string; caption: string };
 
 export type Guide = {
   slug: string;
@@ -19,6 +21,8 @@ export type Guide = {
   updated: string;
   // The direct answer, shown first.
   summary: string;
+  // A published screenshot shown under the title.
+  heroImage?: string;
   sections: { heading: string; blocks: GuideBlock[] }[];
   faqs?: { q: string; a: string }[];
   sources?: { label: string; href: string }[];
@@ -30,6 +34,7 @@ export type Guide = {
 export const guides: Guide[] = [
   {
     slug: "ai-receptionist-for-tradesmen-uk",
+    heroImage: "/projects/home-services-ai-dispatcher/thumbnail.webp",
     title:
       "AI Receptionist for Tradesmen in the UK: How It Works and What It Costs to Run",
     metaTitle: "AI Receptionist for Tradesmen (UK): How It Works & Costs",
@@ -73,6 +78,12 @@ export const guides: Guide[] = [
       {
         heading: "What it connects to",
         blocks: [
+          {
+            type: "image",
+            src: "/projects/real-estate-speed-to-lead/desktop.webp",
+            caption:
+              "Every lead lands in one pipeline with a timestamp, as in the speed-to-lead dashboard.",
+          },
           {
             type: "list",
             items: [
@@ -225,6 +236,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "n8n-automation-cost-uk",
+    heroImage: "/projects/instant-auto-shopper/thumbnail.webp",
     title: "How Much Does n8n Automation Cost in the UK? (2026)",
     metaTitle: "How Much Does n8n Automation Cost in the UK? (2026)",
     description:
@@ -328,6 +340,12 @@ export const guides: Guide[] = [
         heading: "Example builds and what made them bigger",
         blocks: [
           {
+            type: "image",
+            src: "/projects/whatsapp-ai-agent/desktop.webp",
+            caption:
+              "The WhatsApp AI agent: replies, qualifies, books and hands the lead to the CRM.",
+          },
+          {
             type: "p",
             text: "These are automation builds from my case studies. The same cost drivers apply whether a workflow is built in n8n, Zapier or Make.",
           },
@@ -416,6 +434,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "missed-call-text-back-for-trades",
+    heroImage: "/projects/whatsapp-ai-agent/desktop.webp",
     title: "Missed-Call Text-Back for Trades: How to Set It Up with n8n",
     metaTitle: "Missed-Call Text-Back for Trades (UK): Set It Up with n8n",
     description:
@@ -523,6 +542,12 @@ export const guides: Guide[] = [
         heading: "Text-back, AI receptionist or both?",
         blocks: [
           {
+            type: "image",
+            src: "/projects/home-services-ai-dispatcher/thumbnail.webp",
+            caption:
+              "The home-services AI dispatcher: calls answered, qualified and booked.",
+          },
+          {
             type: "table",
             head: ["", "Missed-call text-back", "AI receptionist"],
             rows: [
@@ -593,6 +618,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "estate-agency-lead-follow-up-automation",
+    heroImage: "/projects/real-estate-speed-to-lead/desktop.webp",
     title: "How to Automate Lead Follow-Up for an Estate Agency",
     metaTitle: "Estate Agency Lead Follow-Up Automation: A Practical Guide",
     description:
@@ -632,6 +658,12 @@ export const guides: Guide[] = [
       {
         heading: "Step 2: reply within minutes, day or night",
         blocks: [
+          {
+            type: "image",
+            src: "/projects/whatsapp-ai-agent/desktop.webp",
+            caption:
+              "A WhatsApp agent can send the first reply and offer slots straight away.",
+          },
           {
             type: "p",
             text: "The first reply goes out automatically by text, email or WhatsApp, chosen by how the person got in touch. It should confirm the property, ask one useful question (are you buying, selling or letting; when do you want to view) and say when a person will follow up. A WhatsApp agent can go further and offer viewing or valuation slots.",
@@ -772,7 +804,9 @@ export function readingMinutes(guide: Guide): number {
           ? block.items
           : block.type === "table"
             ? [...block.head, ...block.rows.flat()]
-            : [block.text],
+            : block.type === "image"
+              ? [block.caption]
+              : [block.text],
       ),
     ),
     ...(guide.faqs ?? []).flatMap((faq) => [faq.q, faq.a]),

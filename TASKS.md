@@ -20,6 +20,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Done
 
+- [x] 6 Dec 2026 (part 7): service/industry/guide pages redesigned for scanning and conversion with real screenshots, proof figures, quotes, CTA band, step cards and FAQ accordions
 - [x] 6 Dec 2026 (part 6): featured app screens load eagerly (were lazy, showed black phones); daily scheduled task `portfolio-daily-seo` (11:00 every day, Auto mode): Google/Bing indexing queue, a new guide Mon + Thu, weekly report Mon in docs/seo-log.md
 - [x] 6 Dec 2026 (part 5): guides "Missed-Call Text-Back for Trades (n8n)" and "Estate Agency Lead Follow-Up Automation" live + in Bing; Google indexing requested for /industries/care-providers and /industries/estate-agents
 - [x] 6 Dec 2026 (part 4): /guides index + 2 guides (AI receptionist for UK trades; n8n automation cost UK) with official prices checked 6 Dec 2026; submitted to Bing. Bing welcome email = verification confirmation only, no action needed

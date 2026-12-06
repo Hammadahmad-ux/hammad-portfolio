@@ -298,3 +298,6 @@ export function ClientFeedback() {
     </section>
   );
 }
+
+/** Filmed client reviews on the homepage, counted where other pages cite the number. */
+export const videoReviewCount = videoTestimonials.length;
