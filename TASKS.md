@@ -3,6 +3,7 @@
 Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
+
 - [ ] Connect the official Upwork connector (Connectors > Upwork) after the Upwork account exists; Claude then searches jobs, drafts and submits proposals after Hammad's "bhej do"
 - [ ] Fiverr seller account + Payoneer; then Claude creates the 3 gigs slowly in Chrome (images ready in ../platform-kits/fiverr-images/)
 
@@ -26,6 +27,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 - [ ] Re-check guide prices every ~3 months (Twilio, Vapi, Retell, n8n, Hetzner); bump `updated`
 
 ## Done
+
 - [x] 7 Dec 2026: Fiverr gig images (9, 1280x769) in ../platform-kits/fiverr-images/; platform rules rewritten (docs/platforms-plan.md §6: Claude does all, Hammad accounts + one-line OKs); daily task numbers drafts and may use the Upwork connector read-only
 
 - [x] 7 Dec 2026: Alter Academy App Google Play link everywhere (c2ac1d1); platform copy kits for Upwork, Fiverr, LinkedIn, n8n forum, Retell in ../platform-kits/; changed project pages queued for Google indexing
