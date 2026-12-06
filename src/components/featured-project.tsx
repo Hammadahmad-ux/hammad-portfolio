@@ -66,7 +66,7 @@ export function FeaturedProject() {
               alt=""
               width={screen.width}
               height={screen.height}
-              loading="lazy"
+              loading="eager"
             />
           </span>
         ))}

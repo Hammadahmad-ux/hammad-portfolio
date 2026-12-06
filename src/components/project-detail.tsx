@@ -114,7 +114,7 @@ function Showcase({ project }: { project: Project }) {
         width={cover.width}
         height={cover.height}
         sizes="(max-width: 900px) 88vw, 58vw"
-        priority
+        preload
       />
       {mobile ? (
         <span className={styles.showcasePhone}>
