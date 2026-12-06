@@ -4,7 +4,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
 
-- [ ] Freelancer.com: Freelancer showed its security page after Claude's 3rd portfolio upload, so Claude stops browser work there. Hammad uploads items 04-10 and swaps covers on 01-03 from ../freelancer-portfolio/ (COPY.md has every title/description/tag); decide Plus free trial vs Basic $4.99/50
+- [ ] Freelancer.com portfolio: 3 live; items 04-12 (incl. Instant Auto Shopper + SSP Statify) and new covers for 01-03 in ../freelancer-portfolio/. One-time task `freelancer-portfolio-slow-upload` runs 7 Dec 15:00 PKT and uploads slowly (max 5, stops at any security page). Hammad: decide Plus free trial vs Basic $4.99/50 bids
 - [ ] Week 1 sign-ups (docs/platforms-plan.md section 4): Upwork (CNIC name, ID video check, Direct to Local Bank PKR), n8n community forum, then Fiverr seller + Payoneer. Tell Claude when each exists so it writes the profile copy
 - [ ] Report platform numbers here each week (proposals sent, replies, wins) for docs/platforms-log.md
 - [ ] Clutch: send the review link https://review.clutch.co/review?provider_id=2786564 to Tyler, Beth, Renan, Margaret (message in docs/listings-kit.md); add more portfolio items later (needs timeline, cost range, client size per project). Profile under Clutch review; Lahore location verifies in 7-10 business days
