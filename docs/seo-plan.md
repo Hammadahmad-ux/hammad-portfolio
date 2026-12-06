@@ -56,6 +56,10 @@ Sach: nayi domain par asar dikhne mein 2 se 6 mahine lagte hain. Pehle impressio
 - **4 industry pages** live: trades & home services, care providers, estate agents, training providers. Har ek par asli case studies, aam masle, kya banata hoon, aur FAQ. Service pages se jure hue hain, footer mein bhi hain.
 - Bing mein submit; Google mein 1 request (baaki kal, rozana limit).
 
+### 6 Dec 2026, chautha hissa (live)
+
+- `/guides` shuru: "AI Receptionist for Tradesmen in the UK" aur "How Much Does n8n Automation Cost in the UK? (2026)". Dono mein official prices (Twilio, Vapi, Retell, n8n, Hetzner) date aur source ke saath; tumhari apni build prices nahi. Har guide service pages aur case studies se juri hai. Bing mein submit.
+
 ## 4. Keyword nakhsha (kaun sa page kis search ke liye)
 
 | Page                                | Main search                       | Saath ke searches                                                                                            |

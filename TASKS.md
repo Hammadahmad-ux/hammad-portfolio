@@ -13,12 +13,14 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Next for Claude (Phase 2)
 
-- [ ] 7 Dec: Search Console request indexing (quota ~14/day, hit on 6 Dec): /industries/care-providers, /industries/estate-agents, /industries/training-providers, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already submitted to Bing)
+- [ ] 7 Dec: Search Console request indexing (quota ~14/day, hit on 6 Dec): /industries/care-providers, /industries/estate-agents, /industries/training-providers, then /guides/ai-receptionist-for-tradesmen-uk, /guides/n8n-automation-cost-uk, /guides, then tourch-reliable-rides, nutripak, bovi-access, lockabea, oasis-house (all already submitted to Bing)
 - [ ] ~13 Dec: check Search Console Pages report + Review snippets validation; check Bing index (site:hammadahmad.dev) and Bing sitemap status
-- [ ] Guides/blog section + first 2 guides (plan section 6)
+- [ ] Next guides (plan section 6): missed-call text-back for trades; estate agency lead follow-up; WhatsApp AI agent build vs buy; children's home website checklist
+- [ ] Re-check guide prices every ~3 months (Twilio, Vapi, Retell, n8n, Hetzner); bump `updated`
 
 ## Done
 
+- [x] 6 Dec 2026 (part 4): /guides index + 2 guides (AI receptionist for UK trades; n8n automation cost UK) with official prices checked 6 Dec 2026; submitted to Bing. Bing welcome email = verification confirmation only, no action needed
 - [x] 6 Dec 2026 (part 3): GitHub profile (website = hammadahmad.dev, location "Remote · Worldwide", README: real LinkedIn, hammadahmad.dev instead of the old Vercel portfolio, "4+ years"); LinkedIn contact info website = hammadahmad.dev (Portfolio); 4 industry pages live (trades & home services, care providers, estate agents, training providers) + submitted to Bing; Google indexing requested for /industries/trades-and-home-services
 - [x] 6 Dec 2026 (part 2): Tourch + NutriPak galleries; "built in about a month" on Alter Academy App; pushed live; Search Console sitemap resubmitted + 13 indexing requests (alter-academy-app, 6 services, homepage, FLG, transparent-living, home-services-ai-dispatcher, instant-auto-shopper, alter-academy); invalid Review markup removed + "Validate fix" started; Bing Webmaster Tools: site added and verified (meta tag), sitemap submitted, 22 URLs submitted; LinkedIn (linkedin.com/in/hammad-ahmad-5124b6399) added to Person sameAs + llms.txt
 - [x] 6 Dec 2026: images 402 fix (pushed), Alter Academy App flagship + featured card, 6 service pages, galleries for 6 web projects, titles/schema/sitemap/llms.txt, SEO plan
