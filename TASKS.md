@@ -4,7 +4,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Waiting on Hammad
 
-- [ ] Directory profiles (docs/listings-kit.md): listing name = "Hammad Ahmad" (decided 6 Dec); create accounts on Clutch, DesignRush, GoodFirms, TechBehemoths, Sortlist; give rate band + min project size. Then Claude fills the profiles in Chrome
+- [ ] Clutch profile only (Hammad dropped DesignRush, GoodFirms, TechBehemoths, Sortlist on 6 Dec). Onboarding started as "Hammad Ahmad", Freelancer; needs founding year, hourly rate, min project size, then portfolio + review requests (Tyler, Beth, Renan, Margaret)
 - [ ] Screenshots for WhatsApp agent, AI dispatcher, speed-to-lead, Instant Auto Shopper (n8n workflows, dashboards) so their galleries can go live
 - [ ] Same title/blurb on LinkedIn, GitHub, Contra; remove street address and "5+ years" from GitHub
 - [ ] Price bands (optional) for service pages and /pricing.md

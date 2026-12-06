@@ -1,4 +1,4 @@
-# Listings kit (Clutch, DesignRush, GoodFirms, TechBehemoths, Sortlist)
+# Listings kit (Clutch only: Hammad dropped the other four on 6 Dec 2026)
 
 Ek hi naam, ek hi description, har jagah. AI tools tab hi tumhe pehchante hain jab har profile same baat kahe.
 Ye profiles ek reel (abdullahanalytics, 6 Dec 2026, "52 free backlinks") ki list se chhaant kar rakhe gaye hain:
