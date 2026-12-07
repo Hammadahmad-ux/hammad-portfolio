@@ -39,7 +39,7 @@ export const guides: Guide[] = [
       "AI Receptionist for Tradesmen in the UK: How It Works and What It Costs to Run",
     metaTitle: "AI Receptionist for Tradesmen (UK): How It Works & Costs",
     description:
-      "What an AI receptionist does for a UK trade business, how calls get answered and booked, what it costs to run each month with real December 2026 prices, and when it is worth it.",
+      "What an AI receptionist does for a UK trade business, how calls get answered and booked, its monthly running cost at December 2026 prices, and when it is worth it.",
     published: "2026-12-06",
     updated: "2026-12-06",
     summary:
@@ -240,7 +240,7 @@ export const guides: Guide[] = [
     title: "How Much Does n8n Automation Cost in the UK? (2026)",
     metaTitle: "How Much Does n8n Automation Cost in the UK? (2026)",
     description:
-      "n8n Cloud plans vs self-hosting, the running costs around a workflow, and what drives the price of having an automation built, with official prices checked in December 2026.",
+      "n8n Cloud plans vs self-hosting, the running costs around a workflow, and what drives the price of a built automation, with official prices checked in December 2026.",
     published: "2026-12-06",
     updated: "2026-12-06",
     summary:

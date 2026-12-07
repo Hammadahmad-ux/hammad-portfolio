@@ -57,7 +57,7 @@ export const servicePages: ServicePage[] = [
     title: "Websites for Small Businesses",
     metaTitle: "Freelance Web Designer for UK Small Businesses",
     metaDescription:
-      "Websites that explain what you do and turn visitors into enquiries. Built for UK small businesses by Hammad Ahmad, with live sites and filmed client reviews to check.",
+      "Websites that explain what you do and turn visitors into enquiries. Built for UK small businesses by Hammad Ahmad, with live sites and filmed client reviews.",
     lead: "I design and build websites for small businesses that need more enquiries: trades, training providers, care services and professional firms. Every site is built to explain the offer quickly and make the next step obvious. Six of them are live today, and five of those clients have filmed a review.",
     forWho: [
       "Trades and installers who want a site that turns local searches into quote requests",
@@ -320,8 +320,8 @@ export const servicePages: ServicePage[] = [
     title: "Mobile App & SaaS Development",
     metaTitle: "Freelance Flutter App & SaaS Developer",
     metaDescription:
-      "iOS and Android apps and web platforms, from first version to store release. Built by Hammad Ahmad: the Alter Academy app and Tourch are live on the App Store.",
-    lead: "I build mobile apps for iOS and Android and web platforms with dashboards and data behind them. The Alter Academy app, built from scratch in about a month in Flutter with a Firebase backend and an admin panel, is live on the App Store. Tourch, a ride-hailing app, is live on the App Store and Google Play. I also built NutriPak, a Flutter nutrition app with AI meal planning, and analytics platforms for esports and cricket.",
+      "iOS and Android apps and web platforms, from first version to store release. Built by Hammad Ahmad: the Alter Academy app and Tourch are live on both stores.",
+    lead: "I build mobile apps for iOS and Android and web platforms with dashboards and data behind them. The Alter Academy app, built from scratch in about a month in Flutter with a Firebase backend and an admin panel, is live on the App Store and Google Play. Tourch, a ride-hailing app, is live on the App Store and Google Play. I also built NutriPak, a Flutter nutrition app with AI meal planning, and analytics platforms for esports and cricket.",
     forWho: [
       "Founders who need a first version of an app to launch and test",
       "Businesses that want a customer app alongside their website",
@@ -350,6 +350,7 @@ export const servicePages: ServicePage[] = [
     ],
     projects: [
       "alter-academy-app",
+      "instant-auto-shopper",
       "tourch-reliable-rides",
       "nutripak",
       "ssp-statify",

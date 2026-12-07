@@ -7,6 +7,14 @@ import { siteUrl } from "@/lib/site-url";
 import base from "@/components/project-detail.module.css";
 import styles from "@/components/guide.module.css";
 
+// The generated card at src/app/opengraph-image.tsx.
+const OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Hammad Ahmad — Full Stack Developer & Automation Expert",
+};
+
 const title = "Guides on Websites, Apps and AI Automation";
 const description =
   "Practical guides from real client builds: AI receptionists, n8n automation, WhatsApp agents, websites and apps. Written by Hammad Ahmad.";
@@ -21,6 +29,13 @@ export const metadata: Metadata = {
     title,
     description,
     ...(siteUrl ? { url: "/guides" } : {}),
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [OG_IMAGE],
   },
 };
 

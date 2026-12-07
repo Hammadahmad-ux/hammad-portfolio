@@ -14,7 +14,7 @@ export const industryPages: IndustryPage[] = [
     title: "Websites & AI Automation for Trades and Home Services",
     metaTitle: "Website Design & AI Receptionist for Tradesmen",
     metaDescription:
-      "Websites that win quote requests and AI automation that answers calls and messages while you are on the job. Built for UK trades and home-service businesses by Hammad Ahmad.",
+      "Websites that win quote requests and AI automation that answers calls while you are on the job. For UK trades and home-service businesses, by Hammad Ahmad.",
     lead: "I build websites and automation for trades and home-service businesses: installers, contractors, locksmiths and anyone whose phone rings while their hands are busy. The website turns local searches into quote requests, and an AI receptionist or WhatsApp agent answers the enquiries you would otherwise miss.",
     forWho: [
       "Calls and messages arrive while you are on a job, and many of those callers never try again",

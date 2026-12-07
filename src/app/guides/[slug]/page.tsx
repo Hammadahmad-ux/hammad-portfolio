@@ -26,6 +26,9 @@ export async function generateMetadata({
   if (!guide) return {};
 
   const canonical = `/guides/${guide.slug}`;
+  const images = guide.heroImage
+    ? [{ url: guide.heroImage, alt: guide.title }]
+    : [OG_IMAGE];
   return {
     title: guide.metaTitle,
     description: guide.description,
@@ -39,13 +42,13 @@ export async function generateMetadata({
       modifiedTime: guide.updated,
       authors: ["Hammad Ahmad"],
       ...(siteUrl ? { url: canonical } : {}),
-      images: [OG_IMAGE],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: guide.metaTitle,
       description: guide.description,
-      images: [OG_IMAGE],
+      images,
     },
   };
 }
@@ -74,7 +77,7 @@ export default async function GuidePage({ params }: PageProps) {
         dateModified: guide.updated,
         author,
         publisher: author,
-        image: abs(OG_IMAGE.url),
+        image: abs(guide.heroImage ?? OG_IMAGE.url),
         mainEntityOfPage: pageUrl,
         ...(siteUrl ? { url: pageUrl } : {}),
       },

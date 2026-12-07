@@ -74,7 +74,8 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": (siteUrl ?? "") + "/#website",
-      name: "Hammad",
+      name: "Hammad Ahmad",
+      alternateName: "Hammad",
       inLanguage: "en",
       ...(siteUrl ? { url: siteUrl } : {}),
       publisher: { "@id": personId },

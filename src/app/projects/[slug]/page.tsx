@@ -36,7 +36,11 @@ export async function generateMetadata({
   const canonical = `/projects/${project.slug}`;
   const image = project.desktopImage ?? project.thumbnail;
   const title = `${project.title}: ${caseStudyLabel[project.category]}`;
-  const description = `${project.shortDescription} Case study by Hammad Ahmad, freelance full stack developer and AI automation expert.`;
+  // Keep under ~160 characters: add the byline only when it fits.
+  const description =
+    project.shortDescription.length <= 132
+      ? `${project.shortDescription} Case study by Hammad Ahmad.`
+      : project.shortDescription;
   const images = image
     ? [
         {

@@ -15,14 +15,14 @@ const anton = localFont({
 
 const title = "Hammad Ahmad — Freelance Full Stack & AI Automation Developer";
 const description =
-  "Freelance full stack developer and AI automation expert. Websites for UK small businesses, Flutter apps, n8n automations, WhatsApp and AI voice agents. 8 client video reviews.";
+  "Websites for UK small businesses, Flutter apps, n8n automations, WhatsApp and AI voice agents. Freelance full stack developer with 8 client video reviews.";
 
 export const metadata: Metadata = {
   // Absolute URLs are only emitted once a production origin is configured.
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: { default: title, template: "%s | Hammad Ahmad" },
   description,
-  applicationName: "Hammad",
+  applicationName: "Hammad Ahmad",
   authors: [{ name: "Hammad Ahmad" }],
   creator: "Hammad Ahmad",
   publisher: "Hammad Ahmad",
