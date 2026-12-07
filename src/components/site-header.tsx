@@ -42,9 +42,10 @@ export function SiteHeader() {
     const darkSections = Array.from(
       document.querySelectorAll<HTMLElement>("[data-header-dark]"),
     );
-    if (!header || darkSections.length === 0) return;
+    if (!header) return;
 
     const update = () => {
+      header.dataset.scrolled = String(window.scrollY > 24);
       const probe = header.getBoundingClientRect().bottom - 10;
       const onDark = darkSections.some((section) => {
         const rect = section.getBoundingClientRect();

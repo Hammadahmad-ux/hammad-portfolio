@@ -452,6 +452,29 @@ button:focus-visible {
   .header {
     position: fixed;
   }
+  /* Once scrolled, a full-width bar keeps page text from running under the nav. */
+  .header::before {
+    position: absolute;
+    z-index: -1;
+    inset: -19px 0 -10px;
+    content: "";
+    background: rgb(255 255 255 / 90%);
+    box-shadow: 0 0 0 100vmax rgb(255 255 255 / 90%);
+    clip-path: inset(0 -100vmax);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 300ms ease,
+      background-color 420ms ease,
+      box-shadow 420ms ease;
+  }
+  .header[data-scrolled="true"]::before {
+    opacity: 1;
+  }
+  .header[data-theme="dark"]::before {
+    background: rgb(20 20 18 / 92%);
+    box-shadow: 0 0 0 100vmax rgb(20 20 18 / 92%);
+  }
   /* Anchor targets clear the travelling header. */
   html {
     scroll-padding-top: 96px;

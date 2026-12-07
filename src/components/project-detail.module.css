@@ -68,6 +68,13 @@
   /* Neutral ground so a real screenshot is never cropped to fill the frame. */
   background: #eeefeb;
 }
+/* Desktop: the hero image stays in view beside the long project snapshot. */
+@media (min-width: 900px) {
+  .showcaseMedia {
+    position: sticky;
+    top: 104px;
+  }
+}
 .showcaseImage {
   width: 100%;
   height: 100%;

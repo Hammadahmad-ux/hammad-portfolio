@@ -86,7 +86,7 @@ export function VerifyWork() {
       <div className={styles.shell}>
         <p className={styles.eyebrow}>PROOF</p>
         <h2 className={styles.experienceHeading} id="verify-title" data-reveal>
-          Verify my <span className={styles.outline}>&nbsp;work</span>
+          Verify my <span className={styles.outline}>work</span>
         </h2>
         <p className={styles.verifySummary} data-reveal>
           Hammad Ahmad is a freelance full stack developer and AI automation

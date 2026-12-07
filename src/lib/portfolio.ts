@@ -142,6 +142,12 @@ export const projects: Project[] = [
         type: "google-play",
       },
     ],
+    clientReview: {
+      name: "Tyler Steadman",
+      company: "Alter Academy",
+      quote:
+        "I've generally worked with a lot of website developers in the past. Hammad is now taking on various projects that we are giving to him and he's doing exceptionally well.",
+    },
     thumbnail: {
       src: "/projects/alter-academy-app/thumbnail.webp",
       alt: "Alter Academy app shown on three iPhones: lock pick search, home screen and job cards.",
@@ -1293,6 +1299,16 @@ export const projects: Project[] = [
       "Tactical Analysis Reports",
       "Demo & Enquiry Flow",
     ],
+    gallery: [
+      {
+        device: "desktop",
+        src: "/projects/cricket-analytics/desktop.webp",
+        alt: "The Cricket Analytics platform homepage with its tactical analysis panel.",
+        caption: "Platform homepage with the tactical analysis panel.",
+        width: 1037,
+        height: 526,
+      },
+    ],
     thumbnail: {
       src: "/projects/cricket-analytics/thumbnail.webp",
       alt: "Cricket Analytics cover: the platform homepage on a laptop.",
@@ -1487,6 +1503,12 @@ export const projects: Project[] = [
         height: 771,
       },
     ],
+    clientReview: {
+      name: "Instant Auto Shopper",
+      company: "AI & Automation client",
+      quote:
+        "I just wanted to personally thank you for helping me complete this automation project. It's really streamlined our processes, saved us a ton of time and made us much more competitive. I appreciate your professionalism, your communication, and just sharing your talent with our team.",
+    },
     thumbnail: {
       src: "/projects/instant-auto-shopper/thumbnail.webp",
       alt: "Instant Auto Shopper cover: the Colonial Subaru pricing dashboard on a laptop.",
@@ -1550,6 +1572,16 @@ export const projects: Project[] = [
       "CRM Handoff",
       "Human Escalation",
       "Team Notifications",
+    ],
+    gallery: [
+      {
+        device: "desktop",
+        src: "/projects/whatsapp-ai-agent/desktop.webp",
+        alt: "WhatsApp AI Agent overview showing an assistant conversation and its automation workflow.",
+        caption: "Assistant conversation beside its automation workflow.",
+        width: 1440,
+        height: 810,
+      },
     ],
     thumbnail: {
       src: "/projects/whatsapp-ai-agent/thumbnail.webp",
@@ -1683,6 +1715,17 @@ export const projects: Project[] = [
       "Automated Follow-Ups",
       "Property & Contact Records",
       "Conversion & Team Reporting",
+    ],
+    gallery: [
+      {
+        device: "desktop",
+        src: "/projects/real-estate-speed-to-lead/desktop.webp",
+        alt: "Real estate CRM overview showing the lead dashboard, speed-to-lead trend and mobile view.",
+        caption:
+          "Lead dashboard with the speed-to-lead trend and the mobile view.",
+        width: 1440,
+        height: 960,
+      },
     ],
     thumbnail: {
       src: "/projects/real-estate-speed-to-lead/thumbnail.webp",

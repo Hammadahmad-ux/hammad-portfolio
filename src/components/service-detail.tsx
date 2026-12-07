@@ -423,7 +423,7 @@ export function ServiceDetail(
 
           <section className={base.section}>
             <div className={base.shell}>
-              <div className={styles.band} data-reveal>
+              <div className={styles.band} data-reveal data-header-dark>
                 <div>
                   <h2 className={styles.bandTitle}>Tell me what you need</h2>
                   <p>
