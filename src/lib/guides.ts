@@ -774,6 +774,146 @@ export const guides: Guide[] = [
     ],
     projects: ["real-estate-speed-to-lead", "whatsapp-ai-agent"],
   },
+  {
+    slug: "whatsapp-ai-agent-build-vs-buy",
+    title: "WhatsApp AI Agent: Build or Buy?",
+    metaTitle: "WhatsApp AI Agent: Build or Buy? (UK Guide)",
+    description:
+      "How to choose between a ready-made WhatsApp chatbot and a custom WhatsApp AI agent for a UK service business, what each option gets you, and what to check first.",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    summary:
+      "Buy a ready-made tool if your questions are simple and a standard flow covers most enquiries. Build a custom agent if it must book into your own calendar or CRM, hand over cleanly to your team, and follow your own rules. Either way, WhatsApp charges per message, so count your monthly conversations before you choose.",
+    heroImage: "/projects/whatsapp-ai-agent/thumbnail.webp",
+    sections: [
+      {
+        heading: "What a WhatsApp AI agent does",
+        blocks: [
+          {
+            type: "p",
+            text: "It replies to a WhatsApp enquiry straight away, asks the questions needed to qualify the job, offers real appointment slots and passes the lead to your team. A customer can ask for a person at any point, and the conversation is handed over rather than left with a bot.",
+          },
+        ],
+      },
+      {
+        heading: "Build or buy: the short comparison",
+        blocks: [
+          {
+            type: "table",
+            head: ["Question", "Buy a ready-made tool", "Build a custom agent"],
+            rows: [
+              [
+                "Set-up",
+                "Quick, using the vendor's templates",
+                "Longer: design the flow, connect your tools, test it",
+              ],
+              [
+                "Connections",
+                "Only the tools the vendor supports",
+                "Your calendar, CRM and team tools, as you need them",
+              ],
+              [
+                "Rules and wording",
+                "Limited to the vendor's options",
+                "Written around your services, pricing questions and hand-off rules",
+              ],
+              [
+                "Changes later",
+                "Depends on the vendor's settings",
+                "Changed by whoever maintains the workflow",
+              ],
+              [
+                "Monthly cost",
+                "Vendor subscription plus WhatsApp message charges",
+                "The tools you choose plus WhatsApp message charges, and a one-off build",
+              ],
+            ],
+            caption:
+              "A rough guide. Check each vendor's current terms and prices before you sign up.",
+          },
+        ],
+      },
+      {
+        heading: "What WhatsApp charges",
+        blocks: [
+          {
+            type: "p",
+            text: "Meta charges businesses for messages sent through the WhatsApp Business Platform. Its pricing page groups them as marketing, utility, authentication and service messages, and publishes rates per category and country. Meta's page, checked on 7 December 2026, says the rates for these categories update on 1 January 2027, so check the current rate card before you set a budget.",
+          },
+          {
+            type: "note",
+            text: "Free-form replies can only be sent inside the 24-hour customer service window that opens when a customer messages you. Outside it, you need a pre-approved template message.",
+          },
+        ],
+      },
+      {
+        heading: "Questions to answer before you choose",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Which calendar or CRM must the agent write to?",
+              "What should happen when a customer asks for a person?",
+              "Who can see the chat history, and where is it stored?",
+              "How many conversations do you expect each month, and what would those cost at the current WhatsApp rates?",
+              "Who fixes the flow when a question changes or a step breaks?",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "When buying makes sense",
+        blocks: [
+          {
+            type: "p",
+            text: "Buying is usually the right first step when your enquiries are simple, you need a live chat within days, and a standard flow covers most of what customers ask. Keep your questions, lead fields and booking rules written down. That makes any later move to a custom build much easier.",
+          },
+        ],
+      },
+      {
+        heading: "When building makes sense",
+        blocks: [
+          {
+            type: "p",
+            text: "Building is worth it when the agent must book into your own calendar, pass qualified leads into your CRM, or follow rules a standard tool cannot express. The WhatsApp AI agent I built for a service business does this: it answers the first message, qualifies the job, offers real appointment slots, confirms the booking with a reminder and writes the lead to the CRM. The team is notified, and a person takes over when the customer asks.",
+          },
+          {
+            type: "image",
+            src: "/projects/whatsapp-ai-agent/desktop.webp",
+            caption:
+              "The assistant conversation beside its automation workflow in the WhatsApp AI agent project.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I start with a ready-made tool and move to a custom build later?",
+        a: "Yes. Keep your questions, lead fields and booking rules written down. A later build starts from those notes, so it is quicker to set up and easier to check.",
+      },
+      {
+        q: "Do I need a WhatsApp Business account?",
+        a: "Yes. The agent runs on a WhatsApp Business account, so you need one before anything is connected. Meta's developer documentation covers the set-up steps.",
+      },
+      {
+        q: "Should customers be told they are talking to an AI?",
+        a: "I recommend saying so in the first message. A short, clear line avoids confusion later, and most customers just want a quick, accurate answer.",
+      },
+      {
+        q: "Who handles messages outside working hours?",
+        a: "The agent replies at any time, qualifies the enquiry and offers a slot. Your team follows up in working hours, so no lead waits until Monday.",
+      },
+    ],
+    sources: [
+      {
+        label:
+          "Meta: WhatsApp Business Platform pricing (checked 7 December 2026)",
+        href: "https://developers.facebook.com/docs/whatsapp/pricing",
+      },
+    ],
+    services: ["whatsapp-ai-agents", "n8n-ai-automation"],
+    projects: ["whatsapp-ai-agent", "home-services-ai-dispatcher"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
