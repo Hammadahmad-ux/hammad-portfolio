@@ -29,7 +29,7 @@ Full plan: `docs/seo-plan.md`. Newest first.
 
 ## Done
 
-- [x] 7 Dec 2026 (daily SEO run): Google indexing: homepage accepted; /services/app-development hit "Quota Exceeded" (stop for the day). Bing: all 32 sitemap URLs were already submitted. Guide 5 live: "WhatsApp AI Agent: Build or Buy?" (Meta pricing page checked 7 Dec). Weekly numbers in docs/seo-log.md, platform log in docs/platforms-log.md (no platform data reported yet; Freelancer drafts are already in proposals/2026-12-07.md from earlier today, so no new scan)
+- [x] 7 Dec 2026 (daily SEO run): Google indexing: homepage accepted; /services/app-development hit "Quota Exceeded" (stop for the day). Bing: all 32 sitemap URLs were already submitted. Guide 5 live: "WhatsApp AI Agent: Build or Buy?" (Meta pricing page checked 7 Dec). Weekly numbers in docs/seo-log.md, platform log in docs/platforms-log.md (no platform data reported yet; Freelancer drafts are already in proposals/2026-12-07.md from earlier today, so no new scan). Bing: new guide URL sent to Submit URLs (spinner seen, not confirmed in the list yet; check next run). Google request for it still queued (GSC quota hit today).
 - [x] 7 Dec 2026 (night): Upwork dropped (Hammad: too much competition) from plan, daily task and TASKS; LinkedIn headline, About and Services (+Application, iOS, Android Development) updated in Chrome (old text in ../platform-kits/linkedin-old-profile.md); 6 Freelancer proposal drafts in ../proposals/2026-12-07.md waiting for Hammad's "bhej do"
 
 - [x] 7 Dec 2026: Fiverr gig images (9, 1280x769) in ../platform-kits/fiverr-images/; platform rules rewritten (docs/platforms-plan.md §6: Claude does all, Hammad accounts + one-line OKs); daily task numbers drafts and may use the Upwork connector read-only
