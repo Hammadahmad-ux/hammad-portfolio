@@ -914,6 +914,162 @@ export const guides: Guide[] = [
     services: ["whatsapp-ai-agents", "n8n-ai-automation"],
     projects: ["whatsapp-ai-agent", "home-services-ai-dispatcher"],
   },
+  {
+    slug: "childrens-home-website-checklist",
+    title: "What Should a Children's Home Website Include? A Checklist",
+    metaTitle: "Children's Home Website Checklist (England)",
+    description:
+      "What to put on a children's home website in England: the statement of purpose rule, what families and placing authorities look for, a referral route and privacy checks.",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    summary:
+      "Include your statement of purpose, a plain account of your care, a referral route for placing authorities, your registration position, the team, vacancies, a complaints contact and safeguarding information. In England, a home with a website must publish the statement of purpose on it, unless the registered person considers that doing so would harm the welfare of the children.",
+    heroImage: "/projects/oasis-house/thumbnail.webp",
+    sections: [
+      {
+        heading: "Start with the statement of purpose",
+        blocks: [
+          {
+            type: "p",
+            text: "Regulation 16 of the Children's Homes (England) Regulations 2015 says that if a home has a website, the registered person must ensure a copy of the statement of purpose is published on it, unless they consider that publication would prejudice the welfare of children in the home. Schedule 1 lists what the statement covers, so it is also a good outline for your pages.",
+          },
+          {
+            type: "table",
+            head: ["The statement covers", "Where it helps on the website"],
+            rows: [
+              [
+                "The range of needs, ages, number and sex of children",
+                "A short panel near the top of the home page",
+              ],
+              [
+                "The home's ethos, outcomes and approach",
+                "An 'Our care' page in plain words",
+              ],
+              [
+                "The accommodation and a description of the location",
+                "A 'The home' page with rooms and garden",
+              ],
+              ["Education arrangements", "An education section"],
+              [
+                "Complaints contact and access to child protection policies",
+                "The footer and a safeguarding page",
+              ],
+              [
+                "Provider, responsible individual, manager and staff experience",
+                "The team page",
+              ],
+              [
+                "Admission criteria, including emergency admissions",
+                "The referral page for professionals",
+              ],
+            ],
+            caption:
+              "A summary of part of Schedule 1, not the full list. Check the regulations for the exact wording.",
+          },
+          {
+            type: "note",
+            text: "This applies to England. Wales, Scotland and Northern Ireland have their own rules. This guide is about websites and is not legal advice.",
+          },
+        ],
+      },
+      {
+        heading: "Give two audiences two clear routes",
+        blocks: [
+          {
+            type: "p",
+            text: "Families want to know what daily life is like and who will look after their child. Social workers and commissioners want to know whether the home can meet a child's needs and how to refer. Put both routes in the top navigation, so neither has to read the other's page to find theirs.",
+          },
+          {
+            type: "image",
+            src: "/projects/oasis-house/gallery/desktop-06.webp",
+            caption:
+              "Oasis House keeps care information for families and a referral route for professionals apart.",
+          },
+        ],
+      },
+      {
+        heading: "The checklist",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "The statement of purpose, as a page or a clearly linked document",
+              "Who the home is for: needs, age range and number of places",
+              "Your approach to care, in words a parent can follow",
+              "Education and daily activities",
+              "A referral route for professionals: who to contact, how, and what to send",
+              "Your registration position, stated honestly, including if registration is still in progress",
+              "The team, with names, roles and experience",
+              "Current vacancies and how to apply",
+              "How to complain, and how to get the child protection and behaviour policies",
+              "A privacy notice that explains what your contact forms collect",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Protect the children's privacy",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Show rooms, the garden and the building inside, not the children who live there",
+              "Label illustrative photos as illustrative",
+              "Describe the location in general terms and think carefully before publishing the full address",
+              "Ask enquirers not to send a child's personal details through an open web form",
+            ],
+          },
+          {
+            type: "image",
+            src: "/projects/oasis-house/gallery/desktop-03.webp",
+            caption:
+              "The Oasis House site shows the home itself, so no child needs to appear.",
+          },
+        ],
+      },
+      {
+        heading: "An example",
+        blocks: [
+          {
+            type: "p",
+            text: "I built the website for Oasis House, a small children's residential home for up to two young people aged five to seventeen. It separates information for families from a referral route for professionals, keeps team, vacancies and contact in the main navigation, and shows the home's progress through Ofsted registration in the opening section.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does a children's home need a website?",
+        a: "Regulation 16 deals with homes that have one: it says what must be published if a website exists. A website is still a practical way for families and placing authorities to check who you are before they call.",
+      },
+      {
+        q: "Can we leave the statement of purpose off the website?",
+        a: "Only where the registered person considers that publishing it would prejudice the welfare of children in the home. Make that decision deliberately and keep a note of the reason.",
+      },
+      {
+        q: "Should the address be on the website?",
+        a: "The statement of purpose includes a description of the location. I recommend describing the area rather than publishing the full street address, and agreeing this with your registered manager.",
+      },
+      {
+        q: "How often should the website be updated?",
+        a: "Update it whenever the statement of purpose is revised, and check vacancies, team names and the registration position at the same time.",
+      },
+    ],
+    sources: [
+      {
+        label:
+          "The Children's Homes (England) Regulations 2015, regulation 16 (checked 14 December 2026)",
+        href: "https://www.legislation.gov.uk/uksi/2015/541/regulation/16",
+      },
+      {
+        label:
+          "The same regulations, Schedule 1: statement of purpose (original version, checked 14 December 2026)",
+        href: "https://www.legislation.gov.uk/uksi/2015/541/schedule/1/made",
+      },
+    ],
+    services: ["small-business-websites"],
+    projects: ["oasis-house"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
