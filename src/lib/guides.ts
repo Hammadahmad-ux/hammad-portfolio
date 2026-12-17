@@ -1070,6 +1070,190 @@ export const guides: Guide[] = [
     services: ["small-business-websites"],
     projects: ["oasis-house"],
   },
+  {
+    slug: "nextjs-vs-wordpress-vs-wix-studio",
+    title: "Next.js vs WordPress vs Wix Studio for UK Small Businesses",
+    metaTitle: "Next.js vs WordPress vs Wix Studio (UK)",
+    description:
+      "How Next.js, WordPress and Wix Studio differ for a UK small business: who edits the site, hosting, upkeep and moving away, with a real project for each.",
+    published: "2026-12-18",
+    updated: "2026-12-18",
+    summary:
+      "Choose Wix Studio if you want hosting included and a simple way to change text and photos. Choose WordPress if you want open-source software, a choice of host and are ready to keep it updated. Choose Next.js if you need custom pages or app-like features and have a developer to look after it.",
+    heroImage: "/projects/access-denied/thumbnail.webp",
+    sections: [
+      {
+        heading: "The short comparison",
+        blocks: [
+          {
+            type: "table",
+            head: ["Question", "Wix Studio", "WordPress", "Next.js"],
+            rows: [
+              [
+                "What it is",
+                "A hosted website builder",
+                "Open-source publishing software",
+                "A React framework for developers",
+              ],
+              [
+                "Hosting",
+                "On Wix's servers",
+                "You choose a host",
+                "You choose a host that suits your features",
+              ],
+              [
+                "Everyday edits",
+                "Clients can be given a content-only mode",
+                "Through the WordPress admin screens",
+                "Plan an editing route with your developer",
+              ],
+              [
+                "Upkeep",
+                "Wix maintains the hosting",
+                "WordPress, plugins and themes need updates",
+                "Your developer maintains the code",
+              ],
+            ],
+            caption:
+              "A simple summary. The right choice depends on who will look after the site.",
+          },
+        ],
+      },
+      {
+        heading: "Wix Studio: hosting included, simple editing",
+        blocks: [
+          {
+            type: "p",
+            text: "Wix says a Wix site is hosted and operated on its own servers, and lists security monitoring, HTTPS and automatic updates among the benefits. In the Studio Editor, a client can be given content mode, which allows changes such as text and photos without changing the design.",
+          },
+          {
+            type: "p",
+            text: "The trade-off is moving away. The newer Studio Two editor can export a site as React code, but Wix labels this a beta, and an exported site still loads fonts and media from Wix. Check which editor your site uses before you rely on it.",
+          },
+          {
+            type: "image",
+            src: "/projects/bovi-access/gallery/desktop-01.webp",
+            caption:
+              "I built the BOVI Access website on Wix Studio so the team can edit their own content.",
+          },
+        ],
+      },
+      {
+        heading: "WordPress: your choice of host, with upkeep",
+        blocks: [
+          {
+            type: "p",
+            text: "WordPress is open-source software under the GPL, so you are free to run it, change it and move it to another host. The host should support PHP, a MariaDB or MySQL database and HTTPS. Open source does not mean the whole website is free: hosting, a domain and any design or development work are separate.",
+          },
+          {
+            type: "p",
+            text: "Plan for updates. WordPress can apply most minor and security updates automatically, but its documentation also advises backing up first and checking that plugins and themes are compatible.",
+          },
+          {
+            type: "image",
+            src: "/projects/access-denied/gallery/desktop-05.webp",
+            caption:
+              "I built the Access Denied Car Keys site, which runs on WordPress through a custom plugin, with a page for each vehicle brand.",
+          },
+        ],
+      },
+      {
+        heading: "Next.js: custom builds with a developer",
+        blocks: [
+          {
+            type: "p",
+            text: "Next.js is a framework for building web applications with React. It suits sites that need their own design and behaviour, such as a product flow, a customer area or links to other systems. It is not a drag-and-drop builder, so agree early how text and images will be changed and who will do it.",
+          },
+          {
+            type: "p",
+            text: "It can run on a Node.js server or in a Docker container with all features, or be exported as static files with limited features. That gives you a choice of host, but someone technical has to set it up.",
+          },
+          {
+            type: "image",
+            src: "/projects/lockabea/gallery/desktop-01.webp",
+            caption:
+              "I built the Lockabea storefront with Next.js to explain a new product and take visitors to a pre-order.",
+          },
+        ],
+      },
+      {
+        heading: "Questions to answer before you choose",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Who will change text, photos and prices, and how often?",
+              "Who will handle updates, backups and faults after launch?",
+              "Do you need anything beyond pages and an enquiry form, such as accounts, payments or a custom process?",
+              "If you change supplier, what can you take with you: the domain, the content and the code?",
+              "What are the yearly costs for hosting, plans, plugins and support? Check current prices on each official site, as they can change and vary by region.",
+            ],
+          },
+          {
+            type: "note",
+            text: "None of the three gets you found on Google by itself. Clear pages, useful content and working contact routes matter on every platform.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which is best for a small local business?",
+        a: "Start with who will look after it. If that is you and the site is a few pages, a hosted builder such as Wix Studio is a sensible choice. WordPress or Next.js make more sense when you have someone to maintain the site.",
+      },
+      {
+        q: "Can I move a Wix site to another host?",
+        a: "Wix's help centre says a Wix site has to be hosted on Wix's servers. Studio Two has a beta code export, but the exported site still depends on Wix for fonts, media and business features.",
+      },
+      {
+        q: "Is WordPress free?",
+        a: "The software is open source and free to use. You still pay for hosting and a domain, and possibly for themes, plugins or a developer.",
+      },
+      {
+        q: "Is Next.js better for SEO?",
+        a: "Not automatically. It gives a developer control over how pages are built, but rankings depend on much more than the framework.",
+      },
+    ],
+    sources: [
+      {
+        label: "Next.js documentation (checked 18 December 2026)",
+        href: "https://nextjs.org/docs",
+      },
+      {
+        label: "Next.js: Deploying (checked 18 December 2026)",
+        href: "https://nextjs.org/docs/app/getting-started/deploying",
+      },
+      {
+        label: "WordPress: About (checked 18 December 2026)",
+        href: "https://wordpress.org/about/",
+      },
+      {
+        label: "WordPress: Requirements (checked 18 December 2026)",
+        href: "https://wordpress.org/about/requirements/",
+      },
+      {
+        label: "WordPress: Updating WordPress (checked 18 December 2026)",
+        href: "https://wordpress.org/documentation/article/updating-wordpress/",
+      },
+      {
+        label:
+          "Wix Help Center: exporting or embedding your site (checked 18 December 2026)",
+        href: "https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere",
+      },
+      {
+        label:
+          "Wix Help Center: how clients edit their site (checked 18 December 2026)",
+        href: "https://support.wix.com/en/article/studio-editor-understanding-how-clients-edit-their-site",
+      },
+      {
+        label:
+          "Wix developer docs: exporting a Studio Two site (checked 18 December 2026)",
+        href: "https://dev.wix.com/docs/studio-two/code-your-site/export-your-site/about-exporting-your-site-to-code",
+      },
+    ],
+    services: ["small-business-websites"],
+    projects: ["access-denied", "bovi-access", "lockabea"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

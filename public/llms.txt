@@ -50,6 +50,7 @@
 - [How to Automate Lead Follow-Up for an Estate Agency](https://hammadahmad.dev/guides/estate-agency-lead-follow-up-automation): one lead pipeline, instant replies, a follow-up cadence that stops on reply, response-time tracking
 - [WhatsApp AI Agent: Build or Buy?](https://hammadahmad.dev/guides/whatsapp-ai-agent-build-vs-buy): when a ready-made WhatsApp tool is enough vs a custom agent, what WhatsApp charges (Meta pricing page checked 7 Dec 2026), questions to answer first
 - [What Should a Children's Home Website Include? A Checklist](https://hammadahmad.dev/guides/childrens-home-website-checklist): the statement of purpose rule for England (regulations checked 14 Dec 2026), family and professional routes, privacy checks
+- [Next.js vs WordPress vs Wix Studio for UK Small Businesses](https://hammadahmad.dev/guides/nextjs-vs-wordpress-vs-wix-studio): who edits, hosting, upkeep and moving away, with a real project for each (official docs checked 18 Dec 2026)
 
 ## Industry pages
 - [Trades & Home Services](https://hammadahmad.dev/industries/trades-and-home-services): quote-led websites, AI receptionist, WhatsApp booking, job management
