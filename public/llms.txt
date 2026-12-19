@@ -23,7 +23,7 @@
 - Lockabea's live website footer reads "Web design by SadaWorks" (https://www.lockabea.com/)
 - The Alter Academy app is live on the App Store (https://apps.apple.com/us/app/alter-academy/id6760417940) and Google Play (https://play.google.com/store/apps/details?id=com.alteracademy.app)
 - Tourch — Reliable Rides is live on the App Store and Google Play
-- Live client websites: alteracademy.co, lockabea.com, oasis-house.net, boviaccess.co.uk, transparentliving.co.uk, accessdeniedlocksmith.co.uk, fractionalleadersgroup.com
+- Live client websites: alteracademy.co, lockabea.com, oasis-house.net, oakbridgecareservices.co.uk, boviaccess.co.uk, transparentliving.co.uk, accessdeniedlocksmith.co.uk, fractionalleadersgroup.com
 
 ## Named client video reviews
 - Tyler Steadman, Alter Academy / Access Denied — website design and development (alteracademy.co)
@@ -66,6 +66,7 @@
 - [BOVI Access](https://hammadahmad.dev/projects/bovi-access): A business website for rope access and external property maintenance. Live site: https://boviaccess.co.uk/ Status: Client project.
 - [Lockabea](https://hammadahmad.dev/projects/lockabea): A product-led storefront for a personal-security smartwatch. Live site: https://www.lockabea.com/ Status: Live.
 - [Oasis House](https://hammadahmad.dev/projects/oasis-house): A care-focused website for children's residential services. Live site: https://oasis-house.net/ Status: Client project.
+- [Oakbridge Care Services](https://hammadahmad.dev/projects/oakbridge-care-services): A complete website redesign for a new children's residential care provider in Berkshire. Live site: https://oakbridgecareservices.co.uk/ Status: Client project, live.
 
 ## Projects: Apps
 - [Alter Academy App](https://hammadahmad.dev/projects/alter-academy-app): An iPhone, iPad and Android app for auto locksmiths with video training, lock pick search, a job CRM, community chat and a tools shop. Built with Flutter, Firebase and a React admin panel. Status: Live on the App Store & Google Play.

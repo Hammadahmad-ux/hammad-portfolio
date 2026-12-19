@@ -11,6 +11,10 @@ const proofs: Proof[] = [
       { label: "alteracademy.co", href: "https://alteracademy.co/" },
       { label: "lockabea.com", href: "https://www.lockabea.com/" },
       { label: "oasis-house.net", href: "https://oasis-house.net/" },
+      {
+        label: "oakbridgecareservices.co.uk",
+        href: "https://oakbridgecareservices.co.uk/",
+      },
       { label: "boviaccess.co.uk", href: "https://boviaccess.co.uk/" },
       {
         label: "transparentliving.co.uk",

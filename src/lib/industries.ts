@@ -113,7 +113,7 @@ export const industryPages: IndustryPage[] = [
         image: "/projects/oasis-house/gallery/desktop-03.webp",
       },
     ],
-    projects: ["oasis-house"],
+    projects: ["oasis-house", "oakbridge-care-services"],
     services: ["small-business-websites"],
     faqs: [
       {
