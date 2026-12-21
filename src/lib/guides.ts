@@ -1254,6 +1254,145 @@ export const guides: Guide[] = [
     services: ["small-business-websites"],
     projects: ["access-denied", "bovi-access", "lockabea"],
   },
+  {
+    slug: "training-academy-website-and-app",
+    heroImage: "/projects/alter-academy-app/thumbnail.webp",
+    title: "Building a Website and App for a Training Academy: What Goes Where",
+    metaTitle: "Training Academy Website and App: What Goes Where",
+    description:
+      "How to split work between a training academy's website and its app: course booking, video lessons, member tools, community, and the app store rules to plan for.",
+    published: "2026-12-21",
+    updated: "2026-12-21",
+    summary:
+      "Use the website to win new students: courses, dates, prices, proof and a clear way to book. Use an app for people who have already joined: video lessons, tools they need on the job and a community. Plan account deletion and in-app purchase rules before you build, because both app stores check them.",
+    sections: [
+      {
+        heading: "Two products, two jobs",
+        blocks: [
+          {
+            type: "p",
+            text: "A visitor to the website is deciding whether to train with you. A member opening the app has already decided and wants to get something done. Trying to serve both in one place usually makes both harder to use.",
+          },
+          {
+            type: "table",
+            head: ["What people need", "Website", "App"],
+            rows: [
+              ["Find your academy on Google", "Yes", "No"],
+              ["Compare courses, dates and prices", "Yes", "Optional"],
+              ["Read reviews and watch student videos", "Yes", "Optional"],
+              ["Work through video lessons", "Possible", "Yes"],
+              ["Use tools during a job, on a weak signal", "Hard", "Yes"],
+              ["Message other members", "Possible", "Yes"],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What the website should do first",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Lead with your main course and the next intake date",
+              "Give every course its own clear length, price and booking button",
+              "Show proof: student reviews, video reviews and photos of the real workshop",
+              "Answer the practical questions, such as class size and what support comes afterwards",
+              "Make it easy to reach on a phone",
+            ],
+          },
+          {
+            type: "image",
+            src: "/projects/alter-academy/gallery/desktop-02.webp",
+            caption:
+              "Alter Academy lays out each course with its price and a booking button.",
+          },
+        ],
+      },
+      {
+        heading: "What belongs in the app",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Video courses that remember where each member stopped",
+              "Reference tools members need while working",
+              "Job or practice management, if your students go on to run their own work",
+              "A community with chat or a feed, with moderation tools for your team",
+              "An admin panel, so your team can change courses and content without a developer",
+            ],
+          },
+          {
+            type: "p",
+            text: "Start from a normal working day for your members. Put the things they do most on the first screen and leave the rest a tap away. If they work in vans, workshops or basements, decide early what must work without a good signal.",
+          },
+        ],
+      },
+      {
+        heading: "App store rules to plan before you build",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Account deletion: if people can create an account in your app, both Apple and Google require a way to delete it from inside the app. Google Play also requires a web link where people can ask for deletion.",
+              "Digital content: Apple generally requires its in-app purchase system to unlock premium content or features inside an app, with exceptions that differ by country.",
+              "Physical goods and services used outside the app, such as tools you post to a student, are paid for by other methods, not in-app purchase.",
+              "Existing members: plan how they sign in to the new app without losing their account.",
+            ],
+          },
+          {
+            type: "note",
+            text: "These rules change. Read the current store pages before you decide how to charge, especially for online classes and course access.",
+          },
+        ],
+      },
+      {
+        heading: "An example",
+        blocks: [
+          {
+            type: "p",
+            text: "I built the website and the app for Alter Academy, which trains auto locksmiths in the UK. The website explains the courses and takes people towards booking. The app, live on the App Store and Google Play, holds step-by-step video courses, lock pick search by car make, model and year, a job CRM, community chat and the shop, with an admin panel behind it. The app was built with Flutter and Firebase, went from the first screen to a live App Store release in about a month, and saves work offline so it syncs once the phone is back online.",
+          },
+          {
+            type: "image",
+            src: "/projects/alter-academy-app/gallery/02-course-modules.webp",
+            caption: "Video courses in the Alter Academy app, step by step.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does a training academy need an app as well as a website?",
+        a: "Not at the start. A clear website with booking comes first. An app is worth it when members keep coming back for lessons, tools or each other after they have joined.",
+      },
+      {
+        q: "Should we build for iPhone and Android separately?",
+        a: "You do not have to. A cross-platform framework such as Flutter uses one codebase for both, which is how the Alter Academy app is built.",
+      },
+      {
+        q: "Who updates the courses?",
+        a: "Your own team should, through an admin panel. Ask for one in the first scope, along with tools to manage members and moderate posts.",
+      },
+      {
+        q: "Can members delete their account?",
+        a: "They must be able to. Apple and Google both require it for apps that let people create accounts, so include it from the first version.",
+      },
+    ],
+    sources: [
+      {
+        label:
+          "Apple App Review Guidelines, 3.1 (payments) and 5.1.1(v) (account deletion), checked 21 December 2026",
+        href: "https://developer.apple.com/app-store/review/guidelines/",
+      },
+      {
+        label:
+          "Google Play account deletion requirements (checked 21 December 2026)",
+        href: "https://support.google.com/googleplay/android-developer/answer/13327111",
+      },
+    ],
+    services: ["app-development", "small-business-websites"],
+    projects: ["alter-academy-app", "alter-academy"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
