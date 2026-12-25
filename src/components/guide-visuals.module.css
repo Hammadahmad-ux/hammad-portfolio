@@ -1,0 +1,520 @@
+/* Visual blocks inside guides. Motion runs once, when the block is revealed. */
+.panel,
+.tool,
+.chat,
+.cards,
+.stats {
+  margin: 0 0 26px !important;
+}
+.panel,
+.tool {
+  container-type: inline-size;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 0;
+  border-radius: 12px;
+  background: #f3f3ef;
+}
+.tool {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #1b1b19;
+}
+.heading {
+  display: block;
+  margin: 0 0 22px;
+  color: #131311;
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.small {
+  margin: 20px 0 0 !important;
+  color: #62625e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Numbers */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #1b1b19;
+  color: #f4f2ec;
+}
+.stats dt {
+  color: #c2c2ba;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.stats dd {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* Bars */
+.panel .bars,
+.tool .bars {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  margin: 0 !important;
+}
+.barLabel {
+  color: #33332f;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.barValue {
+  color: #131311;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.track {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 4px;
+  background: #e3e3de;
+  overflow: hidden;
+}
+.fill,
+.fillAccent,
+.fillLive {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  min-width: 4px;
+  border-radius: 4px;
+  background: #1b1b19;
+}
+.fillAccent,
+.fillLive {
+  background: #ed4b7b;
+}
+
+.fillLive {
+  min-width: 0;
+  transition: width 260ms ease;
+}
+.fill,
+.fillAccent {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(250ms + var(--i, 0) * 120ms);
+}
+.panel[data-revealed] :is(.fill, .fillAccent) {
+  transform: none;
+}
+
+/* Steps: down the page when narrow, across when there is room. */
+.panel .flow {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panel .flow > li {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 22px;
+  border-radius: 0;
+  background: none;
+}
+.panel .flow > li:last-child {
+  padding-bottom: 0;
+}
+.panel .flow > li::before {
+  display: none;
+}
+.flow > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 46px;
+  bottom: 0;
+  left: 22px;
+  width: 2px;
+  background: #1b1b19;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 420ms ease;
+  transition-delay: calc(400ms + var(--i) * 260ms);
+}
+.panel[data-revealed] .flow > li::after {
+  transform: none;
+}
+.flowIcon {
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #1b1b19;
+  color: #fff;
+}
+.flowIcon svg {
+  width: 22px;
+  height: 22px;
+}
+.flow > li:last-child .flowIcon {
+  background: #ed4b7b;
+  color: #131311;
+}
+.flowText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 9px;
+  color: #55554f;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.flowText strong {
+  color: #131311;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.tag {
+  align-self: flex-start;
+  margin-bottom: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #131311;
+  font-size: 12px;
+  font-weight: 700;
+}
+@container (min-width: 600px) {
+  .panel .flow {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 14px;
+  }
+  .panel .flow > li {
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+  }
+  .flow > li:not(:last-child)::after {
+    top: 22px;
+    right: -14px;
+    bottom: auto;
+    left: 46px;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .flowText {
+    font-size: 13px;
+  }
+  .flowText strong {
+    font-size: 15px;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Conversation */
+.chat {
+  border-radius: 12px;
+  background: #f3f3ef;
+  overflow: hidden;
+}
+.chatBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #1b1b19;
+  color: #f4f2ec;
+  line-height: 1.3;
+}
+.chatBar > span:nth-child(2) {
+  display: grid;
+  font-size: 13px;
+}
+.chatBar strong {
+  font-size: 16px;
+}
+.chatIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #3a3a36;
+}
+.chatIcon svg {
+  width: 19px;
+  height: 19px;
+}
+.example {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f4f2ec;
+  color: #131311;
+  font-size: 12px;
+  font-weight: 700;
+}
+.chat[data-channel="whatsapp"] .chatBar {
+  background: #0f5c4d;
+}
+.chat[data-channel="whatsapp"] .chatIcon {
+  background: #1f7a68;
+}
+.chat .messages {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 20px 18px;
+  list-style: none;
+}
+.chat .messages > li {
+  justify-self: start;
+  max-width: min(84%, 44ch);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  color: #1b1b19;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.chat .messages > li::before {
+  display: none;
+}
+.chat .messages > li[data-from="business"] {
+  justify-self: end;
+  border-radius: 16px 16px 4px 16px;
+  background: #1b1b19;
+  color: #fff;
+}
+.chat[data-channel="whatsapp"] .messages > li[data-from="business"] {
+  background: #cdf2c9;
+  color: #1b1b19;
+}
+.chat .chatResult {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 18px;
+  background: #ed4b7b;
+  color: #131311;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.chatResult svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+/* Messages arrive one after another. */
+.messages > li,
+.chatResult {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 320ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(350ms + var(--i) * 480ms);
+}
+.chat[data-revealed] :is(.messages > li, .chatResult) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Icon cards. The doubled class outranks the guide's own list styles. */
+.cards.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.cards.cards[data-pairs] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.cards.cards > li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  margin: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f3f3ef;
+  color: #55554f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cards strong {
+  color: #131311;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.cards svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+  color: #131311;
+}
+
+/* Ticks and crosses in tables */
+.marked {
+  display: flex;
+  align-items: flex-start;
+}
+.mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+.mark svg {
+  width: 16px;
+  height: 16px;
+}
+.mark[data-mark="yes"] {
+  background: #1b1b19;
+  color: #fff;
+}
+.mark[data-mark="part"] {
+  background: #e3e3de;
+  color: #33332f;
+}
+.mark[data-mark="no"] {
+  color: #77776f;
+  box-shadow: inset 0 0 0 1.5px #b7b7b0;
+}
+
+/* Calculators and checklist */
+.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.slider label {
+  font-size: 15px;
+}
+.slider output {
+  color: #131311;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: #ed4b7b;
+  cursor: pointer;
+}
+.tool .result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 12px 0 22px;
+  font-size: 15px;
+}
+.result strong {
+  color: #131311;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.meter {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.checkTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-size: 14px;
+}
+.checkTop .heading {
+  margin-bottom: 12px;
+}
+.checks {
+  display: grid;
+  margin-top: 14px;
+}
+.checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e3e3de;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.checks label:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.checks input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #1b1b19;
+  cursor: pointer;
+}
+.checks input:checked + span {
+  color: #77776f;
+  text-decoration: line-through;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .fillAccent,
+  .fillLive,
+  .flow > li::after,
+  .messages > li,
+  .chatResult {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

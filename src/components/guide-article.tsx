@@ -4,6 +4,8 @@ import { SiteHeader } from "./site-header";
 import { ContactCta } from "./contact-cta";
 import { SectionArrow } from "./section-arrow";
 import { BuildShot } from "./service-detail";
+import { Bars, Cards, Chat, Flow, Marked, Stats } from "./guide-visuals";
+import { Calculator, Checklist } from "./guide-tools";
 import { getProject } from "@/lib/portfolio";
 import { getServicePage } from "@/lib/services";
 import {
@@ -46,9 +48,15 @@ function Block({ block }: { block: GuideBlock }) {
             </thead>
             <tbody>
               {block.rows.map((row) => (
-                <tr key={row.join("|")}>
+                <tr key={JSON.stringify(row)}>
                   {row.map((cell, index) => (
-                    <td key={`${index}-${cell}`}>{cell}</td>
+                    <td key={block.head[index]} data-label={block.head[index]}>
+                      {typeof cell === "string" ? (
+                        cell
+                      ) : (
+                        <Marked mark={cell.mark} text={cell.text} />
+                      )}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -65,6 +73,20 @@ function Block({ block }: { block: GuideBlock }) {
           <figcaption>{block.caption}</figcaption>
         </figure>
       );
+    case "stats":
+      return <Stats block={block} />;
+    case "bars":
+      return <Bars block={block} />;
+    case "flow":
+      return <Flow block={block} />;
+    case "chat":
+      return <Chat block={block} />;
+    case "cards":
+      return <Cards block={block} />;
+    case "checklist":
+      return <Checklist title={block.title} items={block.items} />;
+    case "calculator":
+      return <Calculator tool={block.tool} />;
   }
 }
 

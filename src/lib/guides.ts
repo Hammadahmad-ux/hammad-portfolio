@@ -6,10 +6,77 @@
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "table"; head: string[]; rows: string[][]; caption?: string }
+  | { type: "table"; head: string[]; rows: GuideCell[][]; caption?: string }
   | { type: "note"; text: string }
   // A published screenshot (see findScreen in portfolio.ts) with a caption.
-  | { type: "image"; src: string; caption: string };
+  | { type: "image"; src: string; caption: string }
+  | { type: "stats"; items: { value: string; label: string }[] }
+  // `title` states the takeaway; `from` draws a range instead of a full bar.
+  | {
+      type: "bars";
+      title: string;
+      rows: {
+        label: string;
+        from?: number;
+        to: number;
+        display: string;
+        highlight?: boolean;
+      }[];
+      note?: string;
+    }
+  | {
+      type: "flow";
+      title: string;
+      steps: {
+        icon: GuideIcon;
+        title: string;
+        detail?: string;
+        tag?: string;
+      }[];
+    }
+  // A made-up conversation; it always renders with an "Example" label.
+  | {
+      type: "chat";
+      channel: "call" | "text" | "whatsapp";
+      business: string;
+      messages: { from: "customer" | "business"; text: string }[];
+      result?: string;
+    }
+  | { type: "cards"; items: { icon: GuideIcon; title: string; text: string }[] }
+  | { type: "checklist"; title: string; items: string[] }
+  | { type: "calculator"; tool: "call-cost" | "n8n-plan" };
+
+/** Table text, optionally with a tick, half or cross in front of it. */
+export type GuideCell = string | { mark: "yes" | "part" | "no"; text: string };
+
+export type GuideIcon =
+  | "phone"
+  | "chat"
+  | "question"
+  | "pin"
+  | "calendar"
+  | "bell"
+  | "alert"
+  | "person"
+  | "clock"
+  | "list"
+  | "missed"
+  | "mail"
+  | "chart"
+  | "server"
+  | "cloud"
+  | "spark"
+  | "link"
+  | "branch"
+  | "shield"
+  | "pencil"
+  | "code"
+  | "home"
+  | "video"
+  | "trash"
+  | "card"
+  | "box"
+  | "stop";
 
 export type Guide = {
   slug: string;
@@ -41,7 +108,7 @@ export const guides: Guide[] = [
     description:
       "What an AI receptionist does for a UK trade business, how calls get answered and booked, its monthly running cost at December 2026 prices, and when it is worth it.",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-25",
     summary:
       "An AI receptionist is a voice agent that answers your business calls when you cannot, asks the questions you would ask, books the job into your calendar and sends you the details. Running it costs a phone number plus a per-minute charge: at December 2026 prices, 100 three-minute calls a month comes to roughly $31 to $46. Building it is a one-off job.",
     sections: [
@@ -49,20 +116,84 @@ export const guides: Guide[] = [
         heading: "What an AI receptionist actually does",
         blocks: [
           {
-            type: "p",
-            text: "It is not a phone menu. The caller talks normally and the agent replies in a natural voice, following a script you agree in advance. A typical call for a trade business goes like this:",
+            type: "stats",
+            items: [
+              {
+                value: "$31 to $46",
+                label: "a month for 100 three-minute calls",
+              },
+              { value: "$3.50", label: "a month for a UK local number" },
+              { value: "$0.01", label: "a minute to receive a call" },
+            ],
           },
           {
-            type: "list",
-            ordered: true,
-            items: [
-              "Answers with your business name and says it is an assistant.",
-              "Asks what the job is: a leak, a lockout, a quote for a new balcony.",
-              "Takes the address or postcode and checks it is in your area.",
-              "Asks how urgent it is, and passes real emergencies straight to you.",
-              "Takes a name and number, then offers a slot from your calendar or books a callback.",
-              "Sends you a summary by text, WhatsApp or email, and logs the lead in your CRM or spreadsheet.",
+            type: "p",
+            text: "It is not a phone menu. The caller talks normally and the agent replies in a natural voice, following a script you agree in advance.",
+          },
+          {
+            type: "chat",
+            channel: "call",
+            business: "Smith Plumbing",
+            messages: [
+              {
+                from: "business",
+                text: "Hi, this is the booking assistant for Smith Plumbing. What do you need help with?",
+              },
+              {
+                from: "customer",
+                text: "My kitchen tap is leaking under the sink.",
+              },
+              {
+                from: "business",
+                text: "Sorry to hear that. Is water still running, or have you turned it off?",
+              },
+              { from: "customer", text: "I turned it off." },
+              {
+                from: "business",
+                text: "Good. What is your postcode, so I can check we cover you?",
+              },
+              { from: "customer", text: "It's CM20." },
+              {
+                from: "business",
+                text: "We do. I have Tuesday at 9:00 or 2:00. Which suits you?",
+              },
             ],
+            result: "Booked: Tuesday 9:00, details sent to Dan",
+          },
+          {
+            type: "flow",
+            title: "What happens on every call",
+            steps: [
+              {
+                icon: "phone",
+                title: "Answers",
+                detail: "Says it is an assistant",
+              },
+              {
+                icon: "question",
+                title: "Asks the job",
+                detail: "What and how urgent",
+              },
+              {
+                icon: "pin",
+                title: "Checks area",
+                detail: "Address or postcode",
+              },
+              {
+                icon: "calendar",
+                title: "Books a slot",
+                detail: "Or a callback",
+              },
+              {
+                icon: "bell",
+                title: "Tells you",
+                detail: "Summary and CRM entry",
+              },
+            ],
+          },
+          {
+            type: "note",
+            text: "Real emergencies are passed straight to you.",
           },
         ],
       },
@@ -71,7 +202,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "Most trades run the phone themselves. When you are under a sink, up a ladder or driving, the call goes to voicemail, and many callers simply ring the next business on the list instead of leaving a message. Evenings and weekends are worse. An AI receptionist does not replace you on the phone; it catches the calls you would have missed and gets them booked while the caller is still interested.",
+            text: "When you are under a sink, up a ladder or driving, the call goes to voicemail, and many callers ring the next business instead. An AI receptionist does not replace you on the phone; it catches the calls you would have missed while the caller is still interested.",
           },
         ],
       },
@@ -79,19 +210,35 @@ export const guides: Guide[] = [
         heading: "What it connects to",
         blocks: [
           {
+            type: "cards",
+            items: [
+              {
+                icon: "phone",
+                title: "Your number",
+                text: "Forward every call, only missed calls, or only out of hours.",
+              },
+              {
+                icon: "calendar",
+                title: "Your calendar",
+                text: "Calendly or Google Calendar, so bookings land in free slots.",
+              },
+              {
+                icon: "list",
+                title: "Your lead list",
+                text: "A CRM, Airtable or Google Sheets.",
+              },
+              {
+                icon: "bell",
+                title: "Your alerts",
+                text: "A text, WhatsApp or email for every job, urgent ones flagged.",
+              },
+            ],
+          },
+          {
             type: "image",
             src: "/projects/real-estate-speed-to-lead/desktop.webp",
             caption:
               "Every lead lands in one pipeline with a timestamp, as in the speed-to-lead dashboard.",
-          },
-          {
-            type: "list",
-            items: [
-              "Your phone number: calls forward to the agent all the time, only when you do not answer, or only out of hours.",
-              "Your calendar: Calendly or Google Calendar, so bookings land in real free slots.",
-              "Your lead list: a CRM, Airtable or Google Sheets.",
-              "Your notifications: a text, WhatsApp or email for every new job, with urgent ones flagged.",
-            ],
           },
           {
             type: "p",
@@ -102,9 +249,33 @@ export const guides: Guide[] = [
       {
         heading: "What it costs to run each month",
         blocks: [
+          { type: "calculator", tool: "call-cost" },
           {
-            type: "p",
-            text: "Running costs come from three places: renting a phone number, the phone minutes, and the voice AI platform that listens, thinks and speaks. These are the public prices on the official pricing pages, checked on 6 December 2026, in US dollars:",
+            type: "bars",
+            title: "Voice AI is the expensive minute, not the phone line",
+            rows: [
+              {
+                label: "Voice AI, Retell AI's range",
+                from: 0.07,
+                to: 0.31,
+                display: "$0.07 to $0.31",
+                highlight: true,
+              },
+              {
+                label: "Voice AI, Vapi's own example",
+                from: 0.08,
+                to: 0.13,
+                display: "$0.08 to $0.13",
+                highlight: true,
+              },
+              {
+                label: "Forwarding a call to a UK mobile",
+                to: 0.0305,
+                display: "$0.0305",
+              },
+              { label: "Receiving a call", to: 0.01, display: "$0.01" },
+            ],
+            note: "Price per minute in US dollars, from the official pages, checked 6 December 2026.",
           },
           {
             type: "table",
@@ -133,7 +304,7 @@ export const guides: Guide[] = [
           },
           {
             type: "p",
-            text: "A worked example: 100 calls a month at 3 minutes each is 300 minutes. At $0.08 to $0.13 a minute for the voice AI plus $0.01 a minute to receive the call, that is $27 to $42, plus $3.50 for the number: roughly $31 to $46 a month. Premium voices, longer calls or a more expensive AI model push the per-minute price up.",
+            text: "Premium voices, longer calls or a more expensive AI model push the per-minute price up.",
           },
           {
             type: "note",
@@ -145,8 +316,33 @@ export const guides: Guide[] = [
         heading: "What it costs to build",
         blocks: [
           {
+            type: "cards",
+            items: [
+              {
+                icon: "chat",
+                title: "Kinds of call",
+                text: "Each type of enquiry needs its own questions.",
+              },
+              {
+                icon: "link",
+                title: "Tools connected",
+                text: "Every calendar, CRM or sheet adds work.",
+              },
+              {
+                icon: "alert",
+                title: "Urgent-call rules",
+                text: "Who gets called, when, and how.",
+              },
+              {
+                icon: "phone",
+                title: "Testing",
+                text: "Real calls, before customers use it.",
+              },
+            ],
+          },
+          {
             type: "p",
-            text: "The build is a one-off cost. What moves it up or down is how many kinds of call the agent handles, how many tools it connects to, the rules for urgent calls and hand-offs, and how much testing it needs with real calls. A single-trade business with one calendar is a smaller job than a multi-team dispatcher with a dashboard. I send a written scope and a quote after a free call, so the price is fixed before anything is built.",
+            text: "The build is a one-off cost. A single-trade business with one calendar is a smaller job than a multi-team dispatcher with a dashboard. I send a written scope and a quote after a free call, so the price is fixed before anything is built.",
           },
         ],
       },
@@ -164,16 +360,21 @@ export const guides: Guide[] = [
             rows: [
               [
                 "Answers every call",
-                "Yes, day and night",
-                "During their hours",
-                "No",
+                { mark: "yes", text: "Day and night" },
+                { mark: "part", text: "During their hours" },
+                { mark: "no", text: "No" },
               ],
-              ["Books into your calendar", "Yes", "Sometimes", "No"],
+              [
+                "Books into your calendar",
+                { mark: "yes", text: "Yes" },
+                { mark: "part", text: "Sometimes" },
+                { mark: "no", text: "No" },
+              ],
               [
                 "Asks your exact questions",
-                "Yes, from your script",
-                "Usually a short form",
-                "No",
+                { mark: "yes", text: "From your script" },
+                { mark: "part", text: "Usually a short form" },
+                { mark: "no", text: "No" },
               ],
               [
                 "How it is priced",
@@ -242,7 +443,7 @@ export const guides: Guide[] = [
     description:
       "n8n Cloud plans vs self-hosting, the running costs around a workflow, and what drives the price of a built automation, with official prices checked in December 2026.",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-25",
     summary:
       "There are two costs: running n8n and building the workflow. Running it means an n8n Cloud plan, from €20 a month billed annually for 2,500 executions, or self-hosting the free Community Edition on a small server for around €6 to €10 a month, plus any paid services the workflow calls. Building it is a one-off cost set by how many steps, systems and edge cases the workflow has.",
     sections: [
@@ -250,17 +451,63 @@ export const guides: Guide[] = [
         heading: "The two costs: running and building",
         blocks: [
           {
+            type: "stats",
+            items: [
+              {
+                value: "€20",
+                label: "a month, n8n Cloud Starter, billed annually",
+              },
+              { value: "€0", label: "for the self-hosted Community Edition" },
+              { value: "€9.99", label: "a month for a safer 2 GB server" },
+            ],
+          },
+          {
+            type: "cards",
+            items: [
+              {
+                icon: "clock",
+                title: "Running, every month",
+                text: "The n8n plan or server, plus AI models, texts and WhatsApp messages.",
+              },
+              {
+                icon: "code",
+                title: "Building, once",
+                text: "Designing the workflow, connecting tools, handling errors and testing.",
+              },
+            ],
+          },
+          {
             type: "p",
-            text: "Running costs are monthly: the n8n plan or server, and the services your workflow uses, such as AI models, SMS or WhatsApp messages. Building costs are one-off: designing the workflow, connecting your tools, handling errors and testing it with real data. Most people only ask about the second, but the first decides what you pay every month after launch.",
+            text: "Most people only ask about the build, but the running side decides what you pay every month after launch.",
           },
         ],
       },
       {
         heading: "n8n Cloud plans",
         blocks: [
+          { type: "calculator", tool: "n8n-plan" },
           {
             type: "p",
-            text: "n8n charges by executions: one execution is one full run of a workflow, however many steps it has. That is the main difference from Zapier and Make, which count each step. These are the plans on n8n's pricing page, checked on 6 December 2026:",
+            text: "One execution is one full run of a workflow, however many steps it has. That is the main difference from Zapier and Make, which count each step.",
+          },
+          {
+            type: "bars",
+            title: "Pro is the cheapest per run, if you use it fully",
+            rows: [
+              { label: "Starter, €20 for 2,500 runs", to: 8, display: "€8.00" },
+              {
+                label: "Pro, €50 for 10,000 runs",
+                to: 5,
+                display: "€5.00",
+                highlight: true,
+              },
+              {
+                label: "Business, €667 for 40,000 runs",
+                to: 16.68,
+                display: "€16.68",
+              },
+            ],
+            note: "Price per 1,000 runs with the full monthly allowance used. Worked out from n8n's pricing page, checked 6 December 2026.",
           },
           {
             type: "table",
@@ -289,16 +536,39 @@ export const guides: Guide[] = [
         heading: "Self-hosting n8n",
         blocks: [
           {
-            type: "p",
-            text: "The Community Edition is free to self-host. You pay for the server instead: Hetzner's smallest shared cloud server was €5.49 to €6.49 a month (excluding VAT) on 6 December 2026, but its 1 GB of memory is tight for n8n, so a 2 GB server from €9.99 a month is the safer starting point.",
+            type: "table",
+            head: ["", "n8n Cloud", "Self-hosted"],
+            rows: [
+              [
+                "Monthly cost",
+                "From €20, billed annually",
+                "Server from €9.99",
+              ],
+              [
+                "Updates and backups",
+                { mark: "yes", text: "Handled for you" },
+                { mark: "no", text: "Someone has to do them" },
+              ],
+              [
+                "No limit on runs",
+                { mark: "no", text: "Set by your plan" },
+                { mark: "yes", text: "Set by your server" },
+              ],
+              [
+                "Data on your own server",
+                { mark: "no", text: "No" },
+                { mark: "yes", text: "Yes" },
+              ],
+              [
+                "Best for",
+                "A few workflows",
+                "Many runs, or strict data needs",
+              ],
+            ],
           },
           {
-            type: "list",
-            items: [
-              "Good when you run many executions, need data to stay on your own server, or want features without plan limits.",
-              "The trade-off: someone has to handle updates, backups, security and monitoring.",
-              "For a small business with a few workflows, n8n Cloud Starter or Pro is usually simpler.",
-            ],
+            type: "p",
+            text: "The Community Edition is free to self-host. You pay for the server instead: Hetzner's smallest shared cloud server was €5.49 to €6.49 a month (excluding VAT) on 6 December 2026, but its 1 GB of memory is tight for n8n, so a 2 GB server from €9.99 a month is the safer starting point.",
           },
         ],
       },
@@ -306,11 +576,23 @@ export const guides: Guide[] = [
         heading: "Costs around the workflow",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "AI models such as Claude, Gemini or OpenAI, billed per use by the provider.",
-              "Messaging: SMS and calls through Twilio, and WhatsApp messages through Meta's WhatsApp Business Platform, which charges its own fees.",
-              "Other tools the workflow uses, such as a CRM, Airtable or a scraping service.",
+              {
+                icon: "spark",
+                title: "AI models",
+                text: "Claude, Gemini or OpenAI, billed per use.",
+              },
+              {
+                icon: "chat",
+                title: "Messages",
+                text: "SMS and calls through Twilio, WhatsApp through Meta.",
+              },
+              {
+                icon: "box",
+                title: "Other tools",
+                text: "A CRM, Airtable or a scraping service.",
+              },
             ],
           },
           {
@@ -323,15 +605,43 @@ export const guides: Guide[] = [
         heading: "What drives the build cost",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "The number of steps and branches, and the rules behind each decision.",
-              "How many systems it connects, and whether they have proper APIs.",
-              "Data clean-up: messy spreadsheets and inconsistent formats take time.",
-              "AI steps that need careful prompts and checks so a person stays in control.",
-              "Error handling: retries, alerts and what happens when a service is down.",
-              "Hand-off to a person, such as a WhatsApp chat a staff member can take over.",
-              "Testing with real data, and a handover so your team understands it.",
+              {
+                icon: "branch",
+                title: "Steps and branches",
+                text: "The rules behind each decision.",
+              },
+              {
+                icon: "link",
+                title: "Systems connected",
+                text: "And whether they have proper APIs.",
+              },
+              {
+                icon: "list",
+                title: "Data clean-up",
+                text: "Messy spreadsheets take time.",
+              },
+              {
+                icon: "spark",
+                title: "AI steps",
+                text: "Careful prompts, and checks by a person.",
+              },
+              {
+                icon: "alert",
+                title: "Error handling",
+                text: "Retries, alerts, and a plan for downtime.",
+              },
+              {
+                icon: "person",
+                title: "Hand-off",
+                text: "A chat your staff can take over.",
+              },
+              {
+                icon: "shield",
+                title: "Testing and handover",
+                text: "Real data, and a team that understands it.",
+              },
             ],
           },
         ],
@@ -381,12 +691,28 @@ export const guides: Guide[] = [
         heading: "How to keep the cost down",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "Start with the one workflow that saves the most time, then add more.",
-              "Use the tools you already pay for instead of adding new ones.",
-              "Batch work where you can: one execution that handles ten records is cheaper than ten executions.",
-              "Keep AI steps for the parts that need judgement; plain rules are cheaper and more predictable.",
+              {
+                icon: "clock",
+                title: "Start with one",
+                text: "Pick the workflow that saves the most time.",
+              },
+              {
+                icon: "box",
+                title: "Use what you have",
+                text: "Keep the tools you already pay for.",
+              },
+              {
+                icon: "list",
+                title: "Batch the work",
+                text: "One run for ten records beats ten runs.",
+              },
+              {
+                icon: "spark",
+                title: "Limit the AI",
+                text: "Plain rules are cheaper and more predictable.",
+              },
             ],
           },
         ],
@@ -440,7 +766,7 @@ export const guides: Guide[] = [
     description:
       "How a missed-call text-back works for a UK trade business, what you need to set one up with n8n and Twilio, what to write in the text, and the rules to follow.",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-25",
     summary:
       "A missed-call text-back sends an automatic text to anyone whose call you miss, so the conversation carries on by text instead of the caller ringing a competitor. You need a phone number that can send SMS, a rule that spots unanswered calls, and a workflow tool such as n8n to send the text and log the lead. It is the simplest automation a trade business can add, and it pairs well with an AI receptionist later.",
     sections: [
@@ -448,14 +774,51 @@ export const guides: Guide[] = [
         heading: "How a missed-call text-back works",
         blocks: [
           {
-            type: "list",
-            ordered: true,
-            items: [
-              "A customer rings your business number and you cannot answer.",
-              "The phone system marks the call as missed (no answer, busy or voicemail).",
-              "Within seconds the customer gets a text from your business: who you are, that you are on a job, and a question about what they need.",
-              "Their reply lands in your inbox, WhatsApp or CRM, and you get a notification.",
-              "The lead is logged with the time, number and their answer, so nothing is lost.",
+            type: "chat",
+            channel: "text",
+            business: "Smith Plumbing",
+            messages: [
+              {
+                from: "business",
+                text: "Hi, it's Dan from Smith Plumbing. Sorry I missed your call, I'm on a job. What do you need help with, and what's your postcode?",
+              },
+              { from: "customer", text: "Hi, boiler has no hot water. CM20." },
+              {
+                from: "business",
+                text: "Thanks. I'll call you back when I finish this job.",
+              },
+            ],
+            result: "Lead saved, Dan notified",
+          },
+          {
+            type: "flow",
+            title: "From missed call to saved lead",
+            steps: [
+              {
+                icon: "missed",
+                title: "Call missed",
+                detail: "No answer, busy or voicemail",
+              },
+              {
+                icon: "chat",
+                title: "Text goes out",
+                detail: "Within seconds",
+              },
+              {
+                icon: "person",
+                title: "Customer replies",
+                detail: "To your inbox or CRM",
+              },
+              {
+                icon: "bell",
+                title: "You are told",
+                detail: "Notification on your phone",
+              },
+              {
+                icon: "list",
+                title: "Lead is logged",
+                detail: "Time, number, answer",
+              },
             ],
           },
           {
@@ -468,12 +831,28 @@ export const guides: Guide[] = [
         heading: "What you need",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "A phone number the system controls, such as a Twilio number, with your existing number forwarding to it or published on your website.",
-              "A number that can send SMS. In the UK that usually means a mobile number, because many landline-style numbers are voice-only. Check the number's capabilities before you buy it.",
-              "A workflow tool to run the logic. I use n8n; Zapier or Make can do the same job.",
-              "Somewhere to keep leads: a CRM, Airtable or a Google Sheet.",
+              {
+                icon: "phone",
+                title: "A number you control",
+                text: "Such as a Twilio number your existing number forwards to.",
+              },
+              {
+                icon: "chat",
+                title: "One that can send SMS",
+                text: "In the UK that usually means a mobile number. Check before you buy.",
+              },
+              {
+                icon: "branch",
+                title: "A workflow tool",
+                text: "I use n8n. Zapier or Make can do the same job.",
+              },
+              {
+                icon: "list",
+                title: "Somewhere for leads",
+                text: "A CRM, Airtable or a Google Sheet.",
+              },
             ],
           },
         ],
@@ -504,18 +883,24 @@ export const guides: Guide[] = [
         blocks: [
           {
             type: "p",
-            text: "Keep it short, name the business, and ask one question. For example:",
+            text: "Keep it short, name the business, and ask one question, like the example at the top of this guide.",
           },
           {
-            type: "note",
-            text: "Hi, it's Dan from Smith Plumbing. Sorry I missed your call, I'm on a job. What do you need help with, and what's your postcode? I'll get back to you shortly.",
-          },
-          {
-            type: "list",
-            items: [
-              "Use your name or the business name so it does not look like spam.",
-              "Ask for the job type and postcode: the two things you need to decide whether to call back first.",
-              "Do not promise an exact callback time you cannot keep.",
+            type: "table",
+            head: ["In the text", "Why"],
+            rows: [
+              [
+                { mark: "yes", text: "Your name or business name" },
+                "It does not look like spam",
+              ],
+              [
+                { mark: "yes", text: "Job type and postcode" },
+                "The two things you need to decide who to call first",
+              ],
+              [
+                { mark: "no", text: "An exact callback time" },
+                "You may not be able to keep it",
+              ],
             ],
           },
         ],
@@ -524,8 +909,25 @@ export const guides: Guide[] = [
         heading: "The rules to follow in the UK",
         blocks: [
           {
+            type: "table",
+            head: ["Type of text", "Consent under PECR"],
+            rows: [
+              [
+                "A reply about the person's own call",
+                {
+                  mark: "yes",
+                  text: "A service message, no marketing consent needed",
+                },
+              ],
+              [
+                "Offers and newsletters",
+                { mark: "no", text: "Usually need the person's consent first" },
+              ],
+            ],
+          },
+          {
             type: "p",
-            text: "A text that replies to someone's own call about their enquiry is a service message. Marketing texts, such as offers or newsletters, need the person's consent under the UK's electronic marketing rules (PECR). Keep the missed-call text about their enquiry, and store caller details as personal data under UK GDPR: keep only what you need and say so in your privacy notice.",
+            text: "Store caller details as personal data under UK GDPR: keep only what you need and say so in your privacy notice.",
           },
         ],
       },
@@ -533,8 +935,19 @@ export const guides: Guide[] = [
         heading: "What it costs to run",
         blocks: [
           {
+            type: "stats",
+            items: [
+              { value: "$2.50", label: "a month for a UK mobile number" },
+              { value: "$0.01", label: "a minute to receive a call" },
+              {
+                value: "Per text",
+                label: "a small charge, on Twilio's UK SMS page",
+              },
+            ],
+          },
+          {
             type: "p",
-            text: "Running costs are the phone number rent, the call minutes and a small charge per text, all billed by the phone provider, plus your n8n plan. On Twilio's official UK prices checked on 6 December 2026, a UK mobile number was $2.50 a month and receiving a call was $0.01 a minute; SMS is priced per message on Twilio's UK SMS page. For n8n plan prices, see my guide on n8n automation costs.",
+            text: "These are Twilio's official UK prices, checked on 6 December 2026. Your n8n plan is on top: see my guide on n8n automation costs.",
           },
         ],
       },
@@ -552,19 +965,19 @@ export const guides: Guide[] = [
             head: ["", "Missed-call text-back", "AI receptionist"],
             rows: [
               [
-                "What the caller gets",
-                "A text after the missed call",
-                "A live conversation on the call",
+                "Reaches the caller",
+                { mark: "part", text: "By text, after the missed call" },
+                { mark: "yes", text: "Live, on the call" },
               ],
               [
                 "Books the job itself",
-                "No, you follow up",
-                "Yes, into your calendar",
+                { mark: "no", text: "You follow up" },
+                { mark: "yes", text: "Into your calendar" },
               ],
               [
-                "Setup effort",
-                "Small",
-                "Larger: script, testing, integrations",
+                "Quick to set up",
+                { mark: "yes", text: "Small job" },
+                { mark: "part", text: "Script, testing, integrations" },
               ],
               [
                 "Running cost",
@@ -624,13 +1037,39 @@ export const guides: Guide[] = [
     description:
       "How an estate agency can capture every enquiry, reply in minutes, follow up automatically and track response times, based on a real speed-to-lead build.",
     published: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-25",
     summary:
       "Automating lead follow-up means four things: collecting every enquiry from the website, portals and social ads into one list; sending a first reply within minutes; running a follow-up sequence that stops when the person replies; and measuring how fast the team responds. It works with the CRM you already use, and the agent who replies first usually keeps the lead.",
     sections: [
       {
         heading: "Why follow-up decides who wins the lead",
         blocks: [
+          {
+            type: "flow",
+            title: "Four steps, one pipeline",
+            steps: [
+              {
+                icon: "list",
+                title: "Collect",
+                detail: "Every enquiry in one place",
+              },
+              {
+                icon: "chat",
+                title: "Reply",
+                detail: "Within minutes, day or night",
+              },
+              {
+                icon: "mail",
+                title: "Follow up",
+                detail: "Stops when they answer",
+              },
+              {
+                icon: "chart",
+                title: "Measure",
+                detail: "Response time by agent",
+              },
+            ],
+          },
           {
             type: "p",
             text: "A buyer or landlord who enquires usually contacts several agents at once. The first useful reply sets the relationship. Enquiries that arrive at 9pm or during a busy viewing day are the ones most often answered late, and those are the ones automation catches.",
@@ -641,12 +1080,28 @@ export const guides: Guide[] = [
         heading: "Step 1: get every enquiry into one place",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "Website forms: valuation requests, viewing requests and general enquiries.",
-              "Portal enquiries, which usually arrive by email or through your CRM's portal integration.",
-              "Facebook and Instagram lead ads.",
-              "WhatsApp messages and missed calls.",
+              {
+                icon: "code",
+                title: "Website forms",
+                text: "Valuations, viewings and general enquiries.",
+              },
+              {
+                icon: "home",
+                title: "Property portals",
+                text: "By email or your CRM's integration.",
+              },
+              {
+                icon: "person",
+                title: "Social lead ads",
+                text: "Facebook and Instagram.",
+              },
+              {
+                icon: "phone",
+                title: "WhatsApp and calls",
+                text: "Including the ones you missed.",
+              },
             ],
           },
           {
@@ -659,14 +1114,29 @@ export const guides: Guide[] = [
         heading: "Step 2: reply within minutes, day or night",
         blocks: [
           {
-            type: "image",
-            src: "/projects/whatsapp-ai-agent/desktop.webp",
-            caption:
-              "A WhatsApp agent can send the first reply and offer slots straight away.",
+            type: "chat",
+            channel: "whatsapp",
+            business: "Your agency",
+            messages: [
+              {
+                from: "customer",
+                text: "Hi, is the two-bed on Mill Road still available?",
+              },
+              {
+                from: "business",
+                text: "Hi, thanks for asking about Mill Road. Are you looking to buy or let, and when would you like to view?",
+              },
+              { from: "customer", text: "To buy. Saturday if possible." },
+              {
+                from: "business",
+                text: "Thank you. Sarah from our team will confirm a Saturday time with you.",
+              },
+            ],
+            result: "Viewing request passed to the agent",
           },
           {
             type: "p",
-            text: "The first reply goes out automatically by text, email or WhatsApp, chosen by how the person got in touch. It should confirm the property, ask one useful question (are you buying, selling or letting; when do you want to view) and say when a person will follow up. A WhatsApp agent can go further and offer viewing or valuation slots.",
+            text: "The first reply goes out automatically on the channel the person used. It confirms the property, asks one useful question and says when a person will follow up. A WhatsApp agent can go further and offer viewing or valuation slots.",
           },
         ],
       },
@@ -674,34 +1144,39 @@ export const guides: Guide[] = [
         heading: "Step 3: a follow-up sequence that knows when to stop",
         blocks: [
           {
-            type: "p",
-            text: "An example cadence for a valuation lead that has not replied:",
-          },
-          {
-            type: "table",
-            head: ["When", "Channel", "Message"],
-            rows: [
-              [
-                "Straight away",
-                "Text or WhatsApp",
-                "Thanks, here is what happens next",
-              ],
-              [
-                "Same day",
-                "Phone task for the agent",
-                "Call and book the valuation",
-              ],
-              [
-                "Day 2",
-                "Email",
-                "What affects your home's value, with a booking link",
-              ],
-              ["Day 5", "Text", "Short check-in with one question"],
-              [
-                "Day 10",
-                "Email",
-                "Last message, with a way to pick it up later",
-              ],
+            type: "flow",
+            title: "Example: a valuation lead that has not replied",
+            steps: [
+              {
+                icon: "chat",
+                title: "Text",
+                detail: "What happens next",
+                tag: "Now",
+              },
+              {
+                icon: "phone",
+                title: "Call",
+                detail: "Agent books the valuation",
+                tag: "Same day",
+              },
+              {
+                icon: "mail",
+                title: "Email",
+                detail: "What affects your home's value",
+                tag: "Day 2",
+              },
+              {
+                icon: "chat",
+                title: "Text",
+                detail: "One short question",
+                tag: "Day 5",
+              },
+              {
+                icon: "stop",
+                title: "Last email",
+                detail: "A way to pick it up later",
+                tag: "Day 10",
+              },
             ],
           },
           {
@@ -723,12 +1198,28 @@ export const guides: Guide[] = [
         heading: "Tools: use what you have",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "Keep your CRM if it has an API or accepts webhooks; the automation feeds it rather than replacing it.",
-              "Use n8n, Zapier or Make to move leads between sources, messaging and the CRM.",
-              "Use Twilio for texts and calls, and the WhatsApp Business Platform for WhatsApp.",
-              "If you have no CRM yet, a simple pipeline in Airtable or a dashboard is enough to start.",
+              {
+                icon: "box",
+                title: "Your CRM",
+                text: "Keep it if it has an API or accepts webhooks.",
+              },
+              {
+                icon: "branch",
+                title: "n8n, Zapier or Make",
+                text: "Moves leads between sources, messages and CRM.",
+              },
+              {
+                icon: "chat",
+                title: "Twilio and WhatsApp",
+                text: "For texts, calls and WhatsApp messages.",
+              },
+              {
+                icon: "list",
+                title: "No CRM yet?",
+                text: "A simple pipeline in Airtable is enough to start.",
+              },
             ],
           },
         ],
@@ -737,12 +1228,34 @@ export const guides: Guide[] = [
         heading: "Mistakes to avoid",
         blocks: [
           {
-            type: "list",
-            items: [
-              "Replies that read like a robot. Write the messages in your agency's voice and sign them with a name.",
-              "Follow-ups that keep going after the person replied.",
-              "Marketing messages without consent. Replies about someone's own enquiry are fine; newsletters and offers need opt-in under UK rules.",
-              "Automating everything. Calls about valuations and offers still need a person; automation buys you the time to make them.",
+            type: "table",
+            head: ["Do", "Avoid"],
+            rows: [
+              [
+                {
+                  mark: "yes",
+                  text: "Write in your agency's voice and sign with a name",
+                },
+                { mark: "no", text: "Replies that read like a robot" },
+              ],
+              [
+                {
+                  mark: "yes",
+                  text: "Stop the sequence when the person replies",
+                },
+                { mark: "no", text: "Chasing people who already answered" },
+              ],
+              [
+                { mark: "yes", text: "Reply about the person's own enquiry" },
+                { mark: "no", text: "Newsletters and offers without opt-in" },
+              ],
+              [
+                {
+                  mark: "yes",
+                  text: "Keep a person on valuation and offer calls",
+                },
+                { mark: "no", text: "Automating everything" },
+              ],
             ],
           },
         ],
@@ -781,7 +1294,7 @@ export const guides: Guide[] = [
     description:
       "How to choose between a ready-made WhatsApp chatbot and a custom WhatsApp AI agent for a UK service business, what each option gets you, and what to check first.",
     published: "2026-12-07",
-    updated: "2026-12-07",
+    updated: "2026-12-25",
     summary:
       "Buy a ready-made tool if your questions are simple and a standard flow covers most enquiries. Build a custom agent if it must book into your own calendar or CRM, hand over cleanly to your team, and follow your own rules. Either way, WhatsApp charges per message, so count your monthly conversations before you choose.",
     heroImage: "/projects/whatsapp-ai-agent/thumbnail.webp",
@@ -789,6 +1302,29 @@ export const guides: Guide[] = [
       {
         heading: "What a WhatsApp AI agent does",
         blocks: [
+          {
+            type: "chat",
+            channel: "whatsapp",
+            business: "Garden services",
+            messages: [
+              { from: "customer", text: "Hi, how much to cut a hedge?" },
+              {
+                from: "business",
+                text: "Hi, I'm the booking assistant. Roughly how long is the hedge, and what is your postcode?",
+              },
+              { from: "customer", text: "About 10 metres, CM17." },
+              {
+                from: "business",
+                text: "Thanks. We can visit to quote on Wednesday at 10:00 or Friday at 2:00. Which suits you?",
+              },
+              { from: "customer", text: "Wednesday please." },
+              {
+                from: "business",
+                text: "Done, Wednesday at 10:00. Reply PERSON at any time to talk to the team.",
+              },
+            ],
+            result: "Booked, and the lead is in the CRM",
+          },
           {
             type: "p",
             text: "It replies to a WhatsApp enquiry straight away, asks the questions needed to qualify the job, offers real appointment slots and passes the lead to your team. A customer can ask for a person at any point, and the conversation is handed over rather than left with a bot.",
@@ -803,29 +1339,29 @@ export const guides: Guide[] = [
             head: ["Question", "Buy a ready-made tool", "Build a custom agent"],
             rows: [
               [
-                "Set-up",
-                "Quick, using the vendor's templates",
-                "Longer: design the flow, connect your tools, test it",
+                "Live quickly",
+                { mark: "yes", text: "Vendor's templates" },
+                { mark: "part", text: "Design, connect, test first" },
               ],
               [
-                "Connections",
-                "Only the tools the vendor supports",
-                "Your calendar, CRM and team tools, as you need them",
+                "Works with your calendar and CRM",
+                { mark: "part", text: "Only the tools the vendor supports" },
+                { mark: "yes", text: "Connected as you need" },
               ],
               [
-                "Rules and wording",
-                "Limited to the vendor's options",
-                "Written around your services, pricing questions and hand-off rules",
+                "Your own rules and wording",
+                { mark: "part", text: "Within the vendor's options" },
+                { mark: "yes", text: "Written around your services" },
               ],
               [
                 "Changes later",
                 "Depends on the vendor's settings",
-                "Changed by whoever maintains the workflow",
+                "Whoever maintains the workflow",
               ],
               [
                 "Monthly cost",
-                "Vendor subscription plus WhatsApp message charges",
-                "The tools you choose plus WhatsApp message charges, and a one-off build",
+                "Subscription plus WhatsApp charges",
+                "Your tools plus WhatsApp charges, and a one-off build",
               ],
             ],
             caption:
@@ -837,12 +1373,32 @@ export const guides: Guide[] = [
         heading: "What WhatsApp charges",
         blocks: [
           {
-            type: "p",
-            text: "Meta charges businesses for messages sent through the WhatsApp Business Platform. Its pricing page groups them as marketing, utility, authentication and service messages, and publishes rates per category and country. Meta's page, checked on 7 December 2026, says the rates for these categories update on 1 January 2027, so check the current rate card before you set a budget.",
+            type: "flow",
+            title: "The 24-hour window",
+            steps: [
+              {
+                icon: "chat",
+                title: "Customer writes",
+                detail: "The window opens",
+                tag: "Hour 0",
+              },
+              {
+                icon: "clock",
+                title: "Reply freely",
+                detail: "Any wording you like",
+                tag: "Up to 24 hours",
+              },
+              {
+                icon: "mail",
+                title: "Template only",
+                detail: "Pre-approved by WhatsApp",
+                tag: "After 24 hours",
+              },
+            ],
           },
           {
-            type: "note",
-            text: "Free-form replies can only be sent inside the 24-hour customer service window that opens when a customer messages you. Outside it, you need a pre-approved template message.",
+            type: "p",
+            text: "Meta charges businesses for messages sent through the WhatsApp Business Platform. Its pricing page groups them as marketing, utility, authentication and service messages, and publishes rates per category and country. Meta's page, checked on 7 December 2026, says the rates for these categories update on 1 January 2027, so check the current rate card before you set a budget.",
           },
         ],
       },
@@ -850,7 +1406,8 @@ export const guides: Guide[] = [
         heading: "Questions to answer before you choose",
         blocks: [
           {
-            type: "list",
+            type: "checklist",
+            title: "Answer these before you choose",
             items: [
               "Which calendar or CRM must the agent write to?",
               "What should happen when a customer asks for a person?",
@@ -865,8 +1422,23 @@ export const guides: Guide[] = [
         heading: "When buying makes sense",
         blocks: [
           {
+            type: "cards",
+            items: [
+              {
+                icon: "chat",
+                title: "Simple enquiries",
+                text: "A standard flow covers most questions.",
+              },
+              {
+                icon: "clock",
+                title: "You need it in days",
+                text: "Not weeks of design and testing.",
+              },
+            ],
+          },
+          {
             type: "p",
-            text: "Buying is usually the right first step when your enquiries are simple, you need a live chat within days, and a standard flow covers most of what customers ask. Keep your questions, lead fields and booking rules written down. That makes any later move to a custom build much easier.",
+            text: "Keep your questions, lead fields and booking rules written down. That makes any later move to a custom build much easier.",
           },
         ],
       },
@@ -921,7 +1493,7 @@ export const guides: Guide[] = [
     description:
       "What to put on a children's home website in England: the statement of purpose rule, what families and placing authorities look for, a referral route and privacy checks.",
     published: "2026-12-14",
-    updated: "2026-12-14",
+    updated: "2026-12-25",
     summary:
       "Include your statement of purpose, a plain account of your care, a referral route for placing authorities, your registration position, the team, vacancies, a complaints contact and safeguarding information. In England, a home with a website must publish the statement of purpose on it, unless the registered person considers that doing so would harm the welfare of the children.",
     heroImage: "/projects/oasis-house/thumbnail.webp",
@@ -976,8 +1548,23 @@ export const guides: Guide[] = [
         heading: "Give two audiences two clear routes",
         blocks: [
           {
+            type: "cards",
+            items: [
+              {
+                icon: "home",
+                title: "Families",
+                text: "What is daily life like, and who will look after my child?",
+              },
+              {
+                icon: "person",
+                title: "Social workers and commissioners",
+                text: "Can this home meet the child's needs, and how do I refer?",
+              },
+            ],
+          },
+          {
             type: "p",
-            text: "Families want to know what daily life is like and who will look after their child. Social workers and commissioners want to know whether the home can meet a child's needs and how to refer. Put both routes in the top navigation, so neither has to read the other's page to find theirs.",
+            text: "Put both routes in the top navigation, so neither has to read the other's page to find theirs.",
           },
           {
             type: "image",
@@ -991,7 +1578,8 @@ export const guides: Guide[] = [
         heading: "The checklist",
         blocks: [
           {
-            type: "list",
+            type: "checklist",
+            title: "Tick off your website",
             items: [
               "The statement of purpose, as a page or a clearly linked document",
               "Who the home is for: needs, age range and number of places",
@@ -1011,12 +1599,34 @@ export const guides: Guide[] = [
         heading: "Protect the children's privacy",
         blocks: [
           {
-            type: "list",
-            items: [
-              "Show rooms, the garden and the building inside, not the children who live there",
-              "Label illustrative photos as illustrative",
-              "Describe the location in general terms and think carefully before publishing the full address",
-              "Ask enquirers not to send a child's personal details through an open web form",
+            type: "table",
+            head: ["Do", "Avoid"],
+            rows: [
+              [
+                {
+                  mark: "yes",
+                  text: "Show rooms, the garden and the building inside",
+                },
+                { mark: "no", text: "Photos of the children who live there" },
+              ],
+              [
+                {
+                  mark: "yes",
+                  text: "Label illustrative photos as illustrative",
+                },
+                { mark: "no", text: "Stock photos that look like residents" },
+              ],
+              [
+                { mark: "yes", text: "Describe the location in general terms" },
+                {
+                  mark: "no",
+                  text: "The full address, without thinking it through",
+                },
+              ],
+              [
+                { mark: "yes", text: "Tell enquirers what not to send" },
+                { mark: "no", text: "A child's details in an open web form" },
+              ],
             ],
           },
           {
@@ -1077,7 +1687,7 @@ export const guides: Guide[] = [
     description:
       "How Next.js, WordPress and Wix Studio differ for a UK small business: who edits the site, hosting, upkeep and moving away, with a real project for each.",
     published: "2026-12-18",
-    updated: "2026-12-18",
+    updated: "2026-12-25",
     summary:
       "Choose Wix Studio if you want hosting included and a simple way to change text and photos. Choose WordPress if you want open-source software, a choice of host and are ready to keep it updated. Choose Next.js if you need custom pages or app-like features and have a developer to look after it.",
     heroImage: "/projects/access-denied/thumbnail.webp",
@@ -1086,32 +1696,52 @@ export const guides: Guide[] = [
         heading: "The short comparison",
         blocks: [
           {
+            type: "cards",
+            items: [
+              {
+                icon: "pencil",
+                title: "You will edit it yourself",
+                text: "Wix Studio: hosting included, simple text and photo changes.",
+              },
+              {
+                icon: "server",
+                title: "You want your own choice of host",
+                text: "WordPress: open source, if you keep it updated.",
+              },
+              {
+                icon: "code",
+                title: "You need custom features",
+                text: "Next.js: with a developer to look after it.",
+              },
+            ],
+          },
+          {
             type: "table",
             head: ["Question", "Wix Studio", "WordPress", "Next.js"],
             rows: [
               [
-                "What it is",
-                "A hosted website builder",
-                "Open-source publishing software",
-                "A React framework for developers",
+                "Hosting included",
+                { mark: "yes", text: "On Wix's servers" },
+                { mark: "no", text: "You choose a host" },
+                { mark: "no", text: "You choose a host" },
               ],
               [
-                "Hosting",
-                "On Wix's servers",
-                "You choose a host",
-                "You choose a host that suits your features",
+                "Edit without a developer",
+                { mark: "yes", text: "Content-only mode" },
+                { mark: "yes", text: "Admin screens" },
+                { mark: "part", text: "Plan a route first" },
               ],
               [
-                "Everyday edits",
-                "Clients can be given a content-only mode",
-                "Through the WordPress admin screens",
-                "Plan an editing route with your developer",
+                "Upkeep done for you",
+                { mark: "yes", text: "Wix maintains hosting" },
+                { mark: "part", text: "Some updates are automatic" },
+                { mark: "no", text: "Your developer" },
               ],
               [
-                "Upkeep",
-                "Wix maintains the hosting",
-                "WordPress, plugins and themes need updates",
-                "Your developer maintains the code",
+                "Move to another host",
+                { mark: "part", text: "Beta export, Studio Two only" },
+                { mark: "yes", text: "Yes" },
+                { mark: "yes", text: "Yes" },
               ],
             ],
             caption:
@@ -1180,7 +1810,8 @@ export const guides: Guide[] = [
         heading: "Questions to answer before you choose",
         blocks: [
           {
-            type: "list",
+            type: "checklist",
+            title: "Answer these before you choose",
             items: [
               "Who will change text, photos and prices, and how often?",
               "Who will handle updates, backups and faults after launch?",
@@ -1262,13 +1893,49 @@ export const guides: Guide[] = [
     description:
       "How to split work between a training academy's website and its app: course booking, video lessons, member tools, community, and the app store rules to plan for.",
     published: "2026-12-21",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     summary:
       "Use the website to win new students: courses, dates, prices, proof and a clear way to book. Use an app for people who have already joined: video lessons, tools they need on the job and a community. Plan account deletion and in-app purchase rules before you build, because both app stores check them.",
     sections: [
       {
         heading: "Two products, two jobs",
         blocks: [
+          {
+            type: "flow",
+            title: "One student, two products",
+            steps: [
+              {
+                icon: "question",
+                title: "Finds you",
+                detail: "On Google",
+                tag: "Website",
+              },
+              {
+                icon: "list",
+                title: "Compares",
+                detail: "Courses, dates, prices",
+                tag: "Website",
+              },
+              {
+                icon: "calendar",
+                title: "Books",
+                detail: "A clear button",
+                tag: "Website",
+              },
+              {
+                icon: "video",
+                title: "Learns",
+                detail: "Video lessons",
+                tag: "App",
+              },
+              {
+                icon: "chat",
+                title: "Stays",
+                detail: "Tools and community",
+                tag: "App",
+              },
+            ],
+          },
           {
             type: "p",
             text: "A visitor to the website is deciding whether to train with you. A member opening the app has already decided and wants to get something done. Trying to serve both in one place usually makes both harder to use.",
@@ -1277,12 +1944,36 @@ export const guides: Guide[] = [
             type: "table",
             head: ["What people need", "Website", "App"],
             rows: [
-              ["Find your academy on Google", "Yes", "No"],
-              ["Compare courses, dates and prices", "Yes", "Optional"],
-              ["Read reviews and watch student videos", "Yes", "Optional"],
-              ["Work through video lessons", "Possible", "Yes"],
-              ["Use tools during a job, on a weak signal", "Hard", "Yes"],
-              ["Message other members", "Possible", "Yes"],
+              [
+                "Find your academy on Google",
+                { mark: "yes", text: "Yes" },
+                { mark: "no", text: "No" },
+              ],
+              [
+                "Compare courses, dates and prices",
+                { mark: "yes", text: "Yes" },
+                { mark: "part", text: "Optional" },
+              ],
+              [
+                "Read reviews and watch student videos",
+                { mark: "yes", text: "Yes" },
+                { mark: "part", text: "Optional" },
+              ],
+              [
+                "Work through video lessons",
+                { mark: "part", text: "Possible" },
+                { mark: "yes", text: "Yes" },
+              ],
+              [
+                "Use tools during a job, on a weak signal",
+                { mark: "no", text: "Hard" },
+                { mark: "yes", text: "Yes" },
+              ],
+              [
+                "Message other members",
+                { mark: "part", text: "Possible" },
+                { mark: "yes", text: "Yes" },
+              ],
             ],
           },
         ],
@@ -1291,7 +1982,8 @@ export const guides: Guide[] = [
         heading: "What the website should do first",
         blocks: [
           {
-            type: "list",
+            type: "checklist",
+            title: "Check your academy's website",
             items: [
               "Lead with your main course and the next intake date",
               "Give every course its own clear length, price and booking button",
@@ -1312,18 +2004,38 @@ export const guides: Guide[] = [
         heading: "What belongs in the app",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "Video courses that remember where each member stopped",
-              "Reference tools members need while working",
-              "Job or practice management, if your students go on to run their own work",
-              "A community with chat or a feed, with moderation tools for your team",
-              "An admin panel, so your team can change courses and content without a developer",
+              {
+                icon: "video",
+                title: "Video courses",
+                text: "They remember where each member stopped.",
+              },
+              {
+                icon: "pin",
+                title: "Reference tools",
+                text: "What members look up while working.",
+              },
+              {
+                icon: "list",
+                title: "Job management",
+                text: "If students go on to run their own work.",
+              },
+              {
+                icon: "chat",
+                title: "Community",
+                text: "Chat or a feed, with moderation.",
+              },
+              {
+                icon: "pencil",
+                title: "Admin panel",
+                text: "Your team changes content without a developer.",
+              },
             ],
           },
           {
             type: "p",
-            text: "Start from a normal working day for your members. Put the things they do most on the first screen and leave the rest a tap away. If they work in vans, workshops or basements, decide early what must work without a good signal.",
+            text: "Start from a normal working day for your members. If they work in vans, workshops or basements, decide early what must work without a good signal.",
           },
         ],
       },
@@ -1331,12 +2043,28 @@ export const guides: Guide[] = [
         heading: "App store rules to plan before you build",
         blocks: [
           {
-            type: "list",
+            type: "cards",
             items: [
-              "Account deletion: if people can create an account in your app, both Apple and Google require a way to delete it from inside the app. Google Play also requires a web link where people can ask for deletion.",
-              "Digital content: Apple generally requires its in-app purchase system to unlock premium content or features inside an app, with exceptions that differ by country.",
-              "Physical goods and services used outside the app, such as tools you post to a student, are paid for by other methods, not in-app purchase.",
-              "Existing members: plan how they sign in to the new app without losing their account.",
+              {
+                icon: "trash",
+                title: "Account deletion",
+                text: "Both stores require it inside the app. Google Play also needs a web link.",
+              },
+              {
+                icon: "card",
+                title: "Digital content",
+                text: "Apple generally requires in-app purchase, with exceptions by country.",
+              },
+              {
+                icon: "box",
+                title: "Physical goods",
+                text: "Tools you post to a student are paid for by other methods.",
+              },
+              {
+                icon: "person",
+                title: "Existing members",
+                text: "Plan how they sign in without losing their account.",
+              },
             ],
           },
           {
@@ -1349,8 +2077,19 @@ export const guides: Guide[] = [
         heading: "An example",
         blocks: [
           {
+            type: "stats",
+            items: [
+              {
+                value: "About 1 month",
+                label: "from the first screen to a live App Store release",
+              },
+              { value: "2 stores", label: "App Store and Google Play" },
+              { value: "1 codebase", label: "built with Flutter" },
+            ],
+          },
+          {
             type: "p",
-            text: "I built the website and the app for Alter Academy, which trains auto locksmiths in the UK. The website explains the courses and takes people towards booking. The app, live on the App Store and Google Play, holds step-by-step video courses, lock pick search by car make, model and year, a job CRM, community chat and the shop, with an admin panel behind it. The app was built with Flutter and Firebase, went from the first screen to a live App Store release in about a month, and saves work offline so it syncs once the phone is back online.",
+            text: "I built the website and the app for Alter Academy, which trains auto locksmiths in the UK. The website explains the courses and takes people towards booking. The app holds step-by-step video courses, lock pick search by car make, model and year, a job CRM, community chat and the shop, with an admin panel behind it. It saves work offline and syncs once the phone is back online.",
           },
           {
             type: "image",
@@ -1408,19 +2147,64 @@ export const guides: Guide[] = [
         heading: "From ringing phone to booked job",
         blocks: [
           {
+            type: "flow",
+            title: "One call, five steps",
+            steps: [
+              {
+                icon: "phone",
+                title: "Call answered",
+                detail: "When you cannot pick up",
+              },
+              {
+                icon: "question",
+                title: "Job qualified",
+                detail: "What, where, how urgent",
+              },
+              {
+                icon: "pin",
+                title: "Area checked",
+                detail: "Services and postcode",
+              },
+              {
+                icon: "calendar",
+                title: "Slot booked",
+                detail: "Or a message taken",
+              },
+              {
+                icon: "bell",
+                title: "Team notified",
+                detail: "Job saved with details",
+              },
+            ],
+          },
+          {
             type: "p",
             text: "For a home service business a missed call is often a missed job, because the caller moves on to the next number. A dispatcher agent covers the calls you cannot take while you are on a job, driving or closed.",
           },
           {
-            type: "list",
-            items: [
-              "The customer calls your number and the agent answers",
-              "It asks what has gone wrong, where, and how to reach them",
-              "It checks the request against your services and area",
-              "It books a slot in your calendar or takes a message",
-              "The job is saved with its details and your team is notified",
+            type: "chat",
+            channel: "call",
+            business: "Your business",
+            messages: [
+              {
+                from: "business",
+                text: "Hello, you are speaking to the booking assistant. What has gone wrong?",
+              },
+              {
+                from: "customer",
+                text: "The heating is off and we have a baby at home.",
+              },
+              {
+                from: "business",
+                text: "I will treat that as urgent. What is your postcode and the best number to reach you?",
+              },
+              { from: "customer", text: "SS14, and this number is fine." },
+              {
+                from: "business",
+                text: "Thank you. I am passing this to the on-call engineer now, with your details.",
+              },
             ],
-            ordered: true,
+            result: "Job saved, team notified",
           },
         ],
       },
@@ -1483,17 +2267,33 @@ export const guides: Guide[] = [
         heading: "When a person must take over",
         blocks: [
           {
-            type: "p",
-            text: "Write these rules down before anyone builds the agent. Examples to decide for your own trade:",
+            type: "cards",
+            items: [
+              {
+                icon: "alert",
+                title: "It sounds dangerous",
+                text: "A gas smell, or water near electrics. Give the right emergency contact and alert your team.",
+              },
+              {
+                icon: "chat",
+                title: "A complaint",
+                text: "Or a dispute about an earlier job.",
+              },
+              {
+                icon: "person",
+                title: "They ask for a person",
+                text: "Transfer the call or take a message.",
+              },
+              {
+                icon: "question",
+                title: "Two failed attempts",
+                text: "The agent has not understood the request twice.",
+              },
+            ],
           },
           {
-            type: "list",
-            items: [
-              "Anything that sounds dangerous, such as a gas smell or water near electrics: tell the caller to contact the right emergency service and alert your team",
-              "A complaint or a dispute about an earlier job",
-              "A caller who asks for a person",
-              "A request the agent has failed to understand twice",
-            ],
+            type: "p",
+            text: "Write these rules down before anyone builds the agent.",
           },
           {
             type: "note",
@@ -1505,14 +2305,34 @@ export const guides: Guide[] = [
         heading: "How to start small",
         blocks: [
           {
-            type: "list",
-            items: [
-              "Send only out-of-hours or unanswered calls to the agent",
-              "Read the call notes daily for the first two weeks and fix the questions that confuse people",
-              "Add booking once the notes are reliable",
-              "Then widen to busy hours if the team wants it",
+            type: "flow",
+            title: "Four steps, in this order",
+            steps: [
+              {
+                icon: "clock",
+                title: "Out of hours only",
+                detail: "Or unanswered calls",
+                tag: "First",
+              },
+              {
+                icon: "list",
+                title: "Read the notes",
+                detail: "Daily, fix confusing questions",
+                tag: "Two weeks",
+              },
+              {
+                icon: "calendar",
+                title: "Add booking",
+                detail: "Once notes are reliable",
+                tag: "Next",
+              },
+              {
+                icon: "phone",
+                title: "Busy hours",
+                detail: "If the team wants it",
+                tag: "Later",
+              },
             ],
-            ordered: true,
           },
         ],
       },
@@ -1537,6 +2357,7 @@ export const guides: Guide[] = [
     ],
     services: ["ai-voice-agents", "lead-follow-up-automation"],
     projects: ["home-services-ai-dispatcher"],
+    heroImage: "/projects/home-services-ai-dispatcher/thumbnail.webp",
   },
 ];
 
@@ -1558,21 +2379,50 @@ export function formatGuideDate(iso: string): string {
   });
 }
 
+const cellText = (cell: GuideCell) =>
+  typeof cell === "string" ? cell : cell.text;
+
+/** The words a reader sees in one block. */
+function blockText(block: GuideBlock): string[] {
+  switch (block.type) {
+    case "p":
+    case "note":
+      return [block.text];
+    case "image":
+      return [block.caption];
+    case "list":
+      return block.items;
+    case "checklist":
+      return [block.title, ...block.items];
+    case "table":
+      return [...block.head, ...block.rows.flat().map(cellText)];
+    case "stats":
+      return block.items.map((item) => item.value + " " + item.label);
+    case "bars":
+      return [
+        block.title,
+        ...block.rows.map((row) => row.label),
+        block.note ?? "",
+      ];
+    case "flow":
+      return [
+        block.title,
+        ...block.steps.map((step) => step.title + " " + (step.detail ?? "")),
+      ];
+    case "chat":
+      return block.messages.map((message) => message.text);
+    case "cards":
+      return block.items.map((item) => item.title + " " + item.text);
+    case "calculator":
+      return [];
+  }
+}
+
 /** Words in the summary, sections and FAQ at 220 words a minute, at least 1. */
 export function readingMinutes(guide: Guide): number {
   const text = [
     guide.summary,
-    ...guide.sections.flatMap((section) =>
-      section.blocks.flatMap((block) =>
-        block.type === "list"
-          ? block.items
-          : block.type === "table"
-            ? [...block.head, ...block.rows.flat()]
-            : block.type === "image"
-              ? [block.caption]
-              : [block.text],
-      ),
-    ),
+    ...guide.sections.flatMap((section) => section.blocks.flatMap(blockText)),
     ...(guide.faqs ?? []).flatMap((faq) => [faq.q, faq.a]),
   ].join(" ");
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));

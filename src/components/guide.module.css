@@ -33,8 +33,9 @@
   margin-bottom: clamp(40px, 4vw, 56px);
 }
 .toc ol {
-  display: grid;
-  gap: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none;
@@ -50,15 +51,17 @@
 }
 .toc a {
   display: block;
-  padding: 10px 0;
-  border-bottom: 1px solid #ebebe6;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #f3f3ef;
   color: #1b1b19;
-  font-size: 0.95em;
+  font-size: 14px;
+  line-height: 1.5;
   text-decoration: none;
 }
 .toc a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: #1b1b19;
+  color: #fff;
 }
 .section {
   scroll-margin-top: 96px;
@@ -116,7 +119,7 @@
   padding-block: clamp(40px, 5vw, 72px) clamp(72px, 8vw, 120px);
 }
 .body {
-  max-width: 70ch;
+  max-width: 820px;
   color: #33332f;
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.75;
@@ -133,6 +136,7 @@
   letter-spacing: -0.02em;
 }
 .body p {
+  max-width: 68ch;
   margin: 0 0 18px;
 }
 .body ul,
@@ -179,6 +183,7 @@
 
 .tableWrap {
   margin: 0 0 22px;
+  position: relative;
   overflow-x: auto;
 }
 .tableWrap table {
@@ -347,42 +352,43 @@
 
 /* Guides index */
 .list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px);
   margin: clamp(40px, 5vw, 64px) 0 clamp(72px, 8vw, 120px);
   padding: 0;
   list-style: none;
-  border-top: 1px solid #1b1b19;
 }
 .list a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 24px;
-  padding: clamp(22px, 2.6vw, 34px) 0;
-  border-bottom: 1px solid #e3e3de;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
 }
+.list img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #eeefeb;
+}
 .listTitle {
   color: #131311;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: clamp(20px, 1.7vw, 24px);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .listMeta {
-  color: #8b8b83;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.listText {
-  grid-column: 1 / -1;
-  max-width: 70ch;
   color: #62625e;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 13px;
 }
 .list a:is(:hover, :focus-visible) .listTitle {
   text-decoration: underline;
-  text-underline-offset: 6px;
+  text-underline-offset: 5px;
 }
 
 @media (max-width: 900px) {
@@ -395,15 +401,39 @@
 }
 
 @media (max-width: 767px) {
-  /* Tables keep readable columns and scroll sideways inside their wrapper. */
-  .tableWrap table {
-    min-width: 560px;
+  /* Each row becomes a card, so nothing scrolls sideways. */
+  .tableWrap :is(table, tbody, tr, td, caption) {
+    display: block;
+  }
+  .tableWrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tableWrap tr {
+    margin-bottom: 10px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #f3f3ef;
+  }
+  .tableWrap td {
+    padding: 5px 0;
+    border: 0;
+  }
+  .tableWrap td:first-child {
+    color: #131311;
+    font-weight: 600;
+  }
+  .tableWrap td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    color: #62625e;
+    font-size: 13px;
   }
   .cta a {
     flex: 1 1 auto;
     justify-content: center;
-  }
-  .list a {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

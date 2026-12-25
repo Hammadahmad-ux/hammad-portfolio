@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { ContactCta } from "@/components/contact-cta";
 import { formatGuideDate, guides, readingMinutes } from "@/lib/guides";
+import { findScreen } from "@/lib/portfolio";
 import { siteUrl } from "@/lib/site-url";
 import base from "@/components/project-detail.module.css";
 import styles from "@/components/guide.module.css";
@@ -40,7 +42,9 @@ export const metadata: Metadata = {
 };
 
 // Newest first.
-const ordered = [...guides].sort((a, b) => b.updated.localeCompare(a.updated));
+const ordered = [...guides].sort((a, b) =>
+  b.published.localeCompare(a.published),
+);
 
 export default function GuidesPage() {
   return (
@@ -57,18 +61,28 @@ export default function GuidesPage() {
           </header>
           <div className={base.shell}>
             <ul className={styles.list}>
-              {ordered.map((guide) => (
-                <li key={guide.slug}>
-                  <Link href={`/guides/${guide.slug}`}>
-                    <span className={styles.listTitle}>{guide.title}</span>
-                    <span className={styles.listMeta}>
-                      {formatGuideDate(guide.updated)} · {readingMinutes(guide)}{" "}
-                      min
-                    </span>
-                    <span className={styles.listText}>{guide.description}</span>
-                  </Link>
-                </li>
-              ))}
+              {ordered.map((guide) => {
+                const cover = guide.heroImage && findScreen(guide.heroImage);
+                return (
+                  <li key={guide.slug}>
+                    <Link href={`/guides/${guide.slug}`}>
+                      {cover ? (
+                        <Image
+                          src={cover.src}
+                          alt=""
+                          width={cover.width}
+                          height={cover.height}
+                        />
+                      ) : null}
+                      <span className={styles.listTitle}>{guide.title}</span>
+                      <span className={styles.listMeta}>
+                        {formatGuideDate(guide.published)} ·{" "}
+                        {readingMinutes(guide)} min
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </article>
