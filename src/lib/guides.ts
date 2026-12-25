@@ -1393,6 +1393,151 @@ export const guides: Guide[] = [
     services: ["app-development", "small-business-websites"],
     projects: ["alter-academy-app", "alter-academy"],
   },
+  {
+    slug: "ai-voice-dispatcher-for-home-services",
+    title: "How an AI Voice Dispatcher Works for Home Service Businesses",
+    metaTitle: "AI Voice Dispatcher for Home Services: How It Works",
+    description:
+      "What happens between a customer's call and a booked job: call answering, qualifying questions, scheduling, dispatch tracking, team alerts and the handover to a person.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    summary:
+      "An AI voice dispatcher answers an inbound call, asks what the job is, records the customer's details, books a slot in your calendar and tells your team. It does not replace your dispatcher's judgement. Urgent, unclear or unusual calls should go to a person, with the notes already taken.",
+    sections: [
+      {
+        heading: "From ringing phone to booked job",
+        blocks: [
+          {
+            type: "p",
+            text: "For a home service business a missed call is often a missed job, because the caller moves on to the next number. A dispatcher agent covers the calls you cannot take while you are on a job, driving or closed.",
+          },
+          {
+            type: "list",
+            items: [
+              "The customer calls your number and the agent answers",
+              "It asks what has gone wrong, where, and how to reach them",
+              "It checks the request against your services and area",
+              "It books a slot in your calendar or takes a message",
+              "The job is saved with its details and your team is notified",
+            ],
+            ordered: true,
+          },
+        ],
+      },
+      {
+        heading: "The questions it should ask",
+        blocks: [
+          {
+            type: "p",
+            text: "Keep the call short. Ask only what your team needs to decide who goes, when and with what.",
+          },
+          {
+            type: "table",
+            head: ["Question", "Why it matters"],
+            rows: [
+              ["What is the problem?", "Job type, skills and parts needed"],
+              [
+                "What is the address or postcode?",
+                "Whether you cover it and travel time",
+              ],
+              [
+                "How urgent is it?",
+                "Today, this week, or a person straight away",
+              ],
+              ["Name and best phone number", "So you can confirm or call back"],
+              [
+                "When can someone be there?",
+                "Picks a slot that will actually work",
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What sits behind the voice",
+        blocks: [
+          {
+            type: "p",
+            text: "The voice is the small part. The value is in what happens to the details afterwards. In the Home Services AI Dispatcher project, the workflow uses these tools:",
+          },
+          {
+            type: "table",
+            head: ["Step", "Tool in this project"],
+            rows: [
+              ["Inbound calls", "Twilio"],
+              ["Booking the job", "Calendly"],
+              [
+                "Calls, leads, jobs and customers",
+                "Airtable and Google Sheets",
+              ],
+              ["Notifying the team", "Zapier"],
+            ],
+          },
+          {
+            type: "p",
+            text: "A web dashboard brings calls, leads, jobs, customers, team and analytics into one place, so the office does not have to search through several apps. If you already run your work in another system, the agent should write to that rather than add a second list.",
+          },
+        ],
+      },
+      {
+        heading: "When a person must take over",
+        blocks: [
+          {
+            type: "p",
+            text: "Write these rules down before anyone builds the agent. Examples to decide for your own trade:",
+          },
+          {
+            type: "list",
+            items: [
+              "Anything that sounds dangerous, such as a gas smell or water near electrics: tell the caller to contact the right emergency service and alert your team",
+              "A complaint or a dispute about an earlier job",
+              "A caller who asks for a person",
+              "A request the agent has failed to understand twice",
+            ],
+          },
+          {
+            type: "note",
+            text: "Tell callers they are speaking to an automated assistant, and say so if the call is recorded. Data protection rules apply to the names, numbers and addresses you collect; in the UK check the ICO's guidance.",
+          },
+        ],
+      },
+      {
+        heading: "How to start small",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Send only out-of-hours or unanswered calls to the agent",
+              "Read the call notes daily for the first two weeks and fix the questions that confuse people",
+              "Add booking once the notes are reliable",
+              "Then widen to busy hours if the team wants it",
+            ],
+            ordered: true,
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Does an AI dispatcher replace office staff?",
+        a: "No. It covers calls that would be missed and does the first round of questions. People still handle urgent, complex and sensitive calls.",
+      },
+      {
+        q: "Can it book straight into my calendar?",
+        a: "Yes, if your calendar or job system can be connected. Limit it to the job types and time slots you are happy to have booked without checking.",
+      },
+      {
+        q: "What if the caller does not want to talk to a machine?",
+        a: "Offer a way out early: transfer to a person when one is free, or take a message and call back.",
+      },
+      {
+        q: "Can I keep my current phone number?",
+        a: "Usually you can forward calls from your current number when you do not answer. Check the options with your phone provider.",
+      },
+    ],
+    services: ["ai-voice-agents", "lead-follow-up-automation"],
+    projects: ["home-services-ai-dispatcher"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

@@ -52,6 +52,7 @@
 - [What Should a Children's Home Website Include? A Checklist](https://hammadahmad.dev/guides/childrens-home-website-checklist): the statement of purpose rule for England (regulations checked 14 Dec 2026), family and professional routes, privacy checks
 - [Next.js vs WordPress vs Wix Studio for UK Small Businesses](https://hammadahmad.dev/guides/nextjs-vs-wordpress-vs-wix-studio): who edits, hosting, upkeep and moving away, with a real project for each (official docs checked 18 Dec 2026)
 - [Building a Website and App for a Training Academy: What Goes Where](https://hammadahmad.dev/guides/training-academy-website-and-app): course booking vs member tools, app store account deletion and payment rules (checked 21 Dec 2026), the Alter Academy example
+- [How an AI Voice Dispatcher Works for Home Service Businesses](https://hammadahmad.dev/guides/ai-voice-dispatcher-for-home-services): call to booked job, qualifying questions, the tools used in the project, when a person takes over
 
 ## Industry pages
 - [Trades & Home Services](https://hammadahmad.dev/industries/trades-and-home-services): quote-led websites, AI receptionist, WhatsApp booking, job management
