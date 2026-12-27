@@ -9,7 +9,7 @@ Crunchbase, Wellfound, F6S startups ke liye; Product Hunt, Uneed, Dodo product l
 
 - **Hammad:** har site par account banao (email + password + verification code tumhara). Rate aur minimum project size batao.
 - **Claude:** account banne ke baad profile ke fields Chrome mein bharega (har site par tumhari OK ke baad), phir portfolio items daalega.
-- **Clients:** Clutch par review sirf client khud deta hai (Clutch unse form ya call se leta hai). Tyler, Beth, Renan, Margaret se maangna.
+- **Clients:** Clutch par review sirf client khud deta hai (Clutch unse form ya call se leta hai). Tyler, Beth, Margaret se maangna.
 
 ## Order (pehle wala zyada faida)
 

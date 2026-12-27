@@ -94,7 +94,7 @@ Volume data nahi tha (koi paid tool nahi). Ye searches Google autocomplete aur s
 | 8   | **Guides / blog** shuru: mahine mein 2 posts (list section 6 mein)                                                | Har guide kisi service page aur case study ko link kare             |
 | 9   | **Prices**: agar tum price bands batao (jaise "website £X se") to service pages aur `/pricing.md` banaunga        | Competitor jo prices dikhata hai wo seedha AI answers mein aata hai |
 | 10  | Clients se footer credit: "Website by Hammad Ahmad" ka link (Alter, BOVI, Transparent Living, FLG, Oasis)         | Asli backlinks, aur naam site se jurta hai                          |
-| 11  | Reviews: Clutch par SadaWorks ke liye 2-3 aur, LinkedIn recommendations (Tyler, Renan, Beth)                      | AI shortlist mein reviews aur consensus bohat maayne rakhte hain    |
+| 11  | Reviews: Clutch par SadaWorks ke liye 2-3 aur, LinkedIn recommendations (Tyler, Beth)                             | AI shortlist mein reviews aur consensus bohat maayne rakhte hain    |
 | 12  | n8n: WhatsApp agent aur speed-to-lead se 2 templates n8n Creator hub par, aur n8n community par "[For Hire]" post | Ye post Google UK par rank karti hai                                |
 
 ### Phase 3: Scale (mahina 3 se 6)
