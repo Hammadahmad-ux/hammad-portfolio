@@ -1,3 +1,4 @@
+import { getProject } from "@/lib/portfolio";
 import { contactMethods } from "@/lib/site";
 import styles from "./homepage-sections.module.css";
 
@@ -49,15 +50,6 @@ const videoTestimonials: VideoTestimonial[] = [
     poster: "/testimonials/instant-auto-shopper-client-review.jpg",
   },
   {
-    project: "BOVI Access",
-    engagement: "Website Redesign",
-    video: "/testimonials/bovi-client-review.mp4",
-    poster: "/testimonials/bovi-client-review.jpg",
-    client: "Renan Borges Vieira",
-    transcript:
-      "Hi, my name is Renan from BOVI Access. Hammad Ahmed did a great job on my new website. I'm very happy with the result. It was always helpful and easy to work with. I really recommend him. Great job Hammad! Cheers!",
-  },
-  {
     project: "Oasis House",
     engagement: "Website Design",
     video: "/testimonials/oasis-client-review.mp4",
@@ -77,15 +69,15 @@ const videoTestimonials: VideoTestimonial[] = [
   },
 ];
 
-// Real written feedback supplied directly by the portfolio owner.
-const writtenTestimonials = [
-  {
-    name: "Renan Borges Vieira",
-    service: "Website Development",
-    feedback:
-      "Hammad did a great job with my website. He was professional, responsive and very patient with all the changes and adjustments I requested. Communication was always easy, and I'm very happy with the final result. I'd definitely recommend him and would be happy to work with him again.",
-    sourceUrl: "https://www.trustpilot.com/review/sadaworks.com",
-  },
+type QuoteTestimonial = {
+  name: string;
+  service: string;
+  feedback: string;
+  sourceUrl?: string;
+};
+
+// One written Trustpilot review, then quotes from the filmed reviews above.
+const writtenTestimonials: QuoteTestimonial[] = [
   {
     name: "Wiggles Pizza",
     service: "Website Support",
@@ -93,12 +85,28 @@ const writtenTestimonials = [
       "Excellent service from Hammad, easy to contact, very clear with his services, he's very responsive and patient. Our website was completely down, affecting our business — Hammad sorted this in less than 24hrs. Would definitely use again.",
     sourceUrl: "https://www.trustpilot.com/review/sadaworks.com",
   },
+  ...[
+    "fractional-leaders-group",
+    "oasis-house",
+    "instant-auto-shopper",
+  ].flatMap((slug) => {
+    const review = getProject(slug)?.clientReview;
+    return review
+      ? [
+          {
+            name: review.name,
+            service: "From the video review",
+            feedback: review.quote,
+          },
+        ]
+      : [];
+  }),
 ];
 
 // Few reviews: repeat them inside each marquee group so the track is always
 // wider than the screen and never shows an empty gap. Only the first pass is
 // exposed to assistive tech.
-const MARQUEE_REPEATS = 4;
+const MARQUEE_REPEATS = 2;
 const marqueeItems = Array.from(
   { length: MARQUEE_REPEATS * writtenTestimonials.length },
   (_, position) => ({
@@ -123,7 +131,7 @@ function TestimonialItem({
   index,
   decorative = false,
 }: {
-  testimonial: (typeof writtenTestimonials)[number];
+  testimonial: QuoteTestimonial;
   index: number;
   decorative?: boolean;
 }) {
@@ -254,7 +262,7 @@ export function ClientFeedback() {
 
       <div
         className={styles.feedbackMarquee}
-        aria-label="Written client feedback"
+        aria-label="Client feedback quotes"
         data-reveal="scale"
       >
         <div className={styles.feedbackMarqueeTrack}>

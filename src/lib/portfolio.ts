@@ -875,12 +875,6 @@ export const projects: Project[] = [
       "Client-Editable Content & SEO Setup",
     ],
     liveUrl: "https://boviaccess.co.uk/",
-    clientReview: {
-      name: "Renan Borges Vieira",
-      company: "BOVI Access",
-      quote:
-        "Hammad Ahmed did a great job on my new website. I'm very happy with the result. It was always helpful and easy to work with. I really recommend him.",
-    },
     thumbnail: {
       src: "/projects/bovi-access/thumbnail.webp",
       alt: "BOVI Access project cover showing the rope-access website on desktop and mobile.",
@@ -917,14 +911,6 @@ export const projects: Project[] = [
         src: "/projects/bovi-access/gallery/desktop-04.webp",
         alt: "BOVI Access featured project card for an external waste stack replacement in Victoria, London.",
         caption: "Featured case study card",
-        width: 1440,
-        height: 900,
-      },
-      {
-        device: "desktop",
-        src: "/projects/bovi-access/gallery/desktop-05.webp",
-        alt: "BOVI Access why-choose-us cards, insurance note and client review.",
-        caption: "Why BOVI Access, insurance note and client reviews",
         width: 1440,
         height: 900,
       },
