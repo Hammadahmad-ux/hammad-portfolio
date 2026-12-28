@@ -247,5 +247,36 @@
         "title": "Speed-to-lead reporting"
       }
     ]
+  },
+  "guide-website-down": {
+    "bg1": "#1a0b10",
+    "bg2": "#4a1526",
+    "accent": "#ff6b8b",
+    "eyebrow": "Guide for small businesses",
+    "headline": "Website down?<br><em>Do this first</em>",
+    "word": "OFFLINE",
+    "flowname": "First 15 minutes",
+    "flow": [
+      {
+        "kind": "trigger",
+        "title": "The site stops loading"
+      },
+      {
+        "kind": "step",
+        "title": "Check on mobile data"
+      },
+      {
+        "kind": "step",
+        "title": "Save the error"
+      },
+      {
+        "kind": "step",
+        "title": "Tell customers"
+      },
+      {
+        "kind": "result",
+        "title": "Call the right person"
+      }
+    ]
   }
 }

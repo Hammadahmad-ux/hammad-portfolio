@@ -2359,6 +2359,341 @@ export const guides: Guide[] = [
     projects: ["home-services-ai-dispatcher"],
     heroImage: "/projects/home-services-ai-dispatcher/thumbnail.webp",
   },
+  {
+    slug: "website-down-what-to-do-first",
+    heroImage: "/guide-covers/website-down.webp",
+    title: "My Website Broke: What a Small Business Should Do First",
+    metaTitle: "Website Down? What a Small Business Should Do First",
+    description:
+      "A calm order of steps when your business website stops loading or taking bookings: how to check, who to call, what to tell customers and how to stop it happening again.",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    summary:
+      "First check the site on your phone with Wi-Fi off, so you know whether it is down for everyone. Take a screenshot of the exact error. Then give customers another way to book, check that your domain and hosting are paid, and contact your host or developer with the error, the time it started and what changed last.",
+    sections: [
+      {
+        heading: "The first 15 minutes",
+        blocks: [
+          {
+            type: "flow",
+            title: "Five steps, in this order",
+            steps: [
+              {
+                icon: "phone",
+                title: "Check on mobile data",
+                detail: "Is it down for everyone?",
+              },
+              {
+                icon: "pencil",
+                title: "Save the error",
+                detail: "Screenshot and time",
+              },
+              {
+                icon: "chat",
+                title: "Tell customers",
+                detail: "Give them a phone number",
+              },
+              {
+                icon: "card",
+                title: "Check the bills",
+                detail: "Domain and hosting",
+              },
+              {
+                icon: "person",
+                title: "Call for help",
+                detail: "Host or developer",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "If the site opens on mobile data but not on your office Wi-Fi, the website is probably fine and the problem is your connection or browser. If it fails on both, treat it as down.",
+          },
+          {
+            type: "p",
+            text: "Do not start deleting things or reinstalling. A site that is broken but complete is usually much easier to repair than one with files missing.",
+          },
+        ],
+      },
+      {
+        heading: "What the error message is telling you",
+        blocks: [
+          {
+            type: "table",
+            head: ["What you see", "Likely area", "Who to contact first"],
+            rows: [
+              [
+                "The browser cannot find the site",
+                "Domain expired or its settings changed",
+                "The company you bought the domain from",
+              ],
+              [
+                "“Your connection is not private”",
+                "The security certificate has expired or does not match",
+                "Your hosting company",
+              ],
+              [
+                "500, 502 or 503 error",
+                "The server or the site's code",
+                "Your hosting company, then a developer",
+              ],
+              [
+                "“There has been a critical error on this website”",
+                "WordPress: often a plugin, theme or PHP version",
+                "Whoever looks after your WordPress site",
+              ],
+              [
+                "“Briefly unavailable for scheduled maintenance”",
+                "WordPress: an update that may not have finished",
+                "Whoever looks after your WordPress site",
+              ],
+              [
+                "A red “Dangerous” warning, or pages you did not write",
+                "The site may have been hacked",
+                "A developer, the same day",
+              ],
+              [
+                "The site loads but bookings do not arrive",
+                "The form, the booking tool or email delivery",
+                "A developer or the booking tool's support",
+              ],
+            ],
+          },
+          {
+            type: "note",
+            text: "On WordPress, check the site admin's email inbox. When there is a critical error, WordPress may have sent details about it there.",
+          },
+        ],
+      },
+      {
+        heading: "Keep taking bookings while it is down",
+        blocks: [
+          {
+            type: "p",
+            text: "Customers mostly want to know that you are open and how to reach you. You can tell them without touching the website.",
+          },
+          {
+            type: "cards",
+            items: [
+              {
+                icon: "pin",
+                title: "Google Business Profile",
+                text: "Check that your phone number and hours are right, and post a short update.",
+              },
+              {
+                icon: "chat",
+                title: "Social pages",
+                text: "Pin one post: we are open, the website is being fixed, call or message us here.",
+              },
+              {
+                icon: "mail",
+                title: "Recent customers",
+                text: "Bookings may have failed quietly. Contact anyone you were expecting to hear from.",
+              },
+              {
+                icon: "stop",
+                title: "Paid ads",
+                text: "Pause ads that send people to the broken pages.",
+              },
+            ],
+          },
+          {
+            type: "chat",
+            channel: "text",
+            business: "Your business",
+            messages: [
+              {
+                from: "customer",
+                text: "Hi, your website is not loading. Are you open tonight?",
+              },
+              {
+                from: "business",
+                text: "Yes, we are open until 10. The website is being fixed. What time and how many people? I can book you in here.",
+              },
+              { from: "customer", text: "7:30, table for four please." },
+              {
+                from: "business",
+                text: "Booked for 7:30, four people. See you tonight.",
+              },
+            ],
+            result: "Booking kept, no website needed",
+          },
+        ],
+      },
+      {
+        heading: "What to send the person who will fix it",
+        blocks: [
+          {
+            type: "checklist",
+            title: "Have this ready before you call",
+            items: [
+              "The web address and a screenshot of the error",
+              "When it last worked, and when you noticed the problem",
+              "What changed recently: an update, a new plugin, a new form, a domain move",
+              "The names of your domain company and hosting company",
+              "Whether you have a backup, and its date",
+              "Which part matters most, such as bookings, the menu or the phone number",
+            ],
+          },
+          {
+            type: "p",
+            text: "Give a helper their own login where you can, and remove it when the work is finished. Avoid sending your main password in a message.",
+          },
+        ],
+      },
+      {
+        heading: "How long can it stay down?",
+        blocks: [
+          {
+            type: "p",
+            text: "For customers, every hour counts. Google is more patient, but not forever: it slows its crawling when a server returns errors and keeps pages already in its index at first, then drops pages that keep failing.",
+          },
+          {
+            type: "p",
+            text: "If you must take the whole site offline, Google's advice is to return a temporary 503 status for one or two days at most, not an empty page or a “not found” error.",
+          },
+          {
+            type: "bars",
+            title: "An expired .com gives you a short window to recover it",
+            rows: [
+              {
+                label: "Redemption period: you can still restore it",
+                to: 30,
+                display: "30 days",
+                highlight: true,
+              },
+              {
+                label: "Pending delete: it can no longer be restored",
+                to: 5,
+                display: "5 days",
+              },
+            ],
+            note: "ICANN's rules for domains such as .com, counted from when the registrar deletes the name. After that anyone can register it. Domains ending in .uk follow separate rules, so ask your domain company.",
+          },
+        ],
+      },
+      {
+        heading: "If it was hacked",
+        blocks: [
+          {
+            type: "flow",
+            title: "Clean first, then ask Google to look again",
+            steps: [
+              {
+                icon: "shield",
+                title: "Change passwords",
+                detail: "Hosting, site, email",
+              },
+              {
+                icon: "server",
+                title: "Clean or restore",
+                detail: "From a good backup",
+              },
+              {
+                icon: "code",
+                title: "Close the gap",
+                detail: "Update what let them in",
+              },
+              {
+                icon: "chart",
+                title: "Request a review",
+                detail: "In Search Console",
+                tag: "Days to weeks",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Google says a security review can take from a few days to a few weeks, so fix every affected page before you ask for one.",
+          },
+          {
+            type: "note",
+            text: "If customer details may have been exposed, UK data protection law may require you to tell the data protection regulator within 72 hours of becoming aware of it. Check the regulator's guidance straight away.",
+          },
+        ],
+      },
+      {
+        heading: "A real example: Wiggles Pizza",
+        blocks: [
+          {
+            type: "p",
+            text: "Wiggles Pizza came to me when their website was having trouble loading and receiving bookings. I worked on it with them over 24 hours and got it running again. Stephanie Cameron from Wiggles Pizza talks about it in a video review on the home page of this site.",
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "2", label: "problems: loading and bookings" },
+              { value: "24 hours", label: "to get the site running again" },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Stop it happening again",
+        blocks: [
+          {
+            type: "checklist",
+            title: "Set these up once the site is back",
+            items: [
+              "Turn on auto-renew for the domain and hosting, and check the card on file",
+              "Use an email address you read for renewal notices",
+              "Keep the domain in the business's own account",
+              "Set up automatic backups and test restoring one",
+              "Add a free uptime monitor that emails you when the site stops responding",
+              "Send yourself a test booking every week",
+              "Write down who to call, and keep it somewhere other than the website",
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I know if my website is down for everyone?",
+        a: "Open it on your phone with Wi-Fi turned off, and ask someone in another place to try. If it fails for both of you, it is down.",
+      },
+      {
+        q: "Should I call my hosting company or a developer?",
+        a: "Call the host first if the whole site is unreachable or shows a server error, because they can see whether the server or the account is the problem. Call a developer if the host says the server is fine, or if one part such as a booking form has stopped working.",
+      },
+      {
+        q: "Will I lose my Google rankings?",
+        a: "A short outage is unlikely to do lasting harm. Google keeps pages in its index at first when a server returns errors, but removes pages that keep failing, so do not leave it for weeks.",
+      },
+      {
+        q: "Can I just restore a backup?",
+        a: "Often yes, but save a copy of the broken site first. A restore can lose orders or bookings made since the backup, and if an old plugin caused the problem it may come back.",
+      },
+    ],
+    sources: [
+      {
+        label: "Google: how HTTP status codes affect its crawlers",
+        href: "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes",
+      },
+      {
+        label: "Google: temporarily pause or disable a website",
+        href: "https://developers.google.com/search/docs/crawling-indexing/pause-online-business",
+      },
+      {
+        label: "Google: Security Issues report",
+        href: "https://support.google.com/webmasters/answer/9044101",
+      },
+      {
+        label: "WordPress: common errors",
+        href: "https://developer.wordpress.org/advanced-administration/wordpress/common-errors/",
+      },
+      {
+        label: "ICANN: domain name renewals and expiration",
+        href: "https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en",
+      },
+      {
+        label: "UK GDPR, Article 33: reporting a personal data breach",
+        href: "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      },
+    ],
+    services: ["small-business-websites"],
+    projects: ["access-denied", "oakbridge-care-services"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

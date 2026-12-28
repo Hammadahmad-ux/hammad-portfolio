@@ -1940,10 +1940,22 @@ export const services: Service[] = [
   },
 ];
 
+// Covers for guides that have no matching project (scripts/covers).
+const guideCovers: ProjectImage[] = [
+  {
+    src: "/guide-covers/website-down.webp",
+    alt: "Website down: check on mobile data, save the error, tell customers, call the right person",
+    width: 1440,
+    height: 810,
+  },
+];
+
 /** Any published screenshot by its src, with its size and device, for reuse on other pages. */
 export function findScreen(
   src: string,
 ): (ProjectImage & { device: "desktop" | "mobile" }) | undefined {
+  const cover = guideCovers.find((image) => image.src === src);
+  if (cover) return { ...cover, device: "desktop" };
   for (const project of projects) {
     for (const screen of project.gallery ?? []) {
       if (screen.src === src) return screen;
