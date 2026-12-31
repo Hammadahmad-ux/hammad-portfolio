@@ -53,6 +53,7 @@
 - [Building a Website and App for a Training Academy: What Goes Where](https://hammadahmad.dev/guides/training-academy-website-and-app): course booking vs member tools, app store account deletion and payment rules (checked 21 Dec 2026), the Alter Academy example
 - [How an AI Voice Dispatcher Works for Home Service Businesses](https://hammadahmad.dev/guides/ai-voice-dispatcher-for-home-services): call to booked job, qualifying questions, the tools used in the project, when a person takes over
 - [My Website Broke: What a Small Business Should Do First](https://hammadahmad.dev/guides/website-down-what-to-do-first): first 15 minutes, what each error means and who to call, keeping bookings coming in, domain expiry and hacked-site steps (official pages checked 29 Dec 2026), the Wiggles Pizza example
+- [WhatsApp AI Agent with n8n: What to Get Right Before You Go Live](https://hammadahmad.dev/guides/whatsapp-ai-agent-with-n8n): moving the number, human take-over, duplicate messages, the 24-hour window and free messages, error alerts, go-live checklist (Meta and n8n docs checked 31 Dec 2026)
 
 ## Industry pages
 - [Trades & Home Services](https://hammadahmad.dev/industries/trades-and-home-services): quote-led websites, AI receptionist, WhatsApp booking, job management

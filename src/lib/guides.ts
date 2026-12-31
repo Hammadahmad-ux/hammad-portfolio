@@ -2694,6 +2694,355 @@ export const guides: Guide[] = [
     services: ["small-business-websites"],
     projects: ["access-denied", "oakbridge-care-services"],
   },
+  {
+    slug: "whatsapp-ai-agent-with-n8n",
+    title: "WhatsApp AI Agent with n8n: What to Get Right Before You Go Live",
+    metaTitle: "WhatsApp AI Agent with n8n: Go-Live Checklist",
+    description:
+      "How to run a WhatsApp AI agent on n8n for real customers: moving your number safely, handing chats to a person, duplicate messages, the 24-hour window and error alerts.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    summary:
+      "The AI reply is the easy part. Before a WhatsApp agent on n8n talks to real customers, settle five things: how your number moves to Meta's platform, how a person takes over a chat, how duplicate messages are ignored, what happens after the 24-hour window closes, and who gets an alert when the workflow fails.",
+    heroImage: "/projects/whatsapp-ai-agent/desktop.webp",
+    sections: [
+      {
+        heading: "How the pieces fit together",
+        blocks: [
+          {
+            type: "flow",
+            title: "One message through the workflow",
+            steps: [
+              {
+                icon: "chat",
+                title: "Message arrives",
+                detail: "Meta calls your n8n webhook",
+              },
+              {
+                icon: "shield",
+                title: "Safety checks",
+                detail: "Seen before? Person in charge?",
+              },
+              {
+                icon: "spark",
+                title: "AI agent replies",
+                detail: "Your questions, your rules",
+              },
+              {
+                icon: "calendar",
+                title: "Booking or CRM",
+                detail: "Slot offered, lead saved",
+              },
+              {
+                icon: "bell",
+                title: "Team told",
+                detail: "With the full conversation",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "The second step is easy to skip in a demo. It is the one that stops customers getting the same answer twice, or a bot talking over your staff.",
+          },
+        ],
+      },
+      {
+        heading: "Move your number without losing chats",
+        blocks: [
+          {
+            type: "table",
+            head: [
+              "",
+              "Delete and register again",
+              "Onboard through a partner",
+            ],
+            rows: [
+              [
+                "Chat history",
+                { mark: "no", text: "Lost" },
+                { mark: "yes", text: "Kept" },
+              ],
+              [
+                "WhatsApp Business app on your phone",
+                { mark: "no", text: "Stops working for that number" },
+                { mark: "yes", text: "Works alongside the agent" },
+              ],
+              [
+                "Broadcast lists in the app",
+                { mark: "no", text: "Gone with the app" },
+                { mark: "part", text: "Become read-only" },
+              ],
+              [
+                "Good for",
+                "A new or spare number",
+                "A number your customers already use",
+              ],
+            ],
+            caption:
+              "From Meta's migration and onboarding pages, checked 31 December 2026.",
+          },
+          {
+            type: "note",
+            text: "Back up your chats before you touch the number. Meta says deleting the account loses your message history. Testing on a spare number first is the safest start.",
+          },
+        ],
+      },
+      {
+        heading: "Let a person take over, and make the bot go quiet",
+        blocks: [
+          {
+            type: "chat",
+            channel: "whatsapp",
+            business: "Your business",
+            messages: [
+              {
+                from: "customer",
+                text: "The engineer left and it is still leaking. I want to speak to someone.",
+              },
+              {
+                from: "business",
+                text: "I'm sorry about that. I am passing you to the team now, with this conversation. Someone will reply here.",
+              },
+              { from: "customer", text: "Thank you." },
+              {
+                from: "business",
+                text: "Hi, this is Sam from the office. I have your job open. Can you send me a photo of the leak?",
+              },
+            ],
+            result: "Bot paused for this customer, team in charge",
+          },
+          {
+            type: "p",
+            text: "WhatsApp's business policy allows automation, but says customers must have a prompt, clear and direct way to reach a person. In the workflow that means one saved setting per customer: bot on, or person in charge. Check it before every reply.",
+          },
+          {
+            type: "cards",
+            items: [
+              {
+                icon: "person",
+                title: "They ask for a person",
+                text: "Any wording, in any message, not only a keyword.",
+              },
+              {
+                icon: "alert",
+                title: "A complaint or a risk",
+                text: "Hand over at once and alert the team.",
+              },
+              {
+                icon: "question",
+                title: "Two failed tries",
+                text: "If the agent has misunderstood twice, stop guessing.",
+              },
+              {
+                icon: "clock",
+                title: "Switch it back on",
+                text: "Decide who does it, or after how many quiet hours.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Five faults that only appear with real customers",
+        blocks: [
+          {
+            type: "table",
+            head: ["What you see", "Why it happens", "The fix"],
+            rows: [
+              [
+                "The same answer sent twice",
+                "Meta resends a message for up to 7 days if delivery fails, so copies can arrive",
+                "Save each message ID and skip any you have already handled",
+              ],
+              [
+                "It works in testing, then goes silent live",
+                "WhatsApp allows one webhook per app, so the test address replaces the live one",
+                "Use a separate Meta app and number for testing",
+              ],
+              [
+                "Messages never start the workflow, and n8n shows no error",
+                "The Meta app is not subscribed to your WhatsApp Business account",
+                "Check the subscription using the steps in n8n's documentation",
+              ],
+              [
+                "The agent forgets what was said",
+                "Chat memory is missing, or not saved for each customer",
+                "Store memory in a database, with the phone number as the key",
+              ],
+              [
+                "Replies stop next month",
+                "The free message allowance is used up and no payment method is set",
+                "Add a payment method in Meta's Billing Hub before launch",
+              ],
+            ],
+            caption:
+              "Causes in rows 1, 2, 3 and 5 come from the Meta and n8n documentation listed below.",
+          },
+        ],
+      },
+      {
+        heading: "Plan for the 24-hour window and the bill",
+        blocks: [
+          {
+            type: "stats",
+            items: [
+              {
+                value: "24 hours",
+                label: "to reply freely, restarted by each customer message",
+              },
+              {
+                value: "1,000",
+                label: "free service messages a month for each number",
+              },
+              {
+                value: "7 days",
+                label: "Meta keeps retrying a failed delivery",
+              },
+            ],
+          },
+          {
+            type: "bars",
+            title: "Only messages after the first 1,000 replies are charged",
+            rows: [
+              {
+                label: "Quiet month: 800 replies",
+                to: 0,
+                display: "0 charged",
+              },
+              {
+                label: "Busy month: 1,500 replies",
+                to: 500,
+                display: "500 charged",
+              },
+              {
+                label: "Very busy month: 3,000 replies",
+                to: 2000,
+                display: "2,000 charged",
+                highlight: true,
+              },
+            ],
+            note: "Examples of service messages, which are ordinary replies inside the 24-hour window. Templates are charged separately. Meta's new rate card starts on 1 January 2027, so check the current UK rate.",
+          },
+          {
+            type: "p",
+            text: "Appointment reminders usually go out after the window has closed, so they need a template approved by WhatsApp. Write those templates early. And because every reply counts, one clear message is better than three short ones.",
+          },
+        ],
+      },
+      {
+        heading: "Know when it breaks",
+        blocks: [
+          {
+            type: "flow",
+            title: "An error workflow in n8n",
+            steps: [
+              {
+                icon: "alert",
+                title: "A step fails",
+                detail: "Calendar, CRM or AI model",
+              },
+              {
+                icon: "branch",
+                title: "Error workflow runs",
+                detail: "Set in workflow settings",
+              },
+              {
+                icon: "bell",
+                title: "You get an alert",
+                detail: "Email or Slack",
+              },
+              {
+                icon: "person",
+                title: "Someone replies",
+                detail: "The customer is not left waiting",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "An error workflow cannot warn you about a message that never arrived. Send a test message from another phone every day, or have a second workflow warn you when no messages have come in for an unusual length of time.",
+          },
+        ],
+      },
+      {
+        heading: "Go-live checklist",
+        blocks: [
+          {
+            type: "checklist",
+            title: "Tick these before real customers use it",
+            items: [
+              "Chats are backed up and the number has been moved",
+              "Asking for a person works, and the bot stays quiet afterwards",
+              "Sending the same message twice gets one answer",
+              "Booking offers only slots that are really free",
+              "Reminder templates are approved by WhatsApp",
+              "A payment method is set in Meta's Billing Hub",
+              "A failed step sends an alert to a named person",
+              "The first message says it is an automated assistant",
+              "You know where chats are stored and who can read them",
+            ],
+          },
+          {
+            type: "p",
+            text: "The WhatsApp AI agent in my portfolio follows the same path: it replies straight away, qualifies the job, offers real slots, sends a reminder and writes the lead to the CRM. A customer can ask for a person at any point.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I keep using the WhatsApp Business app on my phone?",
+        a: "Yes, if you connect through a partner that supports business app number onboarding. Meta says the app and the partner's tool can then be used at the same time and your history is kept. If you delete the account and register the number yourself, the app stops working for that number.",
+      },
+      {
+        q: "Do I need to host n8n myself?",
+        a: "No. n8n Cloud and a self-hosted server can both run a WhatsApp agent. What matters is that it is always on, because Meta sends messages to it at any hour.",
+      },
+      {
+        q: "Can the agent message customers first?",
+        a: "Only with a template approved by WhatsApp, and only people who have agreed to hear from you. WhatsApp's policy also requires you to respect anyone who asks to stop.",
+      },
+      {
+        q: "Which AI model should it use?",
+        a: "Start with the rules and questions, not the model. n8n can connect to several, including Claude and Gemini, so you can test the same conversations on each and change later.",
+      },
+    ],
+    sources: [
+      {
+        label:
+          "Meta: migrate an existing WhatsApp number (checked 31 December 2026)",
+        href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/migrate-existing-whatsapp-number-to-a-business-account",
+      },
+      {
+        label:
+          "Meta: onboarding WhatsApp Business app users (checked 31 December 2026)",
+        href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users",
+      },
+      {
+        label: "Meta: WhatsApp webhooks (checked 31 December 2026)",
+        href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
+      },
+      {
+        label: "Meta: WhatsApp pricing (checked 31 December 2026)",
+        href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+      },
+      {
+        label: "WhatsApp Business Messaging Policy (checked 31 December 2026)",
+        href: "https://business.whatsapp.com/policy",
+      },
+      {
+        label:
+          "n8n: WhatsApp Trigger, common issues (checked 31 December 2026)",
+        href: "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/",
+      },
+      {
+        label: "n8n: error workflows (checked 31 December 2026)",
+        href: "https://docs.n8n.io/flow-logic/error-handling/",
+      },
+    ],
+    services: ["whatsapp-ai-agents", "n8n-ai-automation"],
+    projects: ["whatsapp-ai-agent", "real-estate-speed-to-lead"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
@@ -2703,6 +3052,18 @@ export function getGuide(slug: string): Guide | undefined {
 /** Guides that point readers to a service page. */
 export function getGuidesForService(serviceSlug: string): Guide[] {
   return guides.filter((guide) => guide.services.includes(serviceSlug));
+}
+
+/** Up to three guides that share a service with this one, newest first. */
+export function getRelatedGuides(guide: Guide): Guide[] {
+  return guides
+    .filter(
+      (other) =>
+        other.slug !== guide.slug &&
+        other.services.some((slug) => guide.services.includes(slug)),
+    )
+    .sort((a, b) => b.published.localeCompare(a.published))
+    .slice(0, 3);
 }
 
 export function formatGuideDate(iso: string): string {

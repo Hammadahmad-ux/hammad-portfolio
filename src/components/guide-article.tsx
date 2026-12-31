@@ -10,6 +10,7 @@ import { getProject } from "@/lib/portfolio";
 import { getServicePage } from "@/lib/services";
 import {
   formatGuideDate,
+  getRelatedGuides,
   readingMinutes,
   type Guide,
   type GuideBlock,
@@ -105,6 +106,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
   const work = guide.projects
     .map((slug) => getProject(slug))
     .filter((project) => project !== undefined);
+  const related = getRelatedGuides(guide);
 
   return (
     <main className="canvas relative bg-white">
@@ -225,6 +227,21 @@ export function GuideArticle({ guide }: { guide: Guide }) {
                       <li key={page.slug}>
                         <Link href={`/services/${page.slug}`}>
                           {page.title}
+                          <SectionArrow />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {related.length > 0 ? (
+                <div>
+                  <p className={styles.railLabel}>Related guides</p>
+                  <ul className={styles.railLinks}>
+                    {related.map((other) => (
+                      <li key={other.slug}>
+                        <Link href={`/guides/${other.slug}`}>
+                          {other.title}
                           <SectionArrow />
                         </Link>
                       </li>
