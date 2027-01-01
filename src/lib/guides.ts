@@ -438,12 +438,12 @@ export const guides: Guide[] = [
   {
     slug: "n8n-automation-cost-uk",
     heroImage: "/projects/instant-auto-shopper/thumbnail.webp",
-    title: "How Much Does n8n Automation Cost in the UK? (2026)",
-    metaTitle: "How Much Does n8n Automation Cost in the UK? (2026)",
+    title: "How Much Does n8n Automation Cost in the UK? (2027)",
+    metaTitle: "How Much Does n8n Automation Cost in the UK? (2027)",
     description:
-      "n8n Cloud plans vs self-hosting, the running costs around a workflow, and what drives the price of a built automation, with official prices checked in December 2026.",
+      "n8n Cloud plans vs self-hosting, the running costs around a workflow, and what drives the price of a built automation, with n8n's prices checked in January 2027.",
     published: "2026-12-06",
-    updated: "2026-12-25",
+    updated: "2027-01-01",
     summary:
       "There are two costs: running n8n and building the workflow. Running it means an n8n Cloud plan, from €20 a month billed annually for 2,500 executions, or self-hosting the free Community Edition on a small server for around €6 to €10 a month, plus any paid services the workflow calls. Building it is a one-off cost set by how many steps, systems and edge cases the workflow has.",
     sections: [
@@ -483,8 +483,12 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "n8n Cloud plans",
+        heading: "How much is n8n?",
         blocks: [
+          {
+            type: "p",
+            text: "n8n Cloud costs €20 a month for Starter or €50 a month for Pro, billed annually. The self-hosted Community Edition is free, so you pay only for the server.",
+          },
           { type: "calculator", tool: "n8n-plan" },
           {
             type: "p",
@@ -507,12 +511,11 @@ export const guides: Guide[] = [
                 display: "€16.68",
               },
             ],
-            note: "Price per 1,000 runs with the full monthly allowance used. Worked out from n8n's pricing page, checked 6 December 2026.",
+            note: "Price per 1,000 runs with the full monthly allowance used. Worked out from n8n's pricing page, checked 1 January 2027.",
           },
           {
             type: "table",
-            caption:
-              "n8n plans, billed annually, checked 6 December 2026 (EUR)",
+            caption: "n8n plans, billed annually, checked 1 January 2027 (EUR)",
             head: ["Plan", "Price", "Executions a month", "Notes"],
             rows: [
               [
@@ -1294,7 +1297,7 @@ export const guides: Guide[] = [
     description:
       "How to choose between a ready-made WhatsApp chatbot and a custom WhatsApp AI agent for a UK service business, what each option gets you, and what to check first.",
     published: "2026-12-07",
-    updated: "2026-12-25",
+    updated: "2027-01-01",
     summary:
       "Buy a ready-made tool if your questions are simple and a standard flow covers most enquiries. Build a custom agent if it must book into your own calendar or CRM, hand over cleanly to your team, and follow your own rules. Either way, WhatsApp charges per message, so count your monthly conversations before you choose.",
     heroImage: "/projects/whatsapp-ai-agent/thumbnail.webp",
@@ -1398,7 +1401,7 @@ export const guides: Guide[] = [
           },
           {
             type: "p",
-            text: "Meta charges businesses for messages sent through the WhatsApp Business Platform. Its pricing page groups them as marketing, utility, authentication and service messages, and publishes rates per category and country. Meta's page, checked on 7 December 2026, says the rates for these categories update on 1 January 2027, so check the current rate card before you set a budget.",
+            text: "Meta charges businesses for messages sent through the WhatsApp Business Platform. Its pricing page groups them as marketing, utility, authentication and service messages, and publishes rates per category and country. New rates took effect on 1 January 2027, and Meta can change them on the first day of each quarter. For each number, the first 1,000 service messages a month are free. Check the current rate card before you set a budget.",
           },
         ],
       },
@@ -1479,7 +1482,7 @@ export const guides: Guide[] = [
     sources: [
       {
         label:
-          "Meta: WhatsApp Business Platform pricing (checked 7 December 2026)",
+          "Meta: WhatsApp Business Platform pricing (checked 1 January 2027)",
         href: "https://developers.facebook.com/docs/whatsapp/pricing",
       },
     ],
@@ -2701,7 +2704,7 @@ export const guides: Guide[] = [
     description:
       "How to run a WhatsApp AI agent on n8n for real customers: moving your number safely, handing chats to a person, duplicate messages, the 24-hour window and error alerts.",
     published: "2026-12-31",
-    updated: "2026-12-31",
+    updated: "2027-01-01",
     summary:
       "The AI reply is the easy part. Before a WhatsApp agent on n8n talks to real customers, settle five things: how your number moves to Meta's platform, how a person takes over a chat, how duplicate messages are ignored, what happens after the 24-hour window closes, and who gets an alert when the workflow fails.",
     heroImage: "/projects/whatsapp-ai-agent/desktop.webp",
@@ -2921,7 +2924,7 @@ export const guides: Guide[] = [
                 highlight: true,
               },
             ],
-            note: "Examples of service messages, which are ordinary replies inside the 24-hour window. Templates are charged separately. Meta's new rate card starts on 1 January 2027, so check the current UK rate.",
+            note: "Examples of service messages, which are ordinary replies inside the 24-hour window. Templates are charged separately. Meta's latest rates took effect on 1 January 2027, so check the current UK rate.",
           },
           {
             type: "p",
@@ -3023,7 +3026,7 @@ export const guides: Guide[] = [
         href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview",
       },
       {
-        label: "Meta: WhatsApp pricing (checked 31 December 2026)",
+        label: "Meta: WhatsApp pricing (checked 1 January 2027)",
         href: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
       },
       {

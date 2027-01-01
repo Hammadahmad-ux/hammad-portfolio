@@ -120,7 +120,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
               </p>
               <h1 className={styles.title}>{guide.title}</h1>
               <p className={styles.byline}>
-                By Hammad Ahmad · Updated{" "}
+                By <Link href="/#about">Hammad Ahmad</Link> · Updated{" "}
                 <time dateTime={guide.updated}>
                   {formatGuideDate(guide.updated)}
                 </time>{" "}
@@ -174,7 +174,9 @@ export function GuideArticle({ guide }: { guide: Guide }) {
                   <div className={styles.faq}>
                     {guide.faqs.map((faq, index) => (
                       <details key={faq.q} open={index === 0}>
-                        <summary>{faq.q}</summary>
+                        <summary>
+                          <h3>{faq.q}</h3>
+                        </summary>
                         <p>{faq.a}</p>
                       </details>
                     ))}

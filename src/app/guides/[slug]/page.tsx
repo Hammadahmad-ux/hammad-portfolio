@@ -64,6 +64,7 @@ export default async function GuidePage({ params }: PageProps) {
     "@type": "Person",
     ...(siteUrl ? { "@id": `${siteUrl}/#person` } : {}),
     name: "Hammad Ahmad",
+    ...(siteUrl ? { url: siteUrl } : {}),
   };
 
   const structuredData = {

@@ -486,7 +486,9 @@ export function ServiceDetail(
                 <div className={styles.faq}>
                   {page.faqs.map((faq, index) => (
                     <details key={faq.q} open={index === 0}>
-                      <summary>{faq.q}</summary>
+                      <summary>
+                        <h3>{faq.q}</h3>
+                      </summary>
                       <p>{faq.a}</p>
                     </details>
                   ))}

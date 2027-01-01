@@ -195,11 +195,12 @@ export const industryPages: IndustryPage[] = [
   },
   {
     slug: "training-providers",
+    updated: "2027-01-01",
     navLabel: "Training Providers",
     title: "Websites & Apps for Training Providers and Academies",
     metaTitle: "Course Booking Websites & Apps for Training Academies",
     metaDescription:
-      "Course websites that turn visitors into booked students, and member apps for video training. Built for training academies by Hammad Ahmad.",
+      "Course websites that fill places and branded course apps for training academies, like the one I built for a UK locksmith academy. By Hammad Ahmad.",
     lead: "Training providers sell high-value courses, so the website has to explain each course clearly and make booking simple. I built both the website and the member app for Alter Academy, a UK auto locksmith training academy: the site sells the courses, and the app delivers video training and tools to members.",
     forWho: [
       "Course information is scattered, so visitors leave before they book",
@@ -232,6 +233,11 @@ export const industryPages: IndustryPage[] = [
     projects: ["alter-academy", "alter-academy-app"],
     services: ["small-business-websites", "app-development"],
     faqs: [
+      // Word for word from Search Console: this page ranks about 11th for it.
+      {
+        q: "What is the best course creation app for a locksmith?",
+        a: "For one or two courses, a ready-made course platform is enough and quicker to start. If you want your own brand in the app stores, with tools and a community next to the lessons, a custom app fits better. I built one for Alter Academy, a UK auto locksmith academy: video courses that remember where each student stopped, search tools, job cards and group chat, live on the App Store and Google Play.",
+      },
       {
         q: "Should we build an app or just a website?",
         a: "Start with the website, because that is where courses are found and booked. An app makes sense once members need ongoing content or tools, as Alter Academy's members do.",

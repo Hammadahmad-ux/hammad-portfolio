@@ -41,6 +41,14 @@ export const metadata: Metadata = {
   },
 };
 
+/** Names what a guide lets you use, not just read. */
+function guideTool(guide: (typeof guides)[number]) {
+  const types = guide.sections.flatMap((s) => s.blocks.map((b) => b.type));
+  if (types.includes("calculator")) return " · Calculator";
+  if (types.includes("checklist")) return " · Checklist";
+  return "";
+}
+
 // Newest first.
 const ordered = [...guides].sort((a, b) =>
   b.published.localeCompare(a.published),
@@ -77,7 +85,7 @@ export default function GuidesPage() {
                       <span className={styles.listTitle}>{guide.title}</span>
                       <span className={styles.listMeta}>
                         {formatGuideDate(guide.published)} ·{" "}
-                        {readingMinutes(guide)} min
+                        {readingMinutes(guide)} min{guideTool(guide)}
                       </span>
                     </Link>
                   </li>

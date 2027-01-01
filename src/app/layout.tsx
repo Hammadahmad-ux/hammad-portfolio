@@ -48,7 +48,13 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: { icon: "/assets/favicon.svg" },
+  // Google Search does not show SVG favicons, so the PNG comes first.
+  icons: {
+    icon: [
+      { url: "/assets/favicon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/assets/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
   // Bing Webmaster Tools ownership (feeds ChatGPT search and Copilot). Keep it.
   verification: {
     other: { "msvalidate.01": "8F000A5ED6A3F830E331858BA268D3F0" },

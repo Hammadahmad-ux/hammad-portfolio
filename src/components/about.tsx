@@ -3,10 +3,11 @@ import { projects, projectCategories } from "@/lib/portfolio";
 import { SectionArrow } from "./section-arrow";
 import styles from "./homepage-sections.module.css";
 
-// Counted from the site's own data: the year given for the SadaWorks role,
-// the project list and the category list. No estimates.
+// Counted from the site's own data: the project list, the category list and
+// full years since 2022. The year in progress does not count, so the number
+// never jumps on 1 January.
 const SINCE = 2022;
-const years = new Date().getFullYear() - SINCE;
+const years = new Date().getFullYear() - SINCE - 1;
 
 const stats = [
   { value: `${years}+`, label: "Years of Experience" },

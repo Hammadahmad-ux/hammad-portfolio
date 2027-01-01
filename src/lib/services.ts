@@ -18,6 +18,8 @@ export type ServicePage = {
   // Case-study slugs from portfolio.ts, in the order they should appear.
   projects: string[];
   faqs: { q: string; a: string }[];
+  // Date of the last real content change (YYYY-MM-DD); sets the sitemap lastmod.
+  updated?: string;
 };
 
 /** Same working steps on every service page. */
@@ -53,12 +55,13 @@ const ukFaq = {
 export const servicePages: ServicePage[] = [
   {
     slug: "small-business-websites",
+    updated: "2027-01-01",
     navLabel: "Small Business Websites",
     title: "Websites for Small Businesses",
     metaTitle: "Freelance Web Designer for UK Small Businesses",
     metaDescription:
       "Websites that explain what you do and turn visitors into enquiries. Built for UK small businesses by Hammad Ahmad, with live sites and filmed client reviews.",
-    lead: "I design and build websites for small businesses that need more enquiries: trades, training providers, care services and professional firms. Every site is built to explain the offer quickly and make the next step obvious. Six of them are live today, and five of those clients have filmed a review.",
+    lead: "I design and build websites for small businesses that need more enquiries: trades, training providers, care services and professional firms. Every site is built to explain the offer quickly and make the next step obvious. Seven of them are live today, and four of those clients have filmed a review.",
     forWho: [
       "Trades and installers who want a site that turns local searches into quote requests",
       "Training providers and academies selling high-value courses",

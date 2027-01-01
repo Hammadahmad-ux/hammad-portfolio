@@ -107,7 +107,7 @@ function CallCost() {
   );
 }
 
-// n8n plans billed annually in EUR, checked 6 December 2026. Keep in step with
+// n8n plans billed annually in EUR, checked 1 January 2027. Keep in step with
 // the guide's plan table.
 const PLANS = [
   { name: "Starter", price: "€20 a month", runs: 2500 },
@@ -152,7 +152,7 @@ function N8nPlan() {
         </span>
       </div>
       <p className={styles.small}>
-        Annual billing, prices checked on 6 December 2026. A 30-day month. One
+        Annual billing, prices checked on 1 January 2027. A 30-day month. One
         run counts once, however many steps it has.
       </p>
     </figure>
